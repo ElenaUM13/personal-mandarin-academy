@@ -49,7 +49,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.0.0-github';
+const APP_VERSION = '1.1.0-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -820,7 +820,7 @@ function gameAction() {
     };
     $('#say').addEventListener('click', () => Voice.say(a.zh));
     $('#again').addEventListener('click', run);
-    $('#nextT').addEventListener('click', () => { Voice.stop(); i++; turn(); });
+    $('#nextT').addEventListener('click', () => { Voice.stop(); Recorder.cancel(); i++; turn(); });
     await sleep(400); if (tok === NAV) run();
   };
   const check = () => {
@@ -1101,16 +1101,63 @@ function writeChar(c) {
   draw();
 }
 
-/* Speaking: scripted dialogues. Recording switches on automatically outside Claude. */
+/* Speaking: scripted dialogues. Recording switches on automatically outside Claude.
+   v1.1: tap to stop (or it stops by itself at the time limit), "speak now" only once the mic is really on,
+   the Mandarin voice is stopped first so it isn't recorded, iPhone/iPad audio is switched back to the
+   loudspeaker afterwards, a safe audio format is chosen, and problems are shown and logged instead of
+   the button silently disappearing. Recordings stay in memory only, never saved or sent. */
 const Recorder = {
   available: OWN_SITE && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && typeof MediaRecorder !== 'undefined',
-  async record(ms) {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const rec = new MediaRecorder(stream), chunks = [];
-    rec.ondataavailable = e => chunks.push(e.data);
-    const stopped = new Promise(r => { rec.onstop = r; });
-    rec.start(); await sleep(ms); rec.stop(); await stopped; stream.getTracks().forEach(t => t.stop());
-    return URL.createObjectURL(new Blob(chunks, { type: rec.mimeType })); // kept in memory only, never uploaded or stored
+  url: null, cur: null,
+  session(type) { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch { /* older Safari */ } },
+  mime() {
+    try { for (const t of ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm']) if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) return t; } catch { /* ignore */ }
+    return '';
+  },
+  // Starts recording; resolves to { stop(), done } once the microphone is actually on
+  async start(maxMs) {
+    Voice.stop();
+    this.session('play-and-record');
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    const type = this.mime();
+    let rec;
+    try { try { rec = type ? new MediaRecorder(stream, { mimeType: type }) : new MediaRecorder(stream); } catch { rec = new MediaRecorder(stream); } }
+    catch (e) { stream.getTracks().forEach(t => t.stop()); throw e; }
+    const chunks = [];
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    const started = new Promise(r => { rec.onstart = r; setTimeout(r, 1500); });
+    const done = new Promise((resolve, reject) => {
+      rec.onerror = e => reject(e.error || e);
+      rec.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        this.session('playback');  // back to the loudspeaker, so the Mandarin voice is loud again
+        const blob = new Blob(chunks, { type: rec.mimeType || type || 'audio/mp4' });
+        if (!blob.size) return reject(new Error('empty recording'));
+        if (this.url) URL.revokeObjectURL(this.url);
+        this.url = URL.createObjectURL(blob); resolve(this.url);
+      };
+    });
+    rec.start();
+    await started;
+    const timer = setTimeout(() => stop(), maxMs);
+    const stop = () => { clearTimeout(timer); try { if (rec.state !== 'inactive') rec.stop(); } catch { /* ignore */ } };
+    this.cur = { stop };
+    done.then(() => { this.cur = null; }, () => { this.cur = null; });
+    return { stop, done };
+  },
+  cancel() { if (this.cur) this.cur.stop(); },
+  play(url) {
+    return new Promise(resolve => {
+      try { const a = new Audio(url); a.onended = resolve; a.onerror = resolve; const p = a.play(); if (p && p.catch) p.catch(resolve); setTimeout(resolve, 20000); }
+      catch { resolve(); }
+    });
+  },
+  problem(e) {
+    const n = (e && e.name) || '';
+    Diag.add('recording: ' + (n || '') + ' ' + ((e && e.message) || e));
+    if (n === 'NotAllowedError' || n === 'SecurityError') return 'The microphone is blocked. On the iPad: Settings → Apps → Safari → Microphone → Ask or Allow. Then close and reopen the app.';
+    if (n === 'NotFoundError') return 'No microphone was found on this device.';
+    return 'The recording didn\'t work this time. Tap 录音 to try again.';
   }
 };
 function actSpeak() {
@@ -1142,21 +1189,46 @@ function actSpeak() {
           <div class="pchk"><button class="btn" data-q="1">✓ 都说了${en('said it all')}</button><button class="btn ghost" data-q="0.5">≈ 说了一些${en('said some')}</button><button class="btn ghost" data-q="0">✗ 还没说${en('not yet')}</button></div>
           <div class="row hidden" id="nextRow" style="justify-content:flex-start"><button class="btn nextbtn" id="nextT">下一个 →${en('next')}</button></div></div>
         <div id="mine"></div></div></div><div class="row">${navButtons(i, turns.length)}</div></div>`;
-    bindBack(() => { endActivity(); renderHome(); }); bindPinyin();
-    bindNav(i, k => { i = k; turn(); });
-    const ask = async () => { $('#say').classList.add('playing'); await Voice.say(t.type === 'echo' ? q.zh : q.zh); $('#say') && $('#say').classList.remove('playing'); };
+    bindBack(() => { Recorder.cancel(); endActivity(); renderHome(); }); bindPinyin();
+    bindNav(i, k => { Recorder.cancel(); i = k; turn(); });
+    const ask = async () => { Recorder.cancel(); $('#say').classList.add('playing'); await Voice.say(t.type === 'echo' ? q.zh : q.zh); $('#say') && $('#say').classList.remove('playing'); };
     $('#say').addEventListener('click', ask);
-    if (Recorder.available) $('#rec').addEventListener('click', async () => {
-      try { $('#rec').disabled = true; $('#rec').textContent = '…'; const url = await Recorder.record(4000);
-        $('#mine').innerHTML = `<div class="row" style="justify-content:flex-start;margin-top:8px"><audio controls src="${url}"></audio></div>`;
-        $('#rec').disabled = false; $('#rec').textContent = '再录'; } catch { $('#rec').remove(); }
-    });
+    if (Recorder.available) {
+      // Up to 6 s for a word, 10 s for a dialogue answer, 20 s for retelling a picture; tap 停 to stop sooner
+      const maxMs = t.type === 'echo' ? 6000 : t.type === 'retell' ? 20000 : 10000;
+      const micLabel = label => `${ICON.mic.replace('<svg', '<svg width="26" height="26" style="vertical-align:middle"')} ${label}`;
+      let live = null;
+      $('#rec').addEventListener('click', async () => {
+        const btn = $('#rec'), mine = $('#mine'); if (!btn) return;
+        if (live) { live.stop(); return; }                       // second tap = stop
+        mine.innerHTML = '';
+        btn.disabled = true; btn.innerHTML = '…';
+        try {
+          live = await Recorder.start(maxMs);
+          if (!btn.isConnected) { live.stop(); live = null; return; }
+          btn.disabled = false; btn.classList.add('recording');
+          btn.innerHTML = `<span class="recdot"></span> 停 ${en('stop')}`;
+          mine.innerHTML = `<div class="note" style="margin-top:8px"><b>Speak now!</b> Tap 停 when finished.</div>`;
+          const url = await live.done; live = null;
+          if (!btn.isConnected) return;
+          btn.classList.remove('recording'); btn.innerHTML = micLabel('再录');
+          mine.innerHTML = `<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost" id="playMine">▶ 听我自己${en('listen to me')}</button></div>`;
+          mine.querySelector('#playMine').addEventListener('click', async () => { const b = mine.querySelector('#playMine'); b.classList.add('playing'); await Recorder.play(url); b.classList.remove('playing'); });
+          mine.querySelector('#playMine').classList.add('playing'); await Recorder.play(url); mine.querySelector('#playMine') && mine.querySelector('#playMine').classList.remove('playing');
+        } catch (e) {
+          live = null; Recorder.session('playback');
+          if (!btn.isConnected) return;
+          btn.disabled = false; btn.classList.remove('recording'); btn.innerHTML = micLabel('录音');
+          mine.innerHTML = `<div class="note" style="margin-top:8px">${esc(Recorder.problem(e))}</div>`;
+        }
+      });
+    }
     $('#said').addEventListener('click', async () => {
-      $('#said').classList.add('hidden'); $('#model').classList.remove('hidden'); bindPinyin($('#model')); $('#navNext') && $('#navNext').classList.add('hidden');
+      Recorder.cancel(); $('#said').classList.add('hidden'); $('#model').classList.remove('hidden'); bindPinyin($('#model')); $('#navNext') && $('#navNext').classList.add('hidden');
       Sfx.right();
       await Voice.say(a.zh);
     });
-    $('#again').addEventListener('click', () => Voice.say(a.zh));
+    $('#again').addEventListener('click', () => { Recorder.cancel(); Voice.say(a.zh); });
     $('#nextT').addEventListener('click', () => { Voice.stop(); i++; turn(); });
     app.querySelectorAll('.pchk .btn').forEach(b => b.addEventListener('click', () => {
       const q = +b.dataset.q;

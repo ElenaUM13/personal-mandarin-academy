@@ -60,7 +60,7 @@
       ${o.hush ? `<g transform="translate(0 -23)"><rect x="-14" y="-4" width="28" height="8" rx="2" fill="#f3d8b0" stroke="#d9b98a" stroke-width="1" transform="rotate(25)"/><rect x="-14" y="-4" width="28" height="8" rx="2" fill="#f3d8b0" stroke="#d9b98a" stroke-width="1" transform="rotate(-25)"/></g>` : ''}
       ${o.cap ? `<path d="M-30 -52 q30 -30 60 0z" fill="${o.cap}"/><path d="M22 -54 q14 2 18 8 l-18 -2z" fill="${o.cap}"/>` : ''}
       <circle cx="-21" cy="-26" r="4.5" fill="${C.pink}" opacity=".55"/><circle cx="21" cy="-26" r="4.5" fill="${C.pink}" opacity=".55"/>
-      ${o.bow ? `<path d="M12 -66 l15 -9 0 18z M12 -66 l-3 -11 13 5z" fill="#f7dc7a"/><circle cx="14" cy="-66" r="3.8" fill="#7f9db5"/>` : ''}
+      ${o.bow ? `<path d="M12 -66 l15 -9 0 18z M12 -66 l-3 -11 13 5z" fill="#f7dc7a"/><circle cx="14" cy="-66" r="3.8" fill="${o.bowDot || '#7f9db5'}"/>` : ''}
       ${o.flower ? `<g transform="translate(-18 -66)"><circle r="4" cx="0" cy="-5" fill="${C.pink}"/><circle r="4" cx="5" cy="0" fill="${C.pink}"/><circle r="4" cx="0" cy="5" fill="${C.pink}"/><circle r="4" cx="-5" cy="0" fill="${C.pink}"/><circle r="3" fill="${C.yellow}"/></g>` : ''}
       ${armsFront ? arms : ''}
     </g></g>`;
@@ -434,8 +434,8 @@
   P['h_笑'] = () => sky('#fff4dc') + hz('笑', { 0: C.green, 1: C.green, 2: C.green, 3: C.green, 4: C.green, 5: C.green, all: C.orange }, 18, 18, 164);
   P['h_哭'] = () => sky('#e8f1fb') + hz('哭', { 0: C.blue, 1: C.blue, 2: C.blue, 3: C.blue, 4: C.blue, 5: C.blue, 9: C.water, all: C.ink }, 18, 18, 164);
   // Profile avatars and activity tiles
-  P.kid_1 = () => panda(100, 116, 1.2, { bow: true, arms: 'up' });
-  P.kid_2 = () => panda(100, 116, 1.2, { arms: 'up' }) + `<path transform="translate(100 128) scale(2.4)" d="M0 -6 L1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8z" fill="${C.yellow}" stroke="${C.orange}" stroke-width=".6"/>`;
+  P.kid_1 = () => panda(100, 116, 1.2, { bow: true, bowDot: '#e8a77f', arms: 'up' }); // child 1: dusty pastel orange dot on the bow
+  P.kid_2 = () => panda(100, 116, 1.2, { arms: 'up' }) + `<path transform="translate(100 128) scale(2.4)" d="M0 5.4 C-6.2 1.2 -6.6 -3.4 -3.6 -5 C-1.8 -5.9 -0.4 -5 0 -3.3 C0.4 -5 1.8 -5.9 3.6 -5 C6.6 -3.4 6.2 1.2 0 5.4z" fill="#c26a6a" stroke="#a35252" stroke-width=".6"/>`; // child 2: dusty red heart
   P.tile_listen = () => doudou(84, 118, 0.9) + `<path d="M132 70 q22 30 0 60 M146 56 q34 44 0 88" stroke="${C.orange}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
   P.tile_tones = () => `<g stroke-width="10" stroke-linecap="round" fill="none"><path d="M30 50 H90" stroke="${C.red}"/><path d="M114 80 L170 36" stroke="${C.orange}"/><path d="M30 124 Q60 176 90 120" stroke="${C.green}"/><path d="M114 116 L170 168" stroke="${C.blue}"/></g>`;
   P.tile_story = () => `<path d="M100 52 q-36 -16 -70 0 v100 q34 -16 70 0z" fill="${C.green}"/><path d="M100 52 q36 -16 70 0 v100 q-34 -16 -70 0z" fill="#7fcb7f"/><path d="M100 52 v100" stroke="#2f7d3a" stroke-width="3"/>` + doudou(136, 104, 0.42);
