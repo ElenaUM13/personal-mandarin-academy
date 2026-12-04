@@ -1,0 +1,6 @@
+# Never commit personal data
+*backup*.json
+*progress*.json
+data/
+conflicts/
+.DS_Store
