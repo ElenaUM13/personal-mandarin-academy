@@ -49,7 +49,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.1.0-github';
+const APP_VERSION = '1.2.0-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -78,6 +78,9 @@ const ICON = {
   speaker: '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2b2622"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="#2b2622" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
   next: '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#4fae5a"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  // v1.2 badges (signs only): red ✓ = finished, kept for good; orange ↻ = practise this again
+  done: '<svg viewBox="0 0 24 24" aria-label="finished"><circle cx="12" cy="12" r="11" fill="#e5533d" stroke="#fff" stroke-width="1.5"/><path d="M6.8 12.6l3.4 3.4L17.4 8.6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  redo: '<svg viewBox="0 0 24 24" aria-label="practise again"><circle cx="12" cy="12" r="11" fill="#f59a3b" stroke="#fff" stroke-width="1.5"/><path d="M16.6 9.2A5.6 5.6 0 1 0 17.4 13.6" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M17.8 5.6v4.2h-4.2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   mic: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
 };
 const toneSvg = n => {
@@ -242,10 +245,11 @@ const Voice = {
         speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'zh-CN'; if (this.voice) u.voice = this.voice;
-        u.rate = rate || (kid ? state.settings.rate : 0.9);
+        u.rate = rate || (kid ? state.settings.rate : 0.8);
         u.onend = finish; u.onerror = finish;
         setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { Diag.add('speak: ' + e); finish(); } }, 60);
-        setTimeout(finish, Math.min(6000, 1200 + text.length * 380));
+        // safety timeout only (in case the device never reports the end); slower voices need longer
+        setTimeout(finish, Math.min(16000, (1200 + text.length * 380) / Math.min(1, u.rate)));
       } catch { finish(); }
     });
   },
@@ -277,8 +281,8 @@ const celebrate = () => {
 let kid = null, state = null, actStart = 0, NAV = 0; // NAV changes on every screen change so late timers never pull a child back
 const fsrs = window.FSRS ? window.FSRS.fsrs({ request_retention: 0.9, enable_fuzz: true }) : null;
 function freshState(id) {
-  return { v: 1, kid: id, stars: 0, items: {}, chars: {}, days: {}, log: [], done: {}, levels: { listen: KIDS[id].level },
-    settings: { pinyin: id === 'kid1' ? 'tap' : 'off', rate: 0.9, sound: true, effects: true, chapters: 'open', es: id === 'kid2' } };
+  return { v: 1, kid: id, stars: 0, items: {}, chars: {}, days: {}, log: [], done: {}, parts: {}, levels: { listen: KIDS[id].level },
+    settings: { pinyin: id === 'kid1' ? 'tap' : 'off', rate: 0.8, rateV2: true, sound: true, effects: true, chapters: 'open', es: id === 'kid2' } };
 }
 const save = () => Store.save('academy-' + kid.id, state);
 function item(key) { return state.items[key] || (state.items[key] = { seen: 0, ok: 0, bad: 0 }); }
@@ -354,6 +358,30 @@ function openAlbum() {
   $('#albumClose').addEventListener('click', () => { overlay.classList.add('hidden'); overlay.innerHTML = ''; });
 }
 function startActivity(name) { actStart = Date.now(); state.done[doneKey(name)] = Date.now(); sessionStickers = []; sessionStars = 0; }
+/* Completion (v1.2): an exercise group is finished only when every part inside it is finished; the red ✓ stays for good.
+   A part with right/wrong answers shows ↻ "practise again" when its latest finished attempt had under 70% right first time. */
+const PRACTICE_BELOW = 0.7;
+const partsOf = (m, g) => {
+  if (g === 'story') return [...m.stories.map(s => s.id), ...(m.rhyme ? ['rhyme'] : [])];
+  if (g === 'write') return m.chars.filter(c => kid.lit >= 2 || !c.poem || c.easy).map(c => c.ch);
+  if (g === 'games') return GAMES.filter(x => !x.need || m[x.need]).map(x => x.id);
+  return [g];
+};
+const partKey = (m, g, p) => `${m.id}:${g}:${p}`;
+const partRec = (m, g, p) => (state.parts || {})[partKey(m, g, p)];
+const partDone = (m, g, p) => !!partRec(m, g, p);
+const partRedo = (m, g, p) => { const r = partRec(m, g, p); return !!(r && r.s != null && r.s < PRACTICE_BELOW); };
+const groupDone = (m, g) => partsOf(m, g).every(p => partDone(m, g, p));
+const groupRedo = (m, g) => partsOf(m, g).some(p => partRedo(m, g, p));
+function finishPart(g, p, score) {
+  state.parts = state.parts || {};
+  const k = partKey(M, g, p), r = state.parts[k];
+  state.parts[k] = { at: r ? r.at : Date.now(), last: Date.now(), s: score == null ? null : Math.round(score * 100) / 100 };
+  save();
+}
+const marks = (done, redo) => done || redo ? `<span class="marks">${done ? ICON.done : ''}${redo ? ICON.redo : ''}</span>` : '';
+// Which tile gets the yellow "do this next" outline: the first unfinished one, then the first that needs practice
+const nextOf = (ids, done, redo) => ids.find(x => !done(x)) || ids.find(x => redo(x)) || null;
 function endActivity() {
   const secs = Math.min(900, Math.round((Date.now() - actStart) / 1000));
   state.days[today()] = (state.days[today()] || 0) + secs; save();
@@ -409,16 +437,20 @@ function showCheer(earned, after) {
 }
 
 /* Generic multiple-choice round used by listening, stories, tones and review */
-async function runQuiz({ title, rounds, actName, onDone }) {
+async function runQuiz({ title, rounds, actName, onDone, part }) {
   startActivity(actName);
   let i = 0, earned = 0; const tok = ++NAV; const answered = new Set();
   const next = async () => {
     if (tok !== NAV) return;
-    if (i >= rounds.length) { showCheer(earned, onDone); return; }
+    if (i >= rounds.length) {
+      // the part counts as finished only if every question was answered (skipped ones don't count)
+      if (part && answered.size >= rounds.length) finishPart(part[0], part[1], rounds.length ? earned / rounds.length : null);
+      showCheer(earned, onDone); return;
+    }
     const r = rounds[i];
     let mistakes = 0;
     app.innerHTML = topBar(title, 'home') + `<div class="stage">${progressDots(i, rounds.length)}
-      <div class="prompt"><div class="buddy anim" id="buddy">${PIC('buddy')}</div>${r.promptPic ? `<div style="width:min(38vw,220px)">${PIC(r.promptPic, r.promptBg || '#fff')}</div>` : ''}
+      <div class="prompt"><div class="buddy anim" id="buddy">${PIC('buddy')}</div>${r.promptPic ? `<div class="ppic" style="width:min(38vw,220px)">${PIC(r.promptPic, r.promptBg || '#fff')}</div>` : ''}
         <button class="speak" id="say" aria-label="Listen again">${ICON.speaker}</button>
         ${r.display ? `<div class="zh" style="font-size:clamp(30px,4.6vw,48px);font-weight:800;white-space:nowrap">${esc(r.display)}</div>` : r.showText ? `<div class="zh">${esc(r.text)}</div>` : ''}</div>
       ${r.hint ? `<p class="note" style="text-align:center;margin:2px 0 0">${esc(r.hint)}</p>` : ''}
@@ -428,7 +460,7 @@ async function runQuiz({ title, rounds, actName, onDone }) {
         ${o.back ? `<span class="flipface">${o.back.pic ? pic(o.back.pic, '#fff') : `<span class="big-zh">${esc(o.back.zh)}</span>`}<small>${esc(o.back.zh)} · ${esc(o.back.en)}</small></span>` : ''}
         <span class="zh reveal hidden" style="font-size:24px">${esc(o.label || '')}${o.lp ? ` <span class="pyt">${esc(o.lp)}</span>` : ''}${o.gloss ? `<small class="gloss">${esc(o.gloss)}</small>` : ''}</span></button>`).join('')}</div>
       <div class="row">${navButtons(i, rounds.length)}${state.settings.es && (r.options.find(o => o.correct) || {}).es ? `<button class="btn ghost hidden" id="esBtn" aria-label="Say it in Spanish">🇪🇸 ${en('español')}</button>` : ''}<button class="btn nextbtn hidden" id="nextQ">${i < rounds.length - 1 ? '下一个 →' + en('next') : '完成 ✓' + en('finish')}</button></div></div>`;
-    bindBack(() => { endActivity(); renderHome(); }); bindPinyin();
+    bindBack(() => { endActivity(); (onDone === storyPicker || onDone === gamesPicker ? onDone : renderHome)(); }); bindPinyin();
     bindNav(i, k => { i = k; next(); });
     const sayBtn = $('#say');
     const play = async () => { sayBtn.classList.add('playing'); await Voice.say(r.text); sayBtn.classList.remove('playing'); };
@@ -500,6 +532,9 @@ async function openKid(id) {
   state = Object.assign(freshState(id), loaded || {});
   state.settings = Object.assign(freshState(id).settings, (loaded && loaded.settings) || {});
   state.levels = Object.assign({ listen: kid.level }, state.levels || {});
+  state.parts = state.parts || {};
+  // v1.2: the default voice is slower (Elena found 0.9 too fast); a speed a parent chose on purpose is kept
+  if (!loaded || !loaded.settings || !loaded.settings.rateV2) { if (state.settings.rate === 0.9) state.settings.rate = 0.8; state.settings.rateV2 = true; }
   if (!state.settings.chaptersChosen) state.settings.chapters = 'open';
   setChapter(chapterOpen(state.chapter || 0) ? state.chapter : 0);
   renderMap(true);
@@ -517,7 +552,9 @@ const ACTS = [
   { id: 'speak', zh: '说一说', en: 'Speak', pic: 'tile_speak', run: () => actSpeak() },
   { id: 'games', zh: '游戏', en: 'Games', pic: 'tile_games', run: () => gamesPicker() }
 ];
-const pathActs = () => ACTS.filter(a => !a.need || (M[a.need] && M[a.need].length));
+const pathActsOf = m => ACTS.filter(a => !a.need || (m[a.need] && m[a.need].length));
+const pathActs = () => pathActsOf(M);
+const groupsDone = m => pathActsOf(m).filter(a => groupDone(m, a.id)).length;
 const EXTRAS = [
   { id: 'review', zh: '复习', en: 'Review', pic: 'tile_review', run: () => actReview() },
   { id: 'practice', zh: '加油', en: 'Practice for you', pic: 'tile_practice', run: () => actPractice() }
@@ -527,21 +564,22 @@ const doneToday = id => { const t = state.done[doneKey(id)]; return t && new Dat
 function renderHome(greet) {
   NAV++; adultBtns(false);
   const due = dueKeys().length;
-  const next = pathActs().find(a => !doneToday(a.id));
-  const suggest = due > 4 ? 'review' : (next ? next.id : 'review');
+  const ids = pathActs().map(a => a.id);
+  const next = nextOf(ids, g => groupDone(M, g), g => groupRedo(M, g));
+  const suggest = due > 4 ? 'review' : (next || 'review');
   const all = STK_OF(M), tiers = all.map(x => stickerOf(x.key));
   const nB = tiers.filter(t => t === 'bronze').length, nS = tiers.filter(t => t === 'silver').length, nG = tiers.filter(t => t === 'gold').length;
-  const mastery = Math.round(100 * (nB + 2 * nS + 3 * nG) / (3 * all.length));
+  const nDone = groupsDone(M), share = Math.round(100 * nDone / ids.length);
   const tile = (a, n) => `<button class="tile" data-id="${a.id}" style="${a.id === suggest ? 'outline:5px solid var(--sun);outline-offset:3px' : ''}">
-       ${n ? `<span class="stepno">${n}</span>` : ''}${doneToday(a.id) ? `<span class="done-mark">${ICON.check}</span>` : ''}
+       ${n ? `<span class="stepno">${n}</span>${marks(groupDone(M, a.id), groupRedo(M, a.id))}` : ''}
        ${a.id === 'review' && due ? `<span class="badge">${due}</span>` : ''}
        ${pic(a.id === 'cards' ? 'h_' + (M.chars.find(c => c.poem) || M.chars[0]).ch : a.pic)}<span class="zh">${a.zh}</span><small>${a.en}</small></button>`;
   const medal = (t, n) => `<span class="mini">${PIC('medal_' + t)}</span> ${n}`;
   const weakN = weakKeys().length;
   app.innerHTML = topBar(`你好，${esc(kid.name)}！`, 'profiles') +
-    `<div class="chapter"><div class="anim wavey">${PIC('mascot')}</div><div style="flex:1"><small class="en medals" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${esc(M.chapterEn)} · ${mastery}% learned · ${medal('bronze', nB)} ${medal('silver', nS)} ${medal('gold', nG)} of ${all.length} words &amp; characters</small>
+    `<div class="chapter"><div class="anim wavey">${PIC('mascot')}</div><div style="flex:1"><small class="en medals" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${esc(M.chapterEn)} · <span class="mini">${ICON.done}</span> ${nDone} of ${ids.length} exercises finished · learned: ${medal('bronze', nB)} ${medal('silver', nS)} ${medal('gold', nG)} of ${all.length} words &amp; characters</small>
        <div class="zh" style="font-size:clamp(22px,3vw,30px);font-weight:800">${esc(M.chapterZh)} · ${esc(M.title.zh)}</div>${pinyinLine(M.title.py)}
-       <div class="meter" style="margin-top:6px"><i style="width:${Math.max(mastery, 1)}%"></i></div></div></div>
+       <div class="meter" style="margin-top:6px" title="${nDone} of ${ids.length} exercises finished"><i style="width:${Math.max(share, 1)}%"></i></div></div></div>
      <div class="tiles path">${pathActs().map((a, k) => tile(a, k + 1)).join('')}</div>
      <div class="tiles extras">${EXTRAS.map(a => tile(a, 0).replace('</span><small>', a.id === 'practice' && weakN ? '</span><span class="badge">' + weakN + '</span><small>' : '</span><small>')).join('')}
        <button class="tile" data-id="album">${pic('album')}<span class="zh">贴纸</span><small>Stickers · ${stickerCount()}/${STK().length}</small></button></div>
@@ -566,12 +604,12 @@ function renderMap(greet) {
     const m = LIVE[k], zh = '第' + '一二三四五六七八九十'.split('').concat(['十一', '十二'])[k] + '章';
     if (!m) return `<div class="tile chap tbu"><span class="num">${k + 1}</span>${pic('card_back')}<span class="zh">${zh}</span><small>Chapter ${k + 1} · coming soon</small></div>`;
     if (!chapterOpen(k)) return `<button class="tile chap locked" data-locked="${k}"><span class="num">${k + 1}</span>${pic('lock')}<span class="zh">${esc(m.chapterZh)} · ${esc(m.title.zh)}</span><small>Opens at ${Math.round(UNLOCK_AT * 100)}% of Chapter ${k} (now ${Math.round(chapterShare(LIVE[k - 1]) * 100)}%)</small></button>`;
-    const share = Math.round(chapterShare(m) * 100);
-    return `<button class="tile chap ${m === M ? 'on' : ''}" data-chap="${k}"><span class="num">${k + 1}</span>${pic(m.icon || (k ? 'chapter2' : 'family_all'))}<span class="zh">${esc(m.chapterZh)} · ${esc(m.title.zh)}</span><small>${esc(m.title.en)}</small>
-      <span class="meter" title="${share}% learned"><i style="width:${Math.max(share, 2)}%"></i></span><small>${share}% learned</small></button>`;
+    const nAll = pathActsOf(m).length, nDone = groupsDone(m), share = Math.round(100 * nDone / nAll);
+    return `<button class="tile chap ${m === M ? 'on' : ''}" data-chap="${k}"><span class="num">${k + 1}</span>${nDone === nAll ? `<span class="marks">${ICON.done}</span>` : ''}${pic(m.icon || (k ? 'chapter2' : 'family_all'))}<span class="zh">${esc(m.chapterZh)} · ${esc(m.title.zh)}</span><small>${esc(m.title.en)}</small>
+      <span class="meter" title="${nDone} of ${nAll} exercises finished"><i style="width:${Math.max(share, 2)}%"></i></span><small><span class="mini">${ICON.done}</span> ${nDone} / ${nAll}</small></button>`;
   };
   const review = lv => `<div class="tile chap review tbu"><span class="num">★</span>${pic('tile_practice')}<span class="zh">加油复习 · 第${'一二三'[lv]}级</span><small>Personalised practice review · after Chapters ${lv * LEVEL_SIZE + 1}–${(lv + 1) * LEVEL_SIZE} · coming soon</small></div>`;
-  app.innerHTML = topBar(`你好，${esc(kid.name)}！`, 'profiles') + `<p class="note" style="margin:0 0 10px"><b class="zh">课程地图</b> · All chapters. Tap a chapter to open it. "% learned" = words and characters with a sticker (right first time on at least 2 different days). ${state.settings.chapters === 'open' ? 'All chapters are open (Settings).' : 'A chapter opens when the one before has stickers on ' + Math.round(UNLOCK_AT * 100) + '% of its words and characters.'}</p>
+  app.innerHTML = topBar(`你好，${esc(kid.name)}！`, 'profiles') + `<p class="note" style="margin:0 0 10px"><b class="zh">课程地图</b> · All chapters. Tap a chapter to open it. The bar shows how many of the chapter's exercises are finished (red ✓). Learning over several days shows as medals inside each chapter. ${state.settings.chapters === 'open' ? 'All chapters are open (Settings).' : 'A chapter opens when the one before has stickers on ' + Math.round(UNLOCK_AT * 100) + '% of its words and characters.'}</p>
     ${[0, 1, 2].map(lv => `<h3 class="zh chaphead">第${'一二三'[lv]}级 <small class="en">Level ${lv + 1}</small></h3>
       <div class="tiles coursemap">${[0, 1, 2, 3].map(j => card(lv * LEVEL_SIZE + j)).join('')}${review(lv)}</div>`).join('')}`;
   bindBack(renderProfiles);
@@ -604,7 +642,7 @@ function actListen() {
     return { key: 'w:' + w.id, text, py, showText: false,
       options: opts.map(id => ({ id, pic: WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, es: WORD[id].es, correct: id === w.id, say: id === w.id ? WORD[id].zh : null })) };
   });
-  runQuiz({ title: '听一听', rounds, actName: 'listen', onDone: () => {
+  runQuiz({ title: '听一听', rounds, actName: 'listen', part: ['listen', 'listen'], onDone: () => {
     const recent = state.log.filter(l => l.a === 'listen').slice(-6);
     const ok = recent.filter(l => l.r).length;
     if (ok >= 5 && state.levels.listen < 3) state.levels.listen++;
@@ -628,16 +666,18 @@ function actTones() {
       rounds.push({ key: 't:' + t.py, text: t.zh, py: null, promptPic: t.pic,
         options: [1, 2, 3, 4].map(n => ({ id: 'tone' + n, tone: n, label: '第' + '一二三四'[n - 1] + '声', lp: set.py[n - 1], gloss: set.zh[n - 1] + ' · ' + set.en[n - 1], hear: set.zh[n - 1], back: { pic: TONE_PIC[set.zh[n - 1]], zh: set.zh[n - 1], en: set.en[n - 1] }, es: TONE_ES[set.zh[n - 1]], correct: n === t.tone })) }); });
   }
-  runQuiz({ title: '声调', rounds, actName: 'tones' });
+  runQuiz({ title: '声调', rounds, actName: 'tones', part: ['tones', 'tones'] });
 }
 
 /* Rhyme & stories: the module's opening text first, then the picture-book stories */
 function storyPicker() {
   NAV++;
   const R = M.rhyme;
-  app.innerHTML = topBar('儿歌故事', 'home') + `<div class="tiles" style="grid-template-columns:repeat(${Math.min(3, 1 + M.stories.length)},minmax(0,1fr))">
-    <button class="tile" data-id="rhyme" style="outline:5px solid var(--sun);outline-offset:3px"><span class="stepno">★</span>${pic(R.lines[0].pic, R.lines[0].bg)}<span class="zh">${esc(R.title.zh)}</span><small>Start here · rhyme</small></button>
-    ${M.stories.map(s => `<button class="tile" data-id="${s.id}">${pic(s.pages[0].pic, s.pages[0].bg)}<span class="zh">${esc(s.title.zh)}</span><small>${esc(s.title.en)}</small></button>`).join('')}</div>`;
+  // v1.2: the page-by-page stories first, the rhyme (read in one go) last
+  const parts = partsOf(M, 'story'), nxt = nextOf(parts, p => partDone(M, 'story', p), p => partRedo(M, 'story', p));
+  const card = (id, k, pg, zh, small) => `<button class="tile" data-id="${id}" style="${id === nxt ? 'outline:5px solid var(--sun);outline-offset:3px' : ''}"><span class="stepno">${k + 1}</span>${marks(partDone(M, 'story', id), partRedo(M, 'story', id))}${pic(pg.pic, pg.bg)}<span class="zh">${esc(zh)}</span><small>${esc(small)}</small></button>`;
+  app.innerHTML = topBar('儿歌故事', 'home') + `<div class="tiles" style="grid-template-columns:repeat(${Math.min(3, parts.length)},minmax(0,1fr))">
+    ${parts.map((id, k) => { if (id === 'rhyme') return card(id, k, R.lines[0], R.title.zh, 'Rhyme'); const s = M.stories.find(x => x.id === id); return card(id, k, s.pages[0], s.title.zh, s.title.en); }).join('')}</div>`;
   bindBack(renderHome);
   app.querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => b.dataset.id === 'rhyme' ? readText(R, 'story') : readStory(M.stories.find(s => s.id === b.dataset.id))));
 }
@@ -655,21 +695,21 @@ function readText(text, actName, opts = {}) {
       ${isPoem ? `<button class="btn ghost" id="recite">🙈 我来背${en('say it from memory')}</button>` : ''}
       <button class="btn nextbtn" id="goOn">${isPoem ? '词卡 →' + en('word cards') : (text.questions ? '问题 →' + en('questions') : '完成 ✓' + en('finish'))}</button></div>
     ${isPoem && text.note ? `<p class="note">${esc(text.note)}</p>` : ''}</div>`;
-  bindBack(() => { endActivity(); renderHome(); }); bindPinyin();
+  bindBack(() => { endActivity(); isPoem ? renderHome() : storyPicker(); }); bindPinyin();
   const show = k => { cur = k; app.querySelectorAll('.rline').forEach((b, j) => { b.classList.toggle('lit', j === k); if (j === k) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); $('#rpic').innerHTML = pic(lines[k].pic, lines[k].bg); };
   const sayLine = async (k, rate) => { if (tok !== NAV) return; show(k); await Voice.say(lines[k].zh, rate); };
   const playAll = async rate => { for (let k = 0; k < lines.length; k++) { if (tok !== NAV) return; await sayLine(k, rate); await sleep(250); } };
   app.querySelectorAll('.rline').forEach(b => b.addEventListener('click', e => { if (!e.target.closest('.pybtn')) sayLine(+b.dataset.k); }));
   $('#playAll').addEventListener('click', () => playAll());
-  $('#slow').addEventListener('click', () => playAll(0.65));
+  $('#slow').addEventListener('click', () => playAll(Math.max(0.5, Math.min(0.65, state.settings.rate - 0.15))));
   if ($('#recite')) $('#recite').addEventListener('click', () => { hide = !hide; app.querySelector('.rlines').classList.toggle('hidetext', hide); $('#recite').innerHTML = hide ? '👀 看字' + en('show the words') : '🙈 我来背' + en('say it from memory'); });
   $('#goOn').addEventListener('click', () => {
     Voice.stop();
     if (!isPoem && text.questions) {
       const qs = text.questions.filter(q => q.lv <= kid.level);
-      runQuiz({ title: esc(text.title.zh), actName, rounds: qs.map((q, k) => ({ key: `s:${text.id}:${k}`, text: q.q.zh, py: q.q.py, showText: kid.lit >= 2,
+      runQuiz({ title: esc(text.title.zh), actName, part: ['story', 'rhyme'], onDone: storyPicker, rounds: qs.map((q, k) => ({ key: `s:${text.id}:${k}`, text: q.q.zh, py: q.q.py, showText: kid.lit >= 2,
         options: shuffle(q.options).map(id => ({ id, pic: WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) })) });
-    } else if (isPoem) { endActivity(); wordCards(); } else showCheer(0, renderHome);
+    } else if (isPoem) { finishPart('poem', 'poem', null); endActivity(); wordCards(); } else { finishPart('story', 'rhyme', null); showCheer(0, storyPicker); }
   });
   sleep(400).then(() => tok === NAV && playAll());
 }
@@ -707,7 +747,7 @@ function wordCards() {
       options: shuffle([c, ...shuffle(list.filter(x => x.ch !== c.ch)).slice(0, 2)]).map(x => kid.lit >= 2
         ? { id: x.ch, big: x.ch, label: x.py, gloss: x.en, hear: x.ch, es: x.es, correct: x.ch === c.ch }
         : { id: x.ch, pic: 'h_' + x.ch, label: x.ch, gloss: x.en, hear: x.ch, es: x.es, correct: x.ch === c.ch }) }));
-    runQuiz({ title: '词卡', rounds, actName: 'cards' });
+    runQuiz({ title: '词卡', rounds, actName: 'cards', part: ['cards', 'cards'] });
   };
   show();
 }
@@ -769,13 +809,14 @@ function gameDepth() {
         options: shuffle(d.options).map(o => ({ id: o.zh, pic: o.pic, big: o.pic ? null : (d.kind === 'mw' ? o.zh.slice(1, -thing.length) : o.zh), label: o.zh, lp: o.py, gloss: o.en, hear: o.zh, correct: o.zh === d.answer })),
         ...depthPair(d, word, thing) };
     });
-    runQuiz({ title: '比一比', rounds, actName: 'depth' });
+    runQuiz({ title: '比一比', rounds, actName: 'depth', part: ['depth', 'depth'] });
   });
 }
 function gamesPicker() {
   NAV++; startActivity('games');
-  app.innerHTML = topBar('游戏', 'home') + `<div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))">${GAMES.filter(g => !g.need || M[g.need]).map(g => `<button class="tile" data-id="${g.id}">
-    ${state.done['g_' + g.id] && new Date(state.done['g_' + g.id]).toDateString() === new Date().toDateString() ? `<span class="done-mark">${ICON.check}</span>` : ''}${pic(g.pic)}<span class="zh">${g.zh}</span><small>${g.en}</small></button>`).join('')}</div>`;
+  const ids = partsOf(M, 'games'), nxt = nextOf(ids, p => partDone(M, 'games', p), p => partRedo(M, 'games', p));
+  app.innerHTML = topBar('游戏', 'home') + `<div class="tiles games" style="grid-template-columns:repeat(2,minmax(0,1fr))">${GAMES.filter(g => ids.includes(g.id)).map((g, k) => `<button class="tile" data-id="${g.id}" style="${g.id === nxt ? 'outline:5px solid var(--sun);outline-offset:3px' : ''}">
+    <span class="stepno">${k + 1}</span>${marks(partDone(M, 'games', g.id), partRedo(M, 'games', g.id))}${pic(g.pic)}<span class="zh">${g.zh}</span><small>${g.en}</small></button>`).join('')}</div>`;
   bindBack(renderHome);
   app.querySelectorAll('.tile').forEach(b => b.addEventListener('click', async () => { const g = GAMES.find(x => x.id === b.dataset.id); state.done['g_' + g.id] = Date.now(); Voice.say(g.zh); await sleep(300); g.run(); }));
 }
@@ -827,7 +868,7 @@ function gameAction() {
     const pool = M.actions.filter(a => a.lv <= kid.level);
     const rounds = shuffle(list).slice(0, 4).map(a => ({ key: 'a:' + a.id, text: a.zh, py: a.py,
       options: shuffle([a, ...shuffle(pool.filter(x => x.id !== a.id)).slice(0, 2)]).map(x => ({ id: x.id, pic: x.pic, label: x.zh, gloss: x.en, hear: x.zh, correct: x.id === a.id })) }));
-    runQuiz({ title: '听指令 · 哪一个？', rounds, actName: 'game', onDone: gamesPicker });
+    runQuiz({ title: '听指令 · 哪一个？', rounds, actName: 'game', onDone: gamesPicker, part: ['games', 'action'] });
   };
   turn();
 }
@@ -838,7 +879,7 @@ function gameOrder() {
   const POOL = M.orderPool.filter(id => WORD[id]);
   const play = () => {
     if (tok !== NAV) return;
-    if (round >= ROUNDS) { showCheer(earned, gamesPicker); return; }
+    if (round >= ROUNDS) { finishPart('games', 'order', earned / ROUNDS); showCheer(earned, gamesPicker); return; }
     const seq = shuffle(POOL).slice(0, n);
     const words = seq.map(id => WORD[id].zh);
     const sentence = words.map((w, k) => k === 0 ? '先' + w : (k === n - 1 && n >= 4 ? '最后' + w : '然后' + w)).join('，') + '。';
@@ -874,8 +915,9 @@ function gameOrder() {
 // 3. Memory match: flip two cards; each card says its word. Child 1 matches picture to written word.
 function gameMemory() {
   const tok = ++NAV; NAV;
-  const pairs = kid.level >= 2 ? 6 : 4;
-  const ws = distinctPick(M.words.filter(w => w.lv === 1), pairs);
+  // v1.2 fix: the game ends when every pair on the table is found (Chapter 3 can only deal 5 distinct-looking pairs, not 6)
+  const ws = distinctPick(M.words.filter(w => w.lv === 1), kid.level >= 2 ? 6 : 4);
+  const pairs = ws.length;
   const cards = shuffle(ws.flatMap(w => [{ id: w.id, face: 'pic' }, { id: w.id, face: kid.lit >= 2 ? 'word' : 'pic' }]));
   let open = [], matched = 0, busy = false, flips = 0;
   app.innerHTML = topBar('翻一翻', 'home') + `<div class="stage"><div class="zh">翻一翻，找一样的！ <small class="en" style="display:inline">find the pairs</small></div>
@@ -887,7 +929,7 @@ function gameMemory() {
     if (open.length === 2) {
       busy = true; await sleep(900); if (tok !== NAV) return;
       const [x, y] = open.map(o => cards[+o.dataset.k]);
-      if (x.id === y.id) { open.forEach(o => o.classList.add('done')); matched++; Sfx.right(); addStars(1); if (matched === pairs) { await sleep(500); if (tok === NAV) showCheer(Math.max(0, pairs * 2 - Math.floor(flips / 2)), gamesPicker); } }
+      if (x.id === y.id) { open.forEach(o => o.classList.add('done')); matched++; Sfx.right(); addStars(1); if (matched === pairs) { finishPart('games', 'memory', null); await sleep(500); if (tok === NAV) showCheer(Math.max(0, pairs * 2 - Math.floor(flips / 2)), gamesPicker); } }
       else { open.forEach(o => o.classList.remove('up')); Sfx.soft(); }
       open = []; busy = false;
     }
@@ -905,7 +947,7 @@ function gameCatch() {
     if (tok !== NAV) return;
     if (round >= ROUNDS) {
       if (earned >= 6) state.levels.catch = Math.min(6, lvl + 1); else if (earned <= 3) state.levels.catch = Math.max(1, lvl - 1); else state.levels.catch = lvl;
-      save(); showCheer(earned, gamesPicker); return;
+      finishPart('games', 'catch', earned / ROUNDS); showCheer(earned, gamesPicker); return;
     }
     const set = distinctPick(pool, nB), target = set[Math.floor(Math.random() * set.length)];
     let mistakes = 0;
@@ -972,7 +1014,7 @@ function readStory(story) {
       <div class="book">${pic(pg.pic, pg.bg)}<div class="text"><div class="zh"><span id="sent">${esc(pg.zh)}</span></div>${pinyinLine(pg.py)}
       <div class="row" style="justify-content:flex-start"><button class="speak" id="say" aria-label="Read again">${ICON.speaker}</button>
       ${p > 0 ? `<button class="btn ghost" id="navPrev">← 上一页${en('back')}</button>` : ''}<button class="btn" id="nextPg">${p < story.pages.length - 1 ? '下一页 →' + en('next page') : '问题 →' + en('questions')}</button></div></div></div></div>`;
-    bindBack(() => { endActivity(); renderHome(); }); bindPinyin();
+    bindBack(() => { endActivity(); storyPicker(); }); bindPinyin();
     bindNav(p, k => { p = k; page(); });
     const read = async () => { $('#sent').classList.add('lit'); $('#say').classList.add('playing'); await Voice.say(pg.zh); $('#sent') && $('#sent').classList.remove('lit'); $('#say') && $('#say').classList.remove('playing'); };
     $('#say').addEventListener('click', read); $('#sent').addEventListener('click', read);
@@ -983,7 +1025,7 @@ function readStory(story) {
     const qs = story.questions.filter(q => q.lv <= kid.level);
     const rounds = qs.map((q, k) => ({ key: `s:${story.id}:${k}`, text: q.q.zh, py: q.q.py, showText: kid.lit >= 2,
       options: shuffle(q.options).map(id => ({ id, pic: WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) }));
-    runQuiz({ title: esc(story.title.zh), rounds, actName: 'story' });
+    runQuiz({ title: esc(story.title.zh), rounds, actName: 'story', part: ['story', story.id], onDone: storyPicker });
   };
   page();
 }
@@ -994,9 +1036,10 @@ const LADDER_EN = ['watched', 'traced', 'wrote with hints', 'wrote from memory']
 const LADDER_BTN = ['watch', 'trace', 'write', 'from memory'];
 function writePicker() {
   NAV++;
-  app.innerHTML = topBar('写字', 'home') + `<div class="tiles" style="grid-template-columns:repeat(4,minmax(0,1fr))">${myChars().map(c => {
+  const ids = partsOf(M, 'write'), nxt = nextOf(ids, p => partDone(M, 'write', p), p => partRedo(M, 'write', p));
+  app.innerHTML = topBar('写字', 'home') + `<div class="tiles writegrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">${myChars().map(c => {
     const lvl = (state.chars[c.ch] || {}).lvl || 0;
-    return `<button class="tile" data-ch="${esc(c.ch)}">${pic('h_' + c.ch)}<span class="zh">${esc(c.ch)} <small class="en" style="display:inline">${esc(c.en)}</small></span>
+    return `<button class="tile" data-ch="${esc(c.ch)}" style="${c.ch === nxt ? 'outline:5px solid var(--sun);outline-offset:3px' : ''}">${marks(partDone(M, 'write', c.ch), partRedo(M, 'write', c.ch))}${pic('h_' + c.ch)}<span class="zh">${esc(c.ch)} <small class="en" style="display:inline">${esc(c.en)}</small></span>
       <span style="display:flex;gap:2px">${[1, 2, 3, 4].map(n => n <= lvl ? STAR.replace('<svg', '<svg width="22" height="22"') : '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="#d8cbb5" stroke-width="1.5"/></svg>').join('')}</span></button>`; }).join('')}</div>`;
   bindBack(renderHome);
   app.querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => writeChar(CHAR[b.dataset.ch])));
@@ -1005,7 +1048,7 @@ function writeChar(c) {
   startActivity('write');
   const st = state.chars[c.ch] || (state.chars[c.ch] = { lvl: 0, recall: 0, hist: [] });
   const maxLvl = kid.lit >= 2 ? 4 : 3;
-  let step = Math.min(st.lvl + 1, maxLvl), writer = null, earned = 0, watchRun = 0, guide = () => {}; const tok = ++NAV;
+  let step = Math.min(st.lvl + 1, maxLvl), writer = null, earned = 0, watchRun = 0, finalTries = 0, guide = () => {}; const tok = ++NAV;
   const draw = () => {
     if (tok !== NAV) return;
     watchRun++; if (writer) { try { writer.cancelQuiz(); } catch { /* ignore */ } }
@@ -1015,7 +1058,7 @@ function writeChar(c) {
       <div class="row"><button class="speak" id="say" aria-label="Listen">${ICON.speaker}</button>${pinyinLine(c.py + ' · ' + c.word.zh + ' ' + c.word.py, 'c:' + c.ch)}
       ${step > 1 && step < 4 ? `<button class="btn ghost" id="watch">看${en('watch again')}</button>` : ''}<button class="btn ghost" id="go">↻ ${step === 1 ? '再看' + en('watch again') : '重来' + en('start over')}</button>
       ${step === 1 ? `<button class="btn nextbtn" id="myTurn">✍️ 我来写 →${en('my turn to write')}</button>` : ''}</div></div>`;
-    bindBack(() => { endActivity(); renderHome(); }); bindPinyin();
+    bindBack(() => { endActivity(); writePicker(); }); bindPinyin();
     // previous / next character, always available
     const L = myChars(), idx = L.findIndex(x => x.ch === c.ch), nc = L[(idx + 1) % L.length], pc = L[(idx - 1 + L.length) % L.length];
     app.querySelector('.top .stars').insertAdjacentHTML('beforebegin', `<div class="charnav"><button class="btn ghost" id="prevC" aria-label="previous character">‹ ${esc(pc.ch)}${en('previous')}</button><button class="btn ghost" id="nextC" aria-label="next character">${esc(nc.ch)} ›${en('next character')}</button></div>`);
@@ -1077,6 +1120,8 @@ function writeChar(c) {
   const finishStep = async mistakes => {
     const passed = step === 1 || (step === 2) || (step === 3 && mistakes <= 3) || (step === 4 && mistakes <= 1);
     st.hist.push({ t: Date.now(), step, m: mistakes });
+    // The character counts as finished when the last step of the ladder is passed; needing more than one try there shows ↻
+    if (step === maxLvl) { finalTries++; if (passed) finishPart('write', c.ch, finalTries === 1 ? 1 : 0); }
     if (st.hist.length > 40) st.hist = st.hist.slice(-40);
     if (passed) {
       if (step === 4) { st.recall++; st.lastRecall = Date.now(); }
@@ -1171,32 +1216,46 @@ function actSpeak() {
   let i = 0, earned = 0; const tok = ++NAV; const saidSet = new Set();
   const turn = async () => {
     if (tok !== NAV) return;
-    if (i >= turns.length) { showCheer(earned); return; }
+    if (i >= turns.length) { if (saidSet.size >= turns.length) finishPart('speak', 'speak', null); showCheer(earned); return; }
     const t = turns[i];
     const q = t.type === 'retell' ? M.retell.prompt : t.type === 'dlg' ? t.d.q : { zh: t.w.zh, py: t.w.py };
     const a = t.type === 'retell' ? { zh: t.p.zh, py: t.p.py } : t.type === 'dlg' ? (kid.id === 'kid2' && t.d.aYounger ? t.d.aYounger : t.d.a) : { zh: t.w.zh, py: t.w.py };
     const picKey = t.type === 'retell' ? t.p.pic : t.type === 'dlg' ? t.d.pic : t.w.pic;
     const sid = t.type === 'retell' ? 'rt-' + t.st.id + '-' + t.n : t.d ? t.d.id : t.w.id;
+    const rec = Recorder.available, micLabel = label => `${ICON.mic.replace('<svg', '<svg width="26" height="26" style="vertical-align:middle"')} ${label}`;
+    // v1.2 Speak, one clear flow: ① the question plays (🔊 hears it again) ② the child records ③ the model answer plays
+    // ④ the parent taps said it all / said some / not yet; "listen again" and "listen to me" sit side by side
     app.innerHTML = topBar('说一说', 'home') + `<div class="stage">${progressDots(i, turns.length)}
       <div class="book">${pic(picKey, '#fff6e6')}<div class="text">
-        <div class="zh" style="font-size:clamp(26px,3.6vw,38px)">${t.type === 'retell' ? `<small class="en" style="display:block;font-size:15px">Tell the story · picture ${t.n + 1} of ${t.st.pages.length} (${esc(t.st.title.en)})</small><small class="en" style="display:block;font-size:13px;margin-bottom:4px">Your child says in Mandarin what happens in this picture. Then tap 我说好了 to see the sentence from the story.</small>` : ''}${t.type === 'echo' ? '跟我说：' : ''}${esc(q.zh)}</div>${pinyinLine(q.py, 'd:' + sid)}${q.en || (t.w && t.w.en) ? `<small class="en" style="display:block;margin-top:2px">${esc(q.en || t.w.en)}</small>` : ''}
-        <div class="row" style="justify-content:flex-start"><button class="speak" id="say" aria-label="Listen">${ICON.speaker}</button>
-          ${Recorder.available ? `<button class="btn coral" id="rec">${ICON.mic.replace('<svg', '<svg width="26" height="26" style="vertical-align:middle"')} 录音</button>` : ''}
-          <button class="btn" id="said">我说好了！${en('I said it')}</button></div>
+        <div class="zh" style="font-size:clamp(26px,3.6vw,38px)">${t.type === 'retell' ? `<small class="en" style="display:block;font-size:15px">Tell the story · picture ${t.n + 1} of ${t.st.pages.length} (${esc(t.st.title.en)})</small><small class="en" style="display:block;font-size:13px;margin-bottom:4px">Your child says in Mandarin what happens in this picture.</small>` : ''}${t.type === 'echo' ? '跟我说：' : ''}${esc(q.zh)}</div>${pinyinLine(q.py, 'd:' + sid)}${q.en || (t.w && t.w.en) ? `<small class="en" style="display:block;margin-top:2px">${esc(q.en || t.w.en)}</small>` : ''}
+        <div class="row" id="askRow" style="justify-content:flex-start"><button class="speak" id="say" aria-label="Hear the question again">${ICON.speaker}</button>
+          ${rec ? `<button class="btn coral" id="rec">${micLabel('录音')}${en('record')}</button>` : ''}
+          <button class="btn ${rec ? 'hidden' : ''}" id="said">我说好了！${en('I said it')}</button></div>
+        <div id="mine"></div>
         <div id="model" class="hidden"><div class="zh" style="font-size:clamp(24px,3.2vw,34px);color:var(--bamboo)">${esc(a.zh)}</div>${pinyinLine(a.py)}${a.en || (t.p && t.p.en) || (t.w && t.w.en) ? `<small class="en" style="display:block;margin-top:2px">${esc(a.en || (t.p && t.p.en) || t.w.en)}</small>` : ''}
-          <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost" id="again">再听一次${en('listen again')}</button></div>
+          <div class="row listen2"><button class="btn ghost" id="again">再听一次${en('listen again')}</button><button class="btn ghost hidden" id="playMine">▶ 听我自己${en('listen to me')}</button></div>
           <div class="note" style="margin-top:8px">Parent: how much did your child say out loud? (No need to judge the Mandarin: the tutor checks accuracy.)</div>
-          <div class="pchk"><button class="btn" data-q="1">✓ 都说了${en('said it all')}</button><button class="btn ghost" data-q="0.5">≈ 说了一些${en('said some')}</button><button class="btn ghost" data-q="0">✗ 还没说${en('not yet')}</button></div>
-          <div class="row hidden" id="nextRow" style="justify-content:flex-start"><button class="btn nextbtn" id="nextT">下一个 →${en('next')}</button></div></div>
-        <div id="mine"></div></div></div><div class="row">${navButtons(i, turns.length)}</div></div>`;
+          <div class="pchk"><button class="btn said-all" data-q="1">✓ 都说了${en('said it all')}</button><button class="btn said-some" data-q="0.5">≈ 说了一些${en('said some')}</button><button class="btn said-not" data-q="0">✗ 还没说${en('not yet')}</button></div>
+          <div class="row hidden" id="nextRow" style="justify-content:flex-start"><button class="btn nextbtn" id="nextT">下一个 →${en('next')}</button></div></div></div></div>
+      <div class="row">${navButtons(i, turns.length)}</div></div>`;
     bindBack(() => { Recorder.cancel(); endActivity(); renderHome(); }); bindPinyin();
     bindNav(i, k => { Recorder.cancel(); i = k; turn(); });
-    const ask = async () => { Recorder.cancel(); $('#say').classList.add('playing'); await Voice.say(t.type === 'echo' ? q.zh : q.zh); $('#say') && $('#say').classList.remove('playing'); };
+    let myUrl = null;
+    const ask = async () => { if (Recorder.cur) return; /* never cut a recording short */ const s = $('#say'); if (!s) return; s.classList.add('playing'); await Voice.say(q.zh); $('#say') && $('#say').classList.remove('playing'); };
     $('#say').addEventListener('click', ask);
-    if (Recorder.available) {
+    // ③ show and play the model answer
+    const showModel = async () => {
+      if (tok !== NAV || !$('#model')) return;
+      $('#askRow').classList.add('hidden'); $('#model').classList.remove('hidden'); bindPinyin($('#model')); $('#navNext') && $('#navNext').classList.add('hidden');
+      if (myUrl) $('#playMine').classList.remove('hidden');
+      const b = $('#again'); b.classList.add('playing'); await Voice.say(a.zh); $('#again') && $('#again').classList.remove('playing');
+    };
+    $('#said').addEventListener('click', () => { Recorder.cancel(); Sfx.right(); showModel(); });
+    $('#again').addEventListener('click', async () => { Recorder.cancel(); const b = $('#again'); b.classList.add('playing'); await Voice.say(a.zh); $('#again') && $('#again').classList.remove('playing'); });
+    $('#playMine').addEventListener('click', async () => { if (!myUrl) return; Voice.stop(); const b = $('#playMine'); b.classList.add('playing'); await Recorder.play(myUrl); $('#playMine') && $('#playMine').classList.remove('playing'); });
+    if (rec) {
       // Up to 6 s for a word, 10 s for a dialogue answer, 20 s for retelling a picture; tap 停 to stop sooner
       const maxMs = t.type === 'echo' ? 6000 : t.type === 'retell' ? 20000 : 10000;
-      const micLabel = label => `${ICON.mic.replace('<svg', '<svg width="26" height="26" style="vertical-align:middle"')} ${label}`;
       let live = null;
       $('#rec').addEventListener('click', async () => {
         const btn = $('#rec'), mine = $('#mine'); if (!btn) return;
@@ -1209,36 +1268,29 @@ function actSpeak() {
           btn.disabled = false; btn.classList.add('recording');
           btn.innerHTML = `<span class="recdot"></span> 停 ${en('stop')}`;
           mine.innerHTML = `<div class="note" style="margin-top:8px"><b>Speak now!</b> Tap 停 when finished.</div>`;
-          const url = await live.done; live = null;
+          myUrl = await live.done; live = null;
           if (!btn.isConnected) return;
-          btn.classList.remove('recording'); btn.innerHTML = micLabel('再录');
-          mine.innerHTML = `<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost" id="playMine">▶ 听我自己${en('listen to me')}</button></div>`;
-          mine.querySelector('#playMine').addEventListener('click', async () => { const b = mine.querySelector('#playMine'); b.classList.add('playing'); await Recorder.play(url); b.classList.remove('playing'); });
-          mine.querySelector('#playMine').classList.add('playing'); await Recorder.play(url); mine.querySelector('#playMine') && mine.querySelector('#playMine').classList.remove('playing');
+          mine.innerHTML = ''; Sfx.right();
+          await sleep(250); showModel();                          // recording done → hear the model answer
         } catch (e) {
           live = null; Recorder.session('playback');
           if (!btn.isConnected) return;
-          btn.disabled = false; btn.classList.remove('recording'); btn.innerHTML = micLabel('录音');
+          btn.disabled = false; btn.classList.remove('recording'); btn.innerHTML = micLabel('录音') + en('record');
           mine.innerHTML = `<div class="note" style="margin-top:8px">${esc(Recorder.problem(e))}</div>`;
+          $('#said') && $('#said').classList.remove('hidden');   // the child can still go on without a recording
         }
       });
     }
-    $('#said').addEventListener('click', async () => {
-      Recorder.cancel(); $('#said').classList.add('hidden'); $('#model').classList.remove('hidden'); bindPinyin($('#model')); $('#navNext') && $('#navNext').classList.add('hidden');
-      Sfx.right();
-      await Voice.say(a.zh);
-    });
-    $('#again').addEventListener('click', () => { Recorder.cancel(); Voice.say(a.zh); });
     $('#nextT').addEventListener('click', () => { Voice.stop(); i++; turn(); });
     app.querySelectorAll('.pchk .btn').forEach(b => b.addEventListener('click', () => {
-      const q = +b.dataset.q;
-      app.querySelectorAll('.pchk .btn').forEach(x => { x.disabled = true; x.classList.toggle('ghost', x !== b); });
+      const v = +b.dataset.q;
+      app.querySelectorAll('.pchk .btn').forEach(x => { x.classList.toggle('picked', x === b); x.classList.toggle('dim', x !== b); });
       if (!saidSet.has(i)) {  // first check only; revisits don't count twice
         saidSet.add(i);
-        record('d:' + sid, q === 1, q === 0.5 ? 1 : 2, 'speak', undefined, q);
-        if (q > 0) { earned++; addStars(1); }
+        record('d:' + sid, v === 1, v === 0.5 ? 1 : 2, 'speak', undefined, v);
+        if (v > 0) { earned++; addStars(1); }
       }
-      if (q === 1) Sfx.right(); else Voice.say(a.zh);  // not yet: hear the model once more
+      if (v === 1) Sfx.right(); else Voice.say(a.zh);  // not yet / some: hear the model once more
       $('#nextRow').classList.remove('hidden');
     }));
     await sleep(300); if (tok === NAV) ask();
@@ -1312,7 +1364,9 @@ async function renderParent(childId, view = 'report') {
   const AW = LIVE.flatMap(m => m.words), AC = LIVE.flatMap(m => m.chars), AD = LIVE.flatMap(m => m.dialogues), chN = k => LIVE.indexOf(modOf[k]) + 1;
   const id = childId || (kid && kid.id) || 'kid1';
   const s = Object.assign(freshState(id), (await Store.load('academy-' + id)) || {});
+  const hadV2 = s.settings && s.settings.rateV2;
   s.settings = Object.assign(freshState(id).settings, s.settings || {});
+  if (!hadV2 && s.settings.rate === 0.9) s.settings.rate = 0.8;  // same v1.2 slower default as openKid
   if (!s.settings.chaptersChosen) s.settings.chapters = 'open';
   const week = [...Array(7)].map((_, k) => { const d = new Date(); d.setDate(d.getDate() - k); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
   const mins = Math.round(week.reduce((a, d) => a + (s.days[d] || 0), 0) / 60);
@@ -1387,7 +1441,7 @@ async function renderParent(childId, view = 'report') {
 `;
   const settingsHtml = `    <p class="note">Pinyin, speed, sounds and reset are for <b>${esc(KIDS[id].name)}</b> (switch child above). The voice applies to this device.</p><h2>${esc(KIDS[id].name)}</h2><div class="panel" style="display:grid;gap:12px">
       <div>Pinyin: ${seg('pinyin', 0, [['off', 'Off'], ['tap', 'Tap to show'], ['on', 'Always']])}</div>
-      <div>Voice speed: ${seg('rate', 0, [[0.7, 'Slow'], [0.8, 'Gentle'], [0.9, 'Normal'], [1, 'Natural']])}</div>
+      <div>Voice speed: ${seg('rate', 0, [[0.6, 'Very slow'], [0.7, 'Slow'], [0.8, 'Gentle (default)'], [0.9, 'Normal'], [1, 'Natural']])}</div>
       <div>Spanish help 🇪🇸: ${seg('es', 0, [[true, 'On'], [false, 'Off']])} <span class="note">A 🇪🇸 button says the word in Spanish (Spain), only when tapped and only after the Mandarin.</span></div>
       <div>Chapters: ${seg('chapters', 0, [['locked', 'Open one by one'], ['open', 'All open']])} <span class="note">One by one: the next chapter opens at ${Math.round(UNLOCK_AT * 100)}% stickers in the one before.</span></div>
       <div>Sounds: ${seg('sound', 0, [[true, 'On'], [false, 'Off']])} &nbsp; Celebrations: ${seg('effects', 0, [[true, 'On'], [false, 'Off']])}</div>
@@ -1425,7 +1479,7 @@ ${view === 'settings' ? settingsHtml : reportHtml}</div>`;
   });
   app.querySelectorAll('.seg[data-set] button').forEach(b => b.addEventListener('click', async () => {
     const name = b.parentElement.dataset.set; let v = b.dataset.v; v = v === 'true' ? true : v === 'false' ? false : isNaN(+v) ? v : +v;
-    s.settings[name] = v; if (name === 'chapters') s.settings.chaptersChosen = true;
+    s.settings[name] = v; if (name === 'chapters') s.settings.chaptersChosen = true; s.settings.rateV2 = true;
     Store.save('academy-' + id, s); if (kid && kid.id === id) { state.settings[name] = v; state.settings.chaptersChosen = s.settings.chaptersChosen; } again(id);
   }));
   $('#voiceSel')?.addEventListener('change', e => { try { localStorage.setItem('pma-voice', e.target.value); } catch { /* ignore */ } Voice.voice = Voice.all.find(v => v.voiceURI === e.target.value) || Voice.voice; Voice.say('你好，我是豆豆。', 0.85); });
