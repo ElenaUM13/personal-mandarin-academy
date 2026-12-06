@@ -49,7 +49,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.2.0-github';
+const APP_VERSION = '1.2.1-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -577,7 +577,7 @@ function renderHome(greet) {
   const medal = (t, n) => `<span class="mini">${PIC('medal_' + t)}</span> ${n}`;
   const weakN = weakKeys().length;
   app.innerHTML = topBar(`你好，${esc(kid.name)}！`, 'profiles') +
-    `<div class="chapter"><div class="anim wavey">${PIC('mascot')}</div><div style="flex:1"><small class="en medals" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${esc(M.chapterEn)} · <span class="mini">${ICON.done}</span> ${nDone} of ${ids.length} exercises finished · learned: ${medal('bronze', nB)} ${medal('silver', nS)} ${medal('gold', nG)} of ${all.length} words &amp; characters</small>
+    `<div class="chapter"><div class="anim wavey">${PIC('mascot')}</div><div style="flex:1"><small class="en medals" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${esc(M.chapterEn)} · <span class="mini">${ICON.done}</span> ${nDone} of ${ids.length} exercises finished${ids.some(g => groupRedo(M, g)) ? ` · <span class="mini">${ICON.redo}</span> some to practise again` : ''} · learned: ${medal('bronze', nB)} ${medal('silver', nS)} ${medal('gold', nG)} of ${all.length} words &amp; characters</small>
        <div class="zh" style="font-size:clamp(22px,3vw,30px);font-weight:800">${esc(M.chapterZh)} · ${esc(M.title.zh)}</div>${pinyinLine(M.title.py)}
        <div class="meter" style="margin-top:6px" title="${nDone} of ${ids.length} exercises finished"><i style="width:${Math.max(share, 1)}%"></i></div></div></div>
      <div class="tiles path">${pathActs().map((a, k) => tile(a, k + 1)).join('')}</div>
@@ -605,8 +605,9 @@ function renderMap(greet) {
     if (!m) return `<div class="tile chap tbu"><span class="num">${k + 1}</span>${pic('card_back')}<span class="zh">${zh}</span><small>Chapter ${k + 1} · coming soon</small></div>`;
     if (!chapterOpen(k)) return `<button class="tile chap locked" data-locked="${k}"><span class="num">${k + 1}</span>${pic('lock')}<span class="zh">${esc(m.chapterZh)} · ${esc(m.title.zh)}</span><small>Opens at ${Math.round(UNLOCK_AT * 100)}% of Chapter ${k} (now ${Math.round(chapterShare(LIVE[k - 1]) * 100)}%)</small></button>`;
     const nAll = pathActsOf(m).length, nDone = groupsDone(m), share = Math.round(100 * nDone / nAll);
-    return `<button class="tile chap ${m === M ? 'on' : ''}" data-chap="${k}"><span class="num">${k + 1}</span>${nDone === nAll ? `<span class="marks">${ICON.done}</span>` : ''}${pic(m.icon || (k ? 'chapter2' : 'family_all'))}<span class="zh">${esc(m.chapterZh)} · ${esc(m.title.zh)}</span><small>${esc(m.title.en)}</small>
-      <span class="meter" title="${nDone} of ${nAll} exercises finished"><i style="width:${Math.max(share, 2)}%"></i></span><small><span class="mini">${ICON.done}</span> ${nDone} / ${nAll}</small></button>`;
+    const redo = pathActsOf(m).some(a => groupRedo(m, a.id));  // some exercise needs reinforcing, even if finished
+    return `<button class="tile chap ${m === M ? 'on' : ''}" data-chap="${k}"><span class="num">${k + 1}</span>${marks(nDone === nAll, redo)}${pic(m.icon || (k ? 'chapter2' : 'family_all'))}<span class="zh">${esc(m.chapterZh)} · ${esc(m.title.zh)}</span><small>${esc(m.title.en)}</small>
+      <span class="meter" title="${nDone} of ${nAll} exercises finished"><i style="width:${Math.max(share, 2)}%"></i></span><small><span class="mini">${ICON.done}</span> ${nDone} / ${nAll}${redo ? ` <span class="mini">${ICON.redo}</span>` : ''}</small></button>`;
   };
   const review = lv => `<div class="tile chap review tbu"><span class="num">★</span>${pic('tile_practice')}<span class="zh">加油复习 · 第${'一二三'[lv]}级</span><small>Personalised practice review · after Chapters ${lv * LEVEL_SIZE + 1}–${(lv + 1) * LEVEL_SIZE} · coming soon</small></div>`;
   app.innerHTML = topBar(`你好，${esc(kid.name)}！`, 'profiles') + `<p class="note" style="margin:0 0 10px"><b class="zh">课程地图</b> · All chapters. Tap a chapter to open it. The bar shows how many of the chapter's exercises are finished (red ✓). Learning over several days shows as medals inside each chapter. ${state.settings.chapters === 'open' ? 'All chapters are open (Settings).' : 'A chapter opens when the one before has stickers on ' + Math.round(UNLOCK_AT * 100) + '% of its words and characters.'}</p>
