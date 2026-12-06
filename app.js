@@ -16,7 +16,9 @@ const modOf = {};
 LIVE.forEach(m => { m.words.forEach(w => modOf['w:' + w.id] = m); m.chars.forEach(c => modOf['c:' + c.ch] = m); m.tonePairs.forEach(p => [p.a, p.b].forEach(t => modOf['t:' + t.py] = m)); });
 const WORD = Object.fromEntries(LIVE.flatMap(m => m.words).map(w => [w.id, w]));
 const CHAR = Object.fromEntries(LIVE.flatMap(m => m.chars).map(c => [c.ch, c]));
-const myChars = () => M.chars.filter(c => kid.lit >= 2 || !c.poem || c.easy);
+// Characters this child writes. read: true = recognise only (nobody writes it); older: true = written by child 1 only.
+const writesChar = c => !c.read && (kid.lit >= 2 || (!c.older && (!c.poem || c.easy)));
+const myChars = () => M.chars.filter(writesChar);
 const TONES_OF = () => M.tonePairs.flatMap(p => [p.a, p.b]);
 const TONE = Object.fromEntries(LIVE.flatMap(m => m.tonePairs.flatMap(p => [p.a, p.b])).map(t => [t.py, t]));
 // Each syllable in the four tones, with a real character for the device voice to read (checked with a native speaker list in Parent view)
@@ -31,13 +33,15 @@ const TONE_ES = { 妈: 'mamá', 麻: 'entumecido', 马: 'caballo', 骂: 'regaña
   书: 'libro', 熟: 'maduro', 鼠: 'ratón', 树: 'árbol', 鱼: 'pez', 雨: 'lluvia', 玉: 'jade', 烟: 'humo', 盐: 'sal', 眼: 'ojo', 燕: 'golondrina',
   包: 'bollo', 雹: 'granizo', 饱: 'lleno', 抱: 'abrazar', 猪: 'cerdo', 竹: 'bambú', 煮: 'cocer', 住: 'vivir', 鼻: 'nariz', 笔: 'lápiz', 币: 'moneda',
   抛: 'lanzar', 袍: 'túnica', 跑: 'correr', 泡: 'burbuja', 衣: 'ropa', 姨: 'tía', 椅: 'silla',
-  哭: 'llorar', 裤: 'pantalones', 小: 'pequeño', 笑: 'reír', 心: 'corazón', 信: 'carta', 雷: 'trueno', 累: 'cansado' };
+  哭: 'llorar', 裤: 'pantalones', 小: 'pequeño', 笑: 'reír', 心: 'corazón', 信: 'carta', 雷: 'trueno', 累: 'cansado',
+  买: 'comprar', 卖: 'vender', 左: 'izquierda', 坐: 'sentarse', 贵: 'caro', 鬼: 'fantasma', 七: 'siete', 骑: 'montar', 起: 'levantarse', 气: 'aire' };
 // Picture for each tone-set word: a wrong tone card flips to show what its sound means. Rare words show the character.
 const TONE_PIC = { 妈: 'mom', 麻: 't_numb', 马: 'horse', 骂: 't_scold', 猫: 'cat', 毛: 't_fur', 帽: 'hat', 汤: 'soup', 糖: 'candy', 躺: 'lie', 烫: 't_hot',
   书: 'book', 熟: 't_ripe', 鼠: 't_mouse', 树: 'tree', 鱼: 'fish', 雨: 'p_rain', 玉: 't_jade', 烟: 't_smoke', 盐: 'salt', 眼: 'eye', 燕: 't_swallow',
   包: 'baozi', 雹: 't_hail', 饱: 't_full', 抱: 'yongbao',
   猪: 't_pig', 竹: 't_bamboo', 煮: 't_cook', 住: 't_live', 鼻: 'act_nose', 笔: 't_pencil', 币: 't_coin',
-  抛: 't_throw', 袍: 't_robe', 跑: 't_run', 泡: 't_bubbles', 衣: 'chuanyifu', 姨: 't_aunt', 椅: 't_chair' };
+  抛: 't_throw', 袍: 't_robe', 跑: 't_run', 泡: 't_bubbles', 衣: 'chuanyifu', 姨: 't_aunt', 椅: 't_chair',
+  七: 'tn_seven', 骑: 'ny_bike', 起: 'qichuang', 气: 'h_气' };
 const toneBase = py => py.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const KIDS = {
   // level = listening/speaking difficulty (equal for both); lit = reading & writing (child 1 is learning to read and write)
@@ -49,7 +53,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.2.1-github';
+const APP_VERSION = '1.3.0-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -292,7 +296,7 @@ function record(key, firstTry, mistakes, act, wrongPick, score) {
 function recordInner(key, firstTry, mistakes, act, wrongPick, score) {
   const it = item(key); const stk = /^[wc]:/.test(key), before = stk ? stickerOf(key) : 'none';
   it.seen++; if (firstTry) it.ok++; else it.bad++; it.last = Date.now();
-  if (firstTry) { const d = today(); it.okDays = (it.okDays || []).filter(x => x !== d).concat(d).slice(-10); }
+  if (firstTry) { const d = today(); it.okDays = (it.okDays || []).filter(x => x !== d).concat(d).slice(-10); if (!it.firstOk) it.firstOk = d; }
   if (fsrs && /^[wct]:/.test(key)) {
     try {
       const now = new Date();
@@ -317,16 +321,20 @@ function addStars(n) {
   const c = $('#starCount'); if (c) { c.textContent = state.stars; const b = $('#albumBtn'); if (b) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } }
   const f = document.createElement('div'); f.className = 'plus1'; f.textContent = '+' + n + ' ⭐'; document.body.appendChild(f); setTimeout(() => f.remove(), 1100);
 }
-const STK_OF = m => [...m.words.map(w => ({ key: 'w:' + w.id, zh: w.zh, en: w.en, pic: w.pic })), ...m.chars.filter(c => kid.lit >= 2 || !c.poem || c.easy || state.items['c:' + c.ch]).map(c => ({ key: 'c:' + c.ch, zh: c.ch, en: c.en, pic: 'h_' + c.ch }))];
+const STK_OF = m => [...m.words.map(w => ({ key: 'w:' + w.id, zh: w.zh, en: w.en, pic: w.pic })), ...m.chars.filter(c => writesChar(c) || c.read || state.items['c:' + c.ch]).map(c => ({ key: 'c:' + c.ch, zh: c.ch, en: c.en, pic: 'h_' + c.ch }))];
 const STK = () => LIVE.flatMap(STK_OF);
 // Sticker tiers are earned over several days, so they mean real learning:
-// bronze = right first time on 2 different days; silver = 3 days and 70%+ right; gold = 4 days, 80%+ right and still remembered over a week (spaced review).
+// bronze = right first time on 2 different days; silver = 3 days and 70%+ right;
+// gold = 4 days, 80%+ right, and right first time again at least 2 weeks after the first time (decision 2026-12-06; was 1 week).
+const GOLD_GAP_DAYS = 14;
+const dayGap = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
 const TIERS = { none: 0, bronze: 1, silver: 2, gold: 3 };
 const TIER_ZH = { bronze: '铜贴纸', silver: '银贴纸', gold: '金贴纸' };
 function stickerOf(key) {
   const it = state.items[key]; if (!it) return 'none';
   const days = (it.okDays || []).length, acc = it.seen ? it.ok / it.seen : 0;
-  if (days >= 4 && acc >= 0.8 && it.card && it.card.stability >= 7) return 'gold';
+  const ok = it.okDays || [], first = it.firstOk || ok[0];
+  if (days >= 4 && acc >= 0.8 && first && ok.length && dayGap(first, ok[ok.length - 1]) >= GOLD_GAP_DAYS) return 'gold';
   if (days >= 3 && acc >= 0.7) return 'silver';
   if (days >= 2) return 'bronze';
   return 'none';
@@ -352,7 +360,7 @@ function openAlbum() {
     ${[M, ...LIVE.filter(x => x !== M)].map(m => { const l = STK_OF(m); return `<h3 class="zh" style="margin:10px 0 0;align-self:start">${esc(m.chapterZh)} · ${esc(m.title.zh)} <small class="en" style="display:inline">${esc(m.chapterEn)}</small></h3>
     <h4 class="zh" style="margin:4px 0 0;align-self:start">词语 <small class="en" style="display:inline">words</small></h4>${grid(l.filter(x => x.key[0] === 'w'))}
     <h4 class="zh" style="margin:4px 0 0;align-self:start">汉字 <small class="en" style="display:inline">characters</small></h4>${grid(l.filter(x => x.key[0] === 'c'))}`; }).join('')}
-    <p class="note">Stickers take several days: 🥉 bronze = right on the first try on 2 different days · 🥈 silver = 3 days and mostly right · 🥇 gold = 4 days, almost always right, and still remembered a week later.</p></div>`;
+    <p class="note">Stickers take several days: 🥉 bronze = right on the first try on 2 different days · 🥈 silver = 3 days and mostly right · 🥇 gold = 4 days, almost always right, and still remembered two weeks later.</p></div>`;
   overlay.classList.remove('hidden');
   overlay.querySelectorAll('.stk').forEach(b => b.addEventListener('click', () => { const x = stickerInfo(b.dataset.key); if (x && stickerOf(x.key) !== 'none') Voice.say(x.zh); }));
   $('#albumClose').addEventListener('click', () => { overlay.classList.add('hidden'); overlay.innerHTML = ''; });
@@ -363,7 +371,7 @@ function startActivity(name) { actStart = Date.now(); state.done[doneKey(name)] 
 const PRACTICE_BELOW = 0.7;
 const partsOf = (m, g) => {
   if (g === 'story') return [...m.stories.map(s => s.id), ...(m.rhyme ? ['rhyme'] : [])];
-  if (g === 'write') return m.chars.filter(c => kid.lit >= 2 || !c.poem || c.easy).map(c => c.ch);
+  if (g === 'write') return m.chars.filter(writesChar).map(c => c.ch);
   if (g === 'games') return GAMES.filter(x => !x.need || m[x.need]).map(x => x.id);
   return [g];
 };
@@ -547,12 +555,14 @@ const ACTS = [
   { id: 'listen', zh: '听一听', en: 'Listen', pic: 'tile_listen', run: () => actListen() },
   { id: 'tones', zh: '声调', en: 'Tones', pic: 'tile_tones', run: () => actTones() },
   // Word depth (gate 4) is a core exercise in the path from Chapter 3, not a game; its name follows what the chapter contains
-  { id: 'depth', zh: '比一比', get en() { const k = (M.depth || []).map(d => d.kind); return ['Opposites', k.includes('mw') && 'measure words', k.includes('deg') && 'how much'].filter(Boolean).join(' & '); }, pic: 'tile_depth', need: 'depth', run: () => gameDepth() },
+  { id: 'depth', zh: '比一比', get en() { const k = (M.depth || []).map(d => d.kind); return ['Opposites', k.includes('mw') && 'measure words', k.includes('deg') && 'how much', k.includes('fam') && 'word families'].filter(Boolean).join(' & '); }, pic: 'tile_depth', need: 'depth', run: () => gameDepth() },
   { id: 'write', zh: '写字', en: 'Write', pic: 'tile_write', run: () => writePicker() },
   { id: 'speak', zh: '说一说', en: 'Speak', pic: 'tile_speak', run: () => actSpeak() },
-  { id: 'games', zh: '游戏', en: 'Games', pic: 'tile_games', run: () => gamesPicker() }
+  { id: 'games', zh: '游戏', en: 'Games', pic: 'tile_games', run: () => gamesPicker() },
+  // Level 2+: a short story the child has never seen, made of known words (unseen-material check, gate 15)
+  { id: 'newstory', zh: '新故事', en: 'New story', pic: 'tile_newstory', need: 'newStory', run: () => actNewStory() }
 ];
-const pathActsOf = m => ACTS.filter(a => !a.need || (m[a.need] && m[a.need].length));
+const pathActsOf = m => ACTS.filter(a => !a.need || (Array.isArray(m[a.need]) ? m[a.need].length : !!m[a.need]));
 const pathActs = () => pathActsOf(M);
 const groupsDone = m => pathActsOf(m).filter(a => groupDone(m, a.id)).length;
 const EXTRAS = [
@@ -719,7 +729,7 @@ function poemCorner() { readText(M.poem, 'poem'); }
 /* Word cards (after the poem): picture-character, character, sound, Pinyin and English; tap to flip. Then a quick check. */
 function wordCards() {
   startActivity('cards');
-  const tok = ++NAV, list = M.chars.filter(c => c.poem); let i = 0;
+  const tok = ++NAV, list = M.chars.filter(c => c.poem || c.read); let i = 0;
   const show = () => {
     if (tok !== NAV) return;
     const c = list[i];
@@ -727,7 +737,7 @@ function wordCards() {
       <button class="flash" id="card" aria-label="Flip the card"><div class="side a">${PIC('h_' + c.ch)}</div>
         <div class="side b"><span class="zh fch">${esc(c.ch)}</span><span class="pyt fpy">${esc(c.py)}</span><b class="fen">${esc(c.en)}</b>
           <span class="zh fword">${esc(c.word.zh)} <span class="pyt">${esc(c.word.py)}</span></span><small class="en">${esc(c.word.en)}</small>
-          <span class="tag">${c.real ? '真的 · real picture origin' : '记忆故事 · memory picture'}</span>${c.parts ? `<small class="en parts">部件 parts: ${esc(c.parts)}</small>` : ''}</div></button>
+          <span class="tag">${c.real ? '真的 · real picture origin' : '记忆故事 · memory picture'}</span>${c.read ? '<span class="tag" style="background:#e7f0fb">认一认 · to read, not to write</span>' : ''}${c.parts ? `<small class="en parts">部件 parts: ${esc(c.parts)}</small>` : ''}</div></button>
       <p class="note">Tap the card to flip it.</p>
       <div class="row"><button class="speak" id="say" aria-label="Listen">${ICON.speaker}</button>
         ${state.settings.es && c.es ? `<button class="btn ghost hidden" id="esBtn" aria-label="Say it in Spanish">🇪🇸 ${en('español')}</button>` : ''}
@@ -759,6 +769,7 @@ const LOOKALIKE = [['yeye', 'nainai', 'waigong', 'waipo'], ['gege', 'jiejie', 'd
   ['feiji', 'zuofeiji', 'jichang'], ['xinnian', 'yanhua'], ['xingxing', 'yueliang'],
   ['tongxue', 'jushou', 'huida', 'wenti', 'anjing', 'guize', 'jie'], ['huati', 'lunliu', 'paidui', 'caochang', 'qiuqian'], ['yiqiwan', 'fenxiang', 'bangmang']];
 // Pick n items that don't look alike (same family photo, two planes...). If a target is given, avoid its look-alikes too.
+LIVE.forEach(m => (m.lookalike || []).forEach(g => LOOKALIKE.push(g)));
 function distinctPick(pool, n, target) {
   const out = target ? [target] : [];
   n += out.length;
@@ -775,6 +786,11 @@ const GAMES = [
 // The pair shown after the right answer: both opposites side by side, or the thing with its whole measure-word phrase
 function depthPair(d, word, thing) {
   const ans = d.options.find(o => o.zh === d.answer) || {};
+  if (d.kind === 'fam') {  // the whole word family side by side, the shared character highlighted
+    const hl = z => esc(z).split(esc(d.root)).join(`<span class="hl">${esc(d.root)}</span>`);
+    return { pairHtml: d.options.map(o => `<button class="pcard" data-say="${esc(o.zh)}">${PIC(o.pic, '#fff')}<b class="zh">${hl(o.zh)}</b><small class="en">${esc(o.en || '')}</small></button>`).join(''),
+      pairSay: d.options.map(o => o.zh).join('，') + '，都有“' + d.root + '”。' };
+  }
   if (d.kind === 'deg') { const [a, b] = [d.options.find(o => o.zh.startsWith('有点儿')), d.options.find(o => o.zh.startsWith('非常'))];
     return { pairHtml: [a, b].map(o => `<button class="pcard" data-say="${esc(o.zh)}">${PIC(o.pic, '#fff')}<b class="zh">${esc(o.zh)}</b><small class="en">${esc(o.en || '')}</small></button>`).join(`<button class="parrow zh" data-say="${esc(a.zh + '，' + b.zh)}" aria-label="Hear both">→</button>`), pairSay: a.zh + '，' + b.zh }; }
   if (d.kind === 'opp') return {
@@ -794,7 +810,7 @@ function gameDepth() {
         <div class="zh" style="font-size:44px;font-weight:800;color:var(--coral)">↔</div>
         <div style="width:150px">${PIC('demo_small', '#fff6e6')}<div class="zh" style="font-size:36px;font-weight:800">小</div></div></div>
       <p class="zh" style="font-size:24px;margin:10px 0 4px">“大”的反义词是“小”。</p>
-      <p class="note">For the parent: two kinds of rounds. <b>Opposites</b>: the top card shows a word; tap the picture with the opposite meaning (big ↔ small). ${M.depth.some(d => d.kind === 'mw') ? '<b>Measure words</b>: tap each card to hear it, then pick the one that sounds right (一本书 = a book). ' : ''}${M.depth.some(d => d.kind === 'deg') ? '<b>How much</b>: 有点儿 = a little, 非常 = very; tap the picture that matches. ' : ''}Tap any card to hear it.</p>
+      <p class="note">For the parent: two kinds of rounds. <b>Opposites</b>: the top card shows a word; tap the picture with the opposite meaning (big ↔ small). ${M.depth.some(d => d.kind === 'mw') ? '<b>Measure words</b>: tap each card to hear it, then pick the one that sounds right (一本书 = a book). ' : ''}${M.depth.some(d => d.kind === 'deg') ? '<b>How much</b>: 有点儿 = a little, 非常 = very; tap the picture that matches. ' : ''}${M.depth.some(d => d.kind === 'fam') ? '<b>Word families</b>: words that share a character (火车, 汽车, 自行车 all have 车); pick the one you hear, then see the family together. ' : ''}Tap any card to hear it.</p>
       <div class="row" style="justify-content:center"><button class="speak" id="say" aria-label="Listen">${ICON.speaker}</button><button class="btn nextbtn" id="go">开始 →${en('start')}</button></div></div></div>`;
   bindBack(renderHome);
   const demo = async () => { await Voice.say('大的反义词是小。'); };
@@ -805,8 +821,8 @@ function gameDepth() {
       const word = d.kind === 'opp' ? (d.q.zh.match(/“(.+?)”/) || [])[1] : null;
       const thing = d.kind === 'mw' ? d.q.zh.replace(/^一什么(.+?)？.*$/, '$1') : null;
       return { key: 'v:' + M.id + ':' + d.id, text: d.q.zh, py: d.q.py, promptPic: d.pic,
-        display: d.kind === 'deg' ? d.show + '？' : word ? word + ' ↔ ？' : '一 ？ ' + thing,
-        hint: d.kind === 'deg' ? `HOW MUCH? · 有点儿 = a little (used for unpleasant feelings), 非常 = very. Tap the picture that shows “${d.show}”. Tap a card to hear it.` : word ? `OPPOSITES · “${word}” means “${d.en || ''}”. Tap the picture that means the reverse. Tap a card to hear it.` : `MEASURE WORDS · Tap each card to hear “一…${thing}”. Which one sounds right?`,
+        display: d.kind === 'deg' ? d.show + '？' : d.kind === 'fam' ? d.root + ' + ？' : word ? word + ' ↔ ？' : '一 ？ ' + thing,
+        hint: d.kind === 'fam' ? `WORD FAMILY · these words all share ${d.root} (${d.rootEn || ''}). Listen, then tap the picture you hear. Tap a card to hear it.` : d.kind === 'deg' ? `HOW MUCH? · 有点儿 = a little (used for unpleasant feelings), 非常 = very. Tap the picture that shows “${d.show}”. Tap a card to hear it.` : word ? `OPPOSITES · “${word}” means “${d.en || ''}”. Tap the picture that means the reverse. Tap a card to hear it.` : `MEASURE WORDS · Tap each card to hear “一…${thing}”. Which one sounds right?`,
         options: shuffle(d.options).map(o => ({ id: o.zh, pic: o.pic, big: o.pic ? null : (d.kind === 'mw' ? o.zh.slice(1, -thing.length) : o.zh), label: o.zh, lp: o.py, gloss: o.en, hear: o.zh, correct: o.zh === d.answer })),
         ...depthPair(d, word, thing) };
     });
@@ -1031,6 +1047,38 @@ function readStory(story) {
   page();
 }
 
+/* 新故事 New story (Level 2+): a short text the child has never seen, made only of words already taught (gate 15).
+   Child 1 reads each page aloud first; 🔊 and 拼音 are there if needed, and each page where help was used is noted,
+   so the report can show how much was read alone. Child 2 listens (the page reads itself) and answers with pictures. */
+function actNewStory() {
+  const S = M.newStory; startActivity('newstory');
+  const reader = kid.lit >= 2, tok = ++NAV, help = new Set(); let p = 0;
+  const page = async () => {
+    if (tok !== NAV) return;
+    const pg = S.pages[p], last = p === S.pages.length - 1;
+    app.innerHTML = topBar(esc(S.title.zh), 'home') + `<div class="stage">${progressDots(p + 1, S.pages.length)}
+      ${p === 0 ? `<p class="note" style="text-align:center;margin:0 0 6px">${reader ? 'A story your child has never seen. Let them read each page aloud first. 🔊 and 拼音 are there if they need help; the app notes which pages needed help.' : 'A story your child has never seen. Listen to each page, then answer the questions.'}</p>` : ''}
+      <div class="book">${pic(pg.pic, pg.bg)}<div class="text"><div class="zh"><span id="sent">${esc(pg.zh)}</span></div>${pinyinLine(pg.py, 'n:' + S.id + ':' + p)}
+      <div class="row" style="justify-content:flex-start"><button class="speak" id="say" aria-label="Listen">${ICON.speaker}</button>
+      ${p > 0 ? `<button class="btn ghost" id="navPrev">← 上一页${en('back')}</button>` : ''}<button class="btn" id="nextPg">${reader ? (last ? '我读好了 · 问题 →' + en('I read it · questions') : '我读好了 →' + en('I read it')) : (last ? '问题 →' + en('questions') : '下一页 →' + en('next page'))}</button></div></div></div></div>`;
+    bindBack(() => { endActivity(); renderHome(); });
+    app.querySelectorAll('.pybtn').forEach(b => b.addEventListener('click', () => help.add(p)));
+    bindPinyin(); bindNav(p, k => { p = k; page(); });
+    const read = async () => { $('#sent').classList.add('lit'); $('#say').classList.add('playing'); await Voice.say(pg.zh); $('#sent') && $('#sent').classList.remove('lit'); $('#say') && $('#say').classList.remove('playing'); };
+    $('#say').addEventListener('click', () => { if (reader) help.add(p); read(); });
+    $('#nextPg').addEventListener('click', () => { Voice.stop(); p++; if (p < S.pages.length) page(); else questions(); });
+    if (!reader) { await sleep(300); if (tok === NAV) read(); }
+  };
+  const questions = () => {
+    state.reads = (state.reads || []).concat({ t: Date.now(), m: M.id, id: S.id, pages: S.pages.length, help: reader ? help.size : null }).slice(-30); save();
+    const qs = S.questions.filter(q => q.lv <= kid.level);
+    runQuiz({ title: esc(S.title.zh), actName: 'newstory', part: ['newstory', 'newstory'], onDone: renderHome,
+      rounds: qs.map((q, k) => ({ key: `s:${S.id}:${k}`, text: q.q.zh, py: q.q.py, showText: reader,
+        options: shuffle(q.options).map(id => ({ id, pic: WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) })) });
+  };
+  page();
+}
+
 /* Writing: watch → trace → write with hints → write from memory */
 const LADDER = ['看', '描', '写', '默写'];
 const LADDER_EN = ['watched', 'traced', 'wrote with hints', 'wrote from memory'];
@@ -1213,7 +1261,11 @@ function actSpeak() {
   const turns = [...lines.map(d => ({ type: 'dlg', d })), ...echoes.map(w => ({ type: 'echo', w }))];
   // Retell (research gate 3): the child tells the story from its pictures; the parent checks against the model sentence
   const rs = M.retell && M.stories.find(x => x.id === M.retell.story);
-  if (rs) rs.pages.forEach((p, n) => turns.push({ type: 'retell', p, n, st: rs }));
+  if (rs) {
+    const G = M.retell.groups || rs.pages.map((_, n) => [n]);  // Level 2: each picture covers two pages, so the child links the events
+    G.forEach((g, n) => { const ps = g.map(k => rs.pages[k]);
+      turns.push({ type: 'retell', n, of: G.length, st: rs, p: { zh: ps.map(x => x.zh).join(''), py: ps.map(x => x.py).join(' '), en: ps.map(x => x.en).join(' '), pic: ps[ps.length - 1].pic } }); });
+  }
   let i = 0, earned = 0; const tok = ++NAV; const saidSet = new Set();
   const turn = async () => {
     if (tok !== NAV) return;
@@ -1228,14 +1280,14 @@ function actSpeak() {
     // ④ the parent taps said it all / said some / not yet; "listen again" and "listen to me" sit side by side
     app.innerHTML = topBar('说一说', 'home') + `<div class="stage">${progressDots(i, turns.length)}
       <div class="book">${pic(picKey, '#fff6e6')}<div class="text">
-        <div class="zh" style="font-size:clamp(26px,3.6vw,38px)">${t.type === 'retell' ? `<small class="en" style="display:block;font-size:15px">Tell the story · picture ${t.n + 1} of ${t.st.pages.length} (${esc(t.st.title.en)})</small><small class="en" style="display:block;font-size:13px;margin-bottom:4px">Your child says in Mandarin what happens in this picture.</small>` : ''}${t.type === 'echo' ? '跟我说：' : ''}${esc(q.zh)}</div>${pinyinLine(q.py, 'd:' + sid)}${q.en || (t.w && t.w.en) ? `<small class="en" style="display:block;margin-top:2px">${esc(q.en || t.w.en)}</small>` : ''}
+        <div class="zh" style="font-size:${t.type === 'retell' && t.of < t.st.pages.length ? 'clamp(20px,2.6vw,28px)' : 'clamp(26px,3.6vw,38px)'}">${t.type === 'retell' ? `<small class="en" style="display:block;font-size:15px">Tell the story · picture ${t.n + 1} of ${t.of} (${esc(t.st.title.en)})</small><small class="en" style="display:block;font-size:13px;margin-bottom:4px">Your child says in Mandarin what happens in this picture.</small>` : ''}${t.type === 'echo' ? '跟我说：' : ''}${esc(q.zh)}</div>${pinyinLine(q.py, 'd:' + sid)}${t.type !== 'retell' && (q.en || (t.w && t.w.en)) ? `<small class="en" style="display:block;margin-top:2px">${esc(q.en || t.w.en)}</small>` : ''}
         <div class="row" id="askRow" style="justify-content:flex-start"><button class="speak" id="say" aria-label="Hear the question again">${ICON.speaker}</button>
           ${rec ? `<button class="btn coral" id="rec">${micLabel('录音')}${en('record')}</button>` : ''}
           <button class="btn ${rec ? 'hidden' : ''}" id="said">我说好了！${en('I said it')}</button></div>
         <div id="mine"></div>
-        <div id="model" class="hidden"><div class="zh" style="font-size:clamp(24px,3.2vw,34px);color:var(--bamboo)">${esc(a.zh)}</div>${pinyinLine(a.py)}${a.en || (t.p && t.p.en) || (t.w && t.w.en) ? `<small class="en" style="display:block;margin-top:2px">${esc(a.en || (t.p && t.p.en) || t.w.en)}</small>` : ''}
+        <div id="model" class="hidden"><div class="zh" style="font-size:${a.zh.length > 40 ? 'clamp(18px,2.3vw,24px)' : 'clamp(24px,3.2vw,34px)'};color:var(--bamboo)">${esc(a.zh)}</div>${pinyinLine(a.py)}${a.en || (t.p && t.p.en) || (t.w && t.w.en) ? `<small class="en" style="display:block;margin-top:2px${a.zh.length > 40 ? ';font-size:13px;line-height:1.3' : ''}">${esc(a.en || (t.p && t.p.en) || t.w.en)}</small>` : ''}
           <div class="row listen2"><button class="btn ghost" id="again">再听一次${en('listen again')}</button><button class="btn ghost hidden" id="playMine">▶ 听我自己${en('listen to me')}</button></div>
-          <div class="note" style="margin-top:8px">Parent: how much did your child say out loud? (No need to judge the Mandarin: the tutor checks accuracy.)</div>
+          <div class="note" style="margin-top:8px">Parent: how much did your child say out loud? (No need to judge the Mandarin: only how much they said.)</div>
           <div class="pchk"><button class="btn said-all" data-q="1">✓ 都说了${en('said it all')}</button><button class="btn said-some" data-q="0.5">≈ 说了一些${en('said some')}</button><button class="btn said-not" data-q="0">✗ 还没说${en('not yet')}</button></div>
           <div class="row hidden" id="nextRow" style="justify-content:flex-start"><button class="btn nextbtn" id="nextT">下一个 →${en('next')}</button></div></div></div></div>
       <div class="row">${navButtons(i, turns.length)}</div></div>`;
@@ -1256,7 +1308,7 @@ function actSpeak() {
     $('#playMine').addEventListener('click', async () => { if (!myUrl) return; Voice.stop(); const b = $('#playMine'); b.classList.add('playing'); await Recorder.play(myUrl); $('#playMine') && $('#playMine').classList.remove('playing'); });
     if (rec) {
       // Up to 6 s for a word, 10 s for a dialogue answer, 20 s for retelling a picture; tap 停 to stop sooner
-      const maxMs = t.type === 'echo' ? 6000 : t.type === 'retell' ? 20000 : 10000;
+      const maxMs = t.type === 'echo' ? 6000 : t.type === 'retell' ? (t.of < t.st.pages.length ? 30000 : 20000) : 10000;
       let live = null;
       $('#rec').addEventListener('click', async () => {
         const btn = $('#rec'), mine = $('#mine'); if (!btn) return;
@@ -1362,7 +1414,7 @@ function diagText() {
 async function renderParent(childId, view = 'report') {
   const again = cid => renderParent(cid, view);
   adultBtns(false); NAV++; Voice.stop();
-  const AW = LIVE.flatMap(m => m.words), AC = LIVE.flatMap(m => m.chars), AD = LIVE.flatMap(m => m.dialogues), chN = k => LIVE.indexOf(modOf[k]) + 1;
+  const AW = LIVE.flatMap(m => m.words), AC = LIVE.flatMap(m => m.chars).filter(c => !c.read), AD = LIVE.flatMap(m => m.dialogues), chN = k => LIVE.indexOf(modOf[k]) + 1;
   const id = childId || (kid && kid.id) || 'kid1';
   const s = Object.assign(freshState(id), (await Store.load('academy-' + id)) || {});
   const hadV2 = s.settings && s.settings.rateV2;
@@ -1385,7 +1437,7 @@ async function renderParent(childId, view = 'report') {
     { id: 'w', name: 'Listening & vocabulary', what: 'hears a word or sentence and picks the right picture' },
     { id: 't', name: 'Tones', what: 'tells tones apart by ear (not her/his own pronunciation)' },
     { id: 's', name: 'Story understanding', what: 'answers questions about the stories' },
-    { id: 'd', name: 'Speaking (effort)', what: 'how much the child says out loud, from your check; accuracy is judged by the tutor, not here' },
+    { id: 'd', name: 'Speaking (effort)', what: 'how much the child says out loud, from your check (effort, not accuracy)' },
     { id: 'c', name: 'Characters', what: 'recognises characters and writes them' },
     { id: 'v', name: 'Word depth', what: 'opposites, measure words and how-much words (比一比 game)' }
   ];
@@ -1427,6 +1479,8 @@ async function renderParent(childId, view = 'report') {
         ${k.n >= 4 ? `<div class="meter"><i style="width:${Math.round(k.acc * 100)}%"></i></div><span>${Math.round(k.acc * 100)}% right first time · ${k.n} answers ${k.trend ? '· ' + k.trend : ''}</span>` : `<span class="note">${k.n} answers so far</span>`}
         ${k.extra ? `<span>${k.extra}</span>` : ''}<span class="note">${k.what}</span></div>`).join('')}</div>
       <p class="note" style="margin-top:10px">Grades use the <b>first</b> answer only, so tapping until it's right doesn't raise them. Strong ≥ 85% · Good 65–84% · Developing 45–64% · Needs work &lt; 45%. Spoken tones are not graded: the app can't judge them reliably.</p></div>
+    <h2>New stories (text your child has never seen)</h2><div class="panel">${(s.reads || []).length ? `<table><tr><th>Date</th><th>Chapter</th><th>Reading</th><th>Questions right first time</th></tr>${(s.reads || []).slice(-6).reverse().map(r => { const pr = (s.parts || {})[r.m + ':newstory:newstory']; return `<tr><td>${new Date(r.t).toLocaleDateString()}</td><td>${LIVE.findIndex(m => m.id === r.m) + 1}</td><td>${r.help == null ? 'listened' : `read ${r.pages - r.help} of ${r.pages} pages alone`}</td><td>${pr && pr.s != null ? Math.round(pr.s * 100) + '%' : '—'}</td></tr>`; }).join('')}</table>` : '<p class="note">Not done yet. The last exercise of each Level 2 chapter is a short story your child has never seen.</p>'}
+      <p class="note">This is the in-app check on new material: the story uses only words already taught, in new sentences. "Read alone" = no 🔊 and no 拼音 on that page.</p></div>
     <h2>Strong points and weak points</h2><div class="panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
       <div><b>💪 Strong</b>${strong.length ? `<ul>${strong.map(x => `<li><span class="zh">${esc(x.l)}</span> · ${Math.round(x.acc * 100)}% of ${x.n}</li>`).join('')}</ul>` : '<p class="note">Appears after a few sessions (needs 2+ tries per item).</p>'}</div>
       <div><b>🎯 Needs practice</b>${weak.length ? `<ul>${weak.map(x => `<li><span class="zh">${esc(x.l)}</span> · ${Math.round(x.acc * 100)}% of ${x.n}</li>`).join('')}</ul>` : '<p class="note">Nothing weak yet, or not enough data.</p>'}</div></div>
@@ -1529,6 +1583,7 @@ async function renderNative(modIdx = 0, rate = 0.9) {
   add('Word cards and characters (check the character, the sound and the stroke order)', mod.chars.map(c => line('char:' + c.ch, c.ch, c.py, c.en + ' — ' + c.word.zh + ' ' + c.word.py + ' (' + c.word.en + ')', { ch: c.ch, say: c.ch + '，' + c.word.zh })));
   if (mod.rhyme) add('Rhyme · ' + mod.rhyme.title.zh, [...mod.rhyme.lines.map((l, k) => line('rhyme:' + k, l.zh, l.py, l.en)), ...mod.rhyme.questions.map((q, k) => line('rhymeq:' + k, q.q.zh, q.q.py, 'question'))]);
   mod.stories.forEach(st => add('Story · ' + st.title.zh, [line(st.id + ':t', st.title.zh, st.title.py, st.title.en), ...st.pages.map((l, k) => line(st.id + ':' + k, l.zh, l.py, l.en)), ...st.questions.map((q, k) => line(st.id + ':q' + k, q.q.zh, q.q.py, 'question'))]));
+  if (mod.newStory) { const st = mod.newStory; add('New story · ' + st.title.zh, [line(st.id + ':t', st.title.zh, st.title.py, st.title.en), ...st.pages.map((l, k) => line(st.id + ':' + k, l.zh, l.py, l.en)), ...st.questions.map((q, k) => line(st.id + ':q' + k, q.q.zh, q.q.py, 'question'))]); }
   add('Words and example sentences', mod.words.flatMap(w => [line('w:' + w.id, w.zh, w.py, w.en), ...(w.s ? [line('ws:' + w.id, w.s.zh, w.s.py, 'example sentence')] : []), ...(w.q ? [line('wq:' + w.id, w.q.zh, w.q.py, 'question')] : [])]));
   add('Tones (each word should clearly have the tone shown)', [...mod.tonePairs.flatMap(p => [p.a, p.b]).map(t => line('tone:' + t.py, t.zh, t.py, t.en)),
     ...Object.entries(mod.toneSets || (modIdx === 0 ? TONE_SETS : {})).flatMap(([b, set]) => set.zh.map((z, n) => line('tset:' + b + n, z, set.py[n], set.en[n] + ' · tone ' + (n + 1))))]);

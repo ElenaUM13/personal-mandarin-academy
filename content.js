@@ -2,7 +2,7 @@
    Module data is plain JSON-like objects so it can move to any host unchanged.
    Every Chinese string needs a native-speaker check before release (see Parent > Review list). */
 window.ACADEMY_CONTENT = {
-  version: '0.4.0',
+  version: '0.5.0',
   praise: [
     { zh: '太棒了！', py: 'Tài bàng le!' },
     { zh: '真厉害！', py: 'Zhēn lìhai!' },
@@ -594,10 +594,186 @@ window.ACADEMY_CONTENT = {
       ],
       orderPool: ['ku', 'xiao', 'shenhuxi', 'anwei', 'daoqian', 'yuanliang', 'haixiu', 'lei']
     }
+    ,
+    {
+      // Level 2 starts here: longer stories with a twist, multi-clause sentences (了, 要是…就…, 从…出来, result endings
+      // 找不到 / 坐错 / 叼走), retell from 4 pictures, word families, a read-only character tier and a new unseen story.
+      id: 'm5', live: true, icon: 'chapter5', level: 2,
+      title: { zh: '住在纽约', py: 'Zhù zài Niǔyuē', en: 'Living in New York', es: 'Vivir en Nueva York' },
+      chapterZh: '第五章', chapterEn: 'Chapter 5',
+      poem: {
+        id: 'p5', title: { zh: '登鹳雀楼', py: 'Dēng Guànquè Lóu', en: 'Climbing Stork Tower' }, author: { zh: '王之涣', py: 'Wáng Zhīhuàn', en: 'Wang Zhihuan (Tang dynasty)' },
+        lines: [
+          { zh: '白日依山尽，', py: 'Bái rì yī shān jìn,', en: 'The white sun slips down behind the mountains;', pic: 'p5_sun', bg: 'evening' },
+          { zh: '黄河入海流。', py: 'Huáng Hé rù hǎi liú.', en: 'the Yellow River flows into the sea.', pic: 'p5_river', bg: 'evening' },
+          { zh: '欲穷千里目，', py: 'Yù qióng qiān lǐ mù,', en: 'If you want to see a thousand miles further,', pic: 'p5_far', bg: 'evening' },
+          { zh: '更上一层楼。', py: 'gèng shàng yì céng lóu.', en: 'climb one more floor.', pic: 'p5_climb', bg: 'evening' }
+        ],
+        note: 'Level 2 begins. A famous Tang poem: to see further, go one floor higher. In New York that is the view from the top of a skyscraper. 里 is an old Chinese distance (about half a kilometre). Next: the word cards for 白 入 千 目 and 楼 (楼 is to read, not to write).'
+      },
+      rhyme: {
+        id: 'r5', title: { zh: '地铁来了', py: 'Dìtiě lái le', en: 'Here comes the subway' },
+        lines: [
+          { zh: '地铁来了，轰隆隆，', py: 'Dìtiě lái le, hōnglōnglōng,', en: 'Here comes the subway, rumble rumble,', pic: 'r5_train', bg: 'day' },
+          { zh: '车门开了，快上车。', py: 'chēmén kāi le, kuài shàng chē.', en: 'the doors are open, quick, get on!', pic: 'r5_doors', bg: 'day' },
+          { zh: '下一站，到哪儿？', py: 'Xià yí zhàn, dào nǎr?', en: 'Next stop, where are we going?', pic: 'ny_nextstop', bg: 'day' },
+          { zh: '看看地图找一找。', py: 'Kànkan dìtú zhǎo yi zhǎo.', en: "Let's look at the map and find it.", pic: 'r5_map', bg: 'day' },
+          { zh: '出了站，往右拐，', py: 'Chū le zhàn, wǎng yòu guǎi,', en: 'Out of the station, turn right,', pic: 'ny_right', bg: 'day' },
+          { zh: '一直走，过马路。', py: 'yìzhí zǒu, guò mǎlù.', en: 'go straight on and cross the street.', pic: 'ny_cross', bg: 'day' },
+          { zh: '红灯停，绿灯行，', py: 'Hóngdēng tíng, lǜdēng xíng,', en: 'Red light, stop; green light, go,', pic: 'r5_lights', bg: 'day' },
+          { zh: '公园就在对面啦！', py: 'gōngyuán jiù zài duìmiàn la!', en: 'and the park is right across the street!', pic: 'r5_park', bg: 'day' }
+        ],
+        questions: [
+          { q: { zh: '出了站，往哪儿拐？', py: 'Chū le zhàn, wǎng nǎr guǎi?' }, options: ['wangyouguai', 'wangzuoguai', 'yizhizou'], answer: 'wangyouguai', lv: 1 },
+          { q: { zh: '公园在哪儿？', py: 'Gōngyuán zài nǎr?' }, options: ['duimian', 'pangbian', 'ditiezhan'], answer: 'duimian', lv: 1 },
+          { q: { zh: '一直走，然后做什么？', py: 'Yìzhí zǒu, ránhòu zuò shénme?' }, options: ['guomalu', 'milu', 'mai'], answer: 'guomalu', lv: 2 }
+        ]
+      },
+      words: [
+        { id: 'ditiezhan', zh: '地铁站', py: 'dìtiězhàn', en: 'subway station', es: 'estación de metro', pic: 'ny_station', lv: 1, s: { zh: '我们在地铁站等车。', py: 'Wǒmen zài dìtiězhàn děng chē.' } },
+        { id: 'chukou', zh: '出口', py: 'chūkǒu', en: 'exit', es: 'salida', pic: 'ny_exit', lv: 1, s: { zh: '出口在那儿，我们出去吧！', py: 'Chūkǒu zài nàr, wǒmen chūqu ba!' } },
+        { id: 'rukou', zh: '入口', py: 'rùkǒu', en: 'entrance', es: 'entrada', pic: 'ny_entrance', lv: 1, s: { zh: '博物馆的入口在这儿。', py: 'Bówùguǎn de rùkǒu zài zhèr.' } },
+        { id: 'xiayizhan', zh: '下一站', py: 'xià yí zhàn', en: 'next stop', es: 'la próxima parada', pic: 'ny_nextstop', lv: 1, s: { zh: '下一站，我们下车。', py: 'Xià yí zhàn, wǒmen xià chē.' } },
+        { id: 'milu', zh: '迷路', py: 'mílù', en: 'to get lost', es: 'perderse', pic: 'ny_lost', lv: 1, s: { zh: '我迷路了，怎么办？', py: 'Wǒ mílù le, zěnme bàn?' } },
+        { id: 'qingwen', zh: '请问', py: 'qǐngwèn', en: 'excuse me, may I ask', es: 'perdone (para preguntar)', pic: 'ny_ask', lv: 1, s: { zh: '请问，公园在哪儿？', py: 'Qǐngwèn, gōngyuán zài nǎr?' } },
+        { id: 'wangzuoguai', zh: '往左拐', py: 'wǎng zuǒ guǎi', en: 'turn left', es: 'girar a la izquierda', pic: 'ny_left', lv: 1, s: { zh: '到红绿灯往左拐。', py: 'Dào hónglǜdēng wǎng zuǒ guǎi.' } },
+        { id: 'wangyouguai', zh: '往右拐', py: 'wǎng yòu guǎi', en: 'turn right', es: 'girar a la derecha', pic: 'ny_right', lv: 1, s: { zh: '出了站，往右拐。', py: 'Chū le zhàn, wǎng yòu guǎi.' } },
+        { id: 'yizhizou', zh: '一直走', py: 'yìzhí zǒu', en: 'go straight on', es: 'seguir todo recto', pic: 'ny_straight', lv: 1, s: { zh: '一直走，就到了。', py: 'Yìzhí zǒu, jiù dào le.' } },
+        { id: 'duimian', zh: '对面', py: 'duìmiàn', en: 'across from, opposite', es: 'enfrente', pic: 'ny_opposite', lv: 1, s: { zh: '博物馆在公园对面。', py: 'Bówùguǎn zài gōngyuán duìmiàn.' } },
+        { id: 'pangbian', zh: '旁边', py: 'pángbiān', en: 'next to', es: 'al lado', pic: 'ny_beside', lv: 1, s: { zh: '水果摊在博物馆旁边。', py: 'Shuǐguǒtān zài bówùguǎn pángbiān.' } },
+        { id: 'guomalu', zh: '过马路', py: 'guò mǎlù', en: 'to cross the street', es: 'cruzar la calle', pic: 'ny_cross', lv: 1, s: { zh: '过马路要看红绿灯。', py: 'Guò mǎlù yào kàn hónglǜdēng.' } },
+        { id: 'zuocuo', zh: '坐错车', py: 'zuò cuò chē', en: 'to take the wrong train or bus', es: 'equivocarse de tren', pic: 'ny_wrongtrain', lv: 2, s: { zh: '糟糕，我们坐错车了！', py: 'Zāogāo, wǒmen zuò cuò chē le!' } },
+        { id: 'zhaobudao', zh: '找不到', py: 'zhǎo bu dào', en: "can't find", es: 'no encontrar', pic: 'ny_cantfind', lv: 2, s: { zh: '我找不到我的地铁卡了！', py: 'Wǒ zhǎo bu dào wǒ de dìtiěkǎ le!' } },
+        { id: 'bowuguan', zh: '博物馆', py: 'bówùguǎn', en: 'museum', es: 'museo', pic: 'ny_museum', lv: 2, s: { zh: '博物馆里有大恐龙。', py: 'Bówùguǎn li yǒu dà kǒnglóng.' } },
+        { id: 'konglong', zh: '恐龙', py: 'kǒnglóng', en: 'dinosaur', es: 'dinosaurio', pic: 'ny_dino', lv: 2, s: { zh: '恐龙又高又大！', py: 'Kǒnglóng yòu gāo yòu dà!' } },
+        { id: 'gezi', zh: '鸽子', py: 'gēzi', en: 'pigeon', es: 'paloma', pic: 'ny_pigeon', lv: 2, s: { zh: '一只鸽子飞过来了。', py: 'Yì zhī gēzi fēi guòlai le.' } },
+        { id: 'pianyi', zh: '便宜', py: 'piányi', en: 'cheap', es: 'barato', pic: 'ny_cheap', lv: 2, s: { zh: '便宜一点儿吧！', py: 'Piányi yìdiǎnr ba!' } },
+        { id: 'gui', zh: '贵', py: 'guì', en: 'expensive', es: 'caro', pic: 'ny_dear', lv: 2, s: { zh: '三块钱一个，太贵了！', py: 'Sān kuài qián yí ge, tài guì le!' } },
+        { id: 'mai', zh: '卖', py: 'mài', en: 'to sell', es: 'vender', pic: 'ny_sell', lv: 2, s: { zh: '阿姨在卖水果。', py: 'Āyí zài mài shuǐguǒ.' } }
+      ],
+      // Same syllable, different tone, different meaning (买 mǎi buy / 卖 mài sell is a real everyday mix-up)
+      tonePairs: [
+        { a: { zh: '买', py: 'mǎi', tone: 3, pic: 'ny_buy', en: 'to buy' }, b: { zh: '卖', py: 'mài', tone: 4, pic: 'ny_sell', en: 'to sell' } },
+        { a: { zh: '左', py: 'zuǒ', tone: 3, pic: 'tn_left', en: 'left' }, b: { zh: '坐', py: 'zuò', tone: 4, pic: 'tn_sit', en: 'to sit' } },
+        { a: { zh: '贵', py: 'guì', tone: 4, pic: 'ny_dear', en: 'expensive' }, b: { zh: '鬼', py: 'guǐ', tone: 3, pic: 'tn_ghost', en: 'ghost' } },
+        { a: { zh: '七', py: 'qī', tone: 1, pic: 'tn_seven', en: 'seven' }, b: { zh: '骑', py: 'qí', tone: 2, pic: 'ny_bike', en: 'to ride' } }
+      ],
+      toneSets: {
+        qi: { py: ['qī', 'qí', 'qǐ', 'qì'], zh: ['七', '骑', '起', '气'], en: ['seven', 'to ride', 'to get up', 'air'] }
+      },
+      // read: true = to recognise, not to write (reading runs ahead of writing). older: true = written by child 1 only.
+      chars: [
+        { ch: '白', py: 'bái', en: 'white', es: 'blanco', real: false, poem: true, easy: true, word: { zh: '白云', py: 'báiyún', en: 'white cloud' } },
+        { ch: '入', py: 'rù', en: 'to enter', es: 'entrar', real: false, poem: true, easy: true, word: { zh: '入口', py: 'rùkǒu', en: 'entrance' } },
+        { ch: '千', py: 'qiān', en: 'thousand', es: 'mil', real: false, poem: true, parts: '丿 + 十 (ten)', word: { zh: '一千', py: 'yìqiān', en: 'one thousand' } },
+        { ch: '目', py: 'mù', en: 'eye', es: 'ojo', real: true, poem: true, easy: true, parts: 'On the left side it means eye: 眼 (eye), 睛 (eyeball); with a hand on top: 看 (to look)', word: { zh: '节目', py: 'jiémù', en: 'show, programme' } },
+        { ch: '楼', py: 'lóu', en: 'building; floor', es: 'edificio; planta', real: false, poem: true, read: true, parts: '木 (wood: the meaning) + 娄 lóu (the sound)', word: { zh: '楼上', py: 'lóushàng', en: 'upstairs' } },
+        { ch: '出', py: 'chū', en: 'to go out', es: 'salir', real: false, word: { zh: '出口', py: 'chūkǒu', en: 'exit' } },
+        { ch: '车', py: 'chē', en: 'vehicle, car', es: 'coche, vehículo', real: true, parts: 'The 车 family: 火车 (train), 汽车 (car), 自行车 (bicycle)', word: { zh: '火车', py: 'huǒchē', en: 'train' } },
+        { ch: '左', py: 'zuǒ', en: 'left', es: 'izquierda', real: true, parts: 'a left hand on top + 工', word: { zh: '左边', py: 'zuǒbian', en: 'left side' } },
+        { ch: '右', py: 'yòu', en: 'right', es: 'derecha', real: false, parts: 'a hand on top + 口', word: { zh: '右边', py: 'yòubian', en: 'right side' } },
+        { ch: '走', py: 'zǒu', en: 'to walk; to leave', es: 'andar; irse', real: true, older: true, parts: '土 (a person, in the old form) + 止 (a foot)', word: { zh: '走路', py: 'zǒulù', en: 'to walk' } },
+        { ch: '买', py: 'mǎi', en: 'to buy', es: 'comprar', real: false, older: true, parts: '卖 (to sell) = 十 + 买', word: { zh: '买东西', py: 'mǎi dōngxi', en: 'to go shopping' } },
+        { ch: '站', py: 'zhàn', en: 'to stand; station', es: 'estar de pie; estación', real: false, read: true, parts: '立 (to stand: the meaning) + 占 zhàn (the sound)', word: { zh: '地铁站', py: 'dìtiězhàn', en: 'subway station' } }
+      ],
+      stories: [
+        {
+          id: 's9', title: { zh: '豆豆坐地铁', py: 'Dòudou zuò dìtiě', en: 'Doudou takes the subway' },
+          pages: [
+            { zh: '星期六，妈妈带豆豆和姐姐坐地铁，去博物馆看恐龙。', py: 'Xīngqīliù, māma dài Dòudou hé jiějie zuò dìtiě, qù bówùguǎn kàn kǒnglóng.', en: 'On Saturday, Mum takes Doudou and his big sister on the subway to see the dinosaurs at the museum.', pic: 's9_1', bg: 'day' },
+            { zh: '到了地铁站，豆豆找不到他的地铁卡了。原来，一只鸽子把它叼走了！', py: 'Dào le dìtiězhàn, Dòudou zhǎo bu dào tā de dìtiěkǎ le. Yuánlái, yì zhī gēzi bǎ tā diāo zǒu le!', en: "At the subway station, Doudou can't find his subway card. Then he sees why: a pigeon has carried it off in its beak!", pic: 's9_2', bg: 'day' },
+            { zh: '“咕咕，咕咕！”鸽子飞进了地铁。豆豆追，姐姐追，妈妈也追，大家都上了车！', py: '“Gūgū, gūgū!” Gēzi fēi jìn le dìtiě. Dòudou zhuī, jiějie zhuī, māma yě zhuī, dàjiā dōu shàng le chē!', en: '"Coo, coo!" The pigeon flies onto the train. Doudou chases it, his sister chases it, Mum chases it too, and everyone gets on!', pic: 's9_3', bg: 'day' },
+            { zh: '到了下一站，妈妈看看地图：“糟糕，我们坐错车了！”', py: 'Dào le xià yí zhàn, māma kànkan dìtú: “Zāogāo, wǒmen zuò cuò chē le!”', en: 'At the next stop, Mum looks at the map: "Oh no, we\'re on the wrong train!"', pic: 's9_4', bg: 'day' },
+            { zh: '大家从出口出来，可是这是哪儿呢？他们迷路了。', py: 'Dàjiā cóng chūkǒu chūlai, kěshì zhè shì nǎr ne? Tāmen mílù le.', en: 'Everyone comes out of the exit. But where are they? They are lost.', pic: 's9_5', bg: 'day' },
+            { zh: '豆豆问卖水果的阿姨：“请问，博物馆在哪儿？”阿姨说：“一直走，到红绿灯往左拐，博物馆就在公园对面。”', py: 'Dòudou wèn mài shuǐguǒ de āyí: “Qǐngwèn, bówùguǎn zài nǎr?” Āyí shuō: “Yìzhí zǒu, dào hónglǜdēng wǎng zuǒ guǎi, bówùguǎn jiù zài gōngyuán duìmiàn.”', en: 'Doudou asks the lady selling fruit: "Excuse me, where is the museum?" She says: "Go straight on, turn left at the traffic lights, and the museum is right across from the park."', pic: 's9_6', bg: 'day' },
+            { zh: '他们一直走，往左拐，等绿灯亮了，再过马路……博物馆到了！', py: 'Tāmen yìzhí zǒu, wǎng zuǒ guǎi, děng lǜdēng liàng le, zài guò mǎlù…… Bówùguǎn dào le!', en: 'They go straight on, turn left, wait for the green light and then cross the street... here is the museum!', pic: 's9_7', bg: 'day' },
+            { zh: '他们走进入口，抬头一看：咕咕正站在大恐龙的头上！', py: 'Tāmen zǒu jìn rùkǒu, táitóu yí kàn: Gūgū zhèng zhàn zài dà kǒnglóng de tóu shang!', en: 'They walk in through the entrance and look up: Coo-coo is standing on the big dinosaur\'s head!', pic: 's9_8', bg: 'day' }
+          ],
+          questions: [
+            { q: { zh: '豆豆他们要去哪儿？', py: 'Dòudou tāmen yào qù nǎr?' }, options: ['bowuguan', 'caochang', 'chukou'], answer: 'bowuguan', lv: 1 },
+            { q: { zh: '是谁叼走了地铁卡？', py: 'Shì shéi diāo zǒu le dìtiěkǎ?' }, options: ['gezi', 'konglong', 'jiejie'], answer: 'gezi', lv: 1 },
+            { q: { zh: '到了下一站，妈妈发现了什么？', py: 'Dào le xià yí zhàn, māma fāxiàn le shénme?' }, options: ['zuocuo', 'pianyi', 'duimian'], answer: 'zuocuo', lv: 1 },
+            { q: { zh: '阿姨说先一直走，然后呢？', py: 'Āyí shuō xiān yìzhí zǒu, ránhòu ne?' }, options: ['wangzuoguai', 'wangyouguai', 'zhaobudao'], answer: 'wangzuoguai', lv: 2 },
+            { q: { zh: '博物馆在公园的哪儿？', py: 'Bówùguǎn zài gōngyuán de nǎr?' }, options: ['duimian', 'pangbian', 'chukou'], answer: 'duimian', lv: 2 },
+            { q: { zh: '最后，咕咕站在什么上面？', py: 'Zuìhòu, Gūgū zhàn zài shénme shàngmian?' }, options: ['konglong', 'ditiezhan', 'mai'], answer: 'konglong', lv: 2 }
+          ]
+        },
+        {
+          id: 's10', title: { zh: '买水果', py: 'Mǎi shuǐguǒ', en: 'Buying fruit' },
+          pages: [
+            { zh: '看完恐龙，豆豆饿了。博物馆旁边有一个水果摊。', py: 'Kàn wán kǒnglóng, Dòudou è le. Bówùguǎn pángbiān yǒu yí ge shuǐguǒtān.', en: 'After the dinosaurs, Doudou is hungry. Next to the museum there is a fruit stand.', pic: 's10_1', bg: 'day' },
+            { zh: '卖水果的阿姨说：“快来买！我的苹果又大又甜！”', py: 'Mài shuǐguǒ de āyí shuō: “Kuài lái mǎi! Wǒ de píngguǒ yòu dà yòu tián!”', en: 'The fruit lady calls: "Come and buy! My apples are big and sweet!"', pic: 's10_2', bg: 'day' },
+            { zh: '豆豆问：“阿姨，苹果多少钱一个？”阿姨说：“三块钱一个。”', py: 'Dòudou wèn: “Āyí, píngguǒ duōshao qián yí ge?” Āyí shuō: “Sān kuài qián yí ge.”', en: 'Doudou asks: "How much is one apple?" She says: "Three dollars each."', pic: 's10_3', bg: 'day' },
+            { zh: '姐姐说：“三块？太贵了！便宜一点儿吧！”', py: 'Jiějie shuō: “Sān kuài? Tài guì le! Piányi yìdiǎnr ba!”', en: 'His sister says: "Three dollars? That\'s too expensive! Make it a bit cheaper!"', pic: 's10_4', bg: 'day' },
+            { zh: '阿姨笑了：“好吧，五块钱两个。”妈妈买了两个苹果。', py: 'Āyí xiào le: “Hǎo ba, wǔ kuài qián liǎng ge.” Māma mǎi le liǎng ge píngguǒ.', en: 'She laughs: "All right, two for five dollars." Mum buys two apples.', pic: 's10_5', bg: 'day' },
+            { zh: '这时候，咕咕飞来了，把地铁卡放在豆豆的手里。', py: 'Zhè shíhou, Gūgū fēi lái le, bǎ dìtiěkǎ fàng zài Dòudou de shǒu li.', en: "Just then, Coo-coo flies over and puts the subway card in Doudou's hand.", pic: 's10_6', bg: 'day' },
+            { zh: '豆豆笑着说：“谢谢你，咕咕！”他给了咕咕一小块苹果。', py: 'Dòudou xiàozhe shuō: “Xièxie nǐ, Gūgū!” Tā gěi le Gūgū yì xiǎo kuài píngguǒ.', en: 'Doudou smiles: "Thank you, Coo-coo!" He gives Coo-coo a little piece of apple.', pic: 's10_7', bg: 'day' }
+          ],
+          questions: [
+            { q: { zh: '水果摊在哪儿？', py: 'Shuǐguǒtān zài nǎr?' }, options: ['pangbian', 'duimian', 'rukou'], answer: 'pangbian', lv: 1 },
+            { q: { zh: '阿姨在做什么？', py: 'Āyí zài zuò shénme?' }, options: ['mai', 'milu', 'guomalu'], answer: 'mai', lv: 1 },
+            { q: { zh: '三块钱一个，姐姐觉得怎么样？', py: 'Sān kuài qián yí ge, jiějie juéde zěnmeyàng?' }, options: ['gui', 'pianyi', 'kaixin'], answer: 'gui', lv: 1 },
+            { q: { zh: '五块钱两个，是贵了还是便宜了？', py: 'Wǔ kuài qián liǎng ge, shì guì le háishi piányi le?' }, options: ['pianyi', 'gui', 'zuocuo'], answer: 'pianyi', lv: 2 },
+            { q: { zh: '谁把地铁卡送回来了？', py: 'Shéi bǎ dìtiěkǎ sòng huílai le?' }, options: ['gezi', 'jiejie', 'konglong'], answer: 'gezi', lv: 2 }
+          ]
+        }
+      ],
+      // Level 2 retell: the longer story from 4 pictures; each picture covers two pages, so the child links the events
+      retell: { story: 's9', groups: [[0, 1], [2, 3], [4, 5], [6, 7]], prompt: { zh: '看图说一说：发生了什么？', py: 'Kàn tú shuō yi shuō: fāshēng le shénme?', en: 'Look at the picture and tell: what happened?' } },
+      // New story (新故事): text the child has never seen, made only of words already taught. Child 1 reads it first;
+      // listening and Pinyin taps are counted so the report can show "read alone". Child 2 listens and answers with pictures.
+      newStory: {
+        id: 'n5', title: { zh: '去公园', py: 'Qù gōngyuán', en: 'Going to the park' },
+        pages: [
+          { zh: '星期天，乐乐和爸爸坐地铁去公园。', py: 'Xīngqītiān, Lèle hé bàba zuò dìtiě qù gōngyuán.', en: 'On Sunday, Lele and his dad take the subway to the park.', pic: 'n5_1', bg: 'day' },
+          { zh: '到了下一站，他们下车，从出口出来。', py: 'Dào le xià yí zhàn, tāmen xià chē, cóng chūkǒu chūlai.', en: 'At the next stop they get off and come out of the exit.', pic: 'n5_2', bg: 'day' },
+          { zh: '爸爸说：“一直走，过马路，公园就在对面。”', py: 'Bàba shuō: “Yìzhí zǒu, guò mǎlù, gōngyuán jiù zài duìmiàn.”', en: 'Dad says: "Go straight on, cross the street, and the park is right across."', pic: 'n5_3', bg: 'day' },
+          { zh: '在公园里，乐乐看到很多鸽子，鸽子在吃东西。', py: 'Zài gōngyuán li, Lèle kàn dào hěn duō gēzi, gēzi zài chī dōngxi.', en: 'In the park, Lele sees lots of pigeons. The pigeons are eating.', pic: 'n5_4', bg: 'day' },
+          { zh: '一只鸽子飞到乐乐的头上，乐乐哈哈大笑！', py: 'Yì zhī gēzi fēi dào Lèle de tóu shang, Lèle hāhā dà xiào!', en: "A pigeon lands on Lele's head, and Lele laughs out loud!", pic: 'n5_5', bg: 'day' }
+        ],
+        questions: [
+          { q: { zh: '乐乐和爸爸怎么去公园？', py: 'Lèle hé bàba zěnme qù gōngyuán?' }, options: ['ditiezhan', 'zuofeiji', 'huati'], answer: 'ditiezhan', lv: 1 },
+          { q: { zh: '他们从哪儿出来？', py: 'Tāmen cóng nǎr chūlai?' }, options: ['chukou', 'rukou', 'pangbian'], answer: 'chukou', lv: 1 },
+          { q: { zh: '公园在哪儿？', py: 'Gōngyuán zài nǎr?' }, options: ['duimian', 'pangbian', 'ditiezhan'], answer: 'duimian', lv: 1 },
+          { q: { zh: '鸽子飞到乐乐头上，乐乐怎么了？', py: 'Gēzi fēi dào Lèle tóu shang, Lèle zěnme le?' }, options: ['xiao', 'ku', 'shengqi'], answer: 'xiao', lv: 2 }
+        ]
+      },
+      dialogues: [
+        { id: 'd21', lv: 1, q: { zh: '你怎么去学校？', py: 'Nǐ zěnme qù xuéxiào?' }, a: { zh: '我坐地铁去学校。', py: 'Wǒ zuò dìtiě qù xuéxiào.' }, pic: 'ny_station' },
+        { id: 'd22', lv: 2, q: { zh: '要是你迷路了，你怎么办？', py: 'Yàoshi nǐ mílù le, nǐ zěnme bàn?' }, a: { zh: '要是我迷路了，我就站着不动，找警察帮忙。', py: 'Yàoshi wǒ mílù le, wǒ jiù zhànzhe bú dòng, zhǎo jǐngchá bāngmáng.' }, pic: 'ny_lost' },
+        { id: 'd23', lv: 2, q: { zh: '从我们家到公园怎么走？', py: 'Cóng wǒmen jiā dào gōngyuán zěnme zǒu?' }, a: { zh: '出门往右拐，一直走，过马路就到了。', py: 'Chū mén wǎng yòu guǎi, yìzhí zǒu, guò mǎlù jiù dào le.' }, pic: 'ny_cross' },
+        { id: 'd24', lv: 1, q: { zh: '请问，博物馆在哪儿？', py: 'Qǐngwèn, bówùguǎn zài nǎr?' }, a: { zh: '博物馆在公园对面。', py: 'Bówùguǎn zài gōngyuán duìmiàn.' }, pic: 'ny_museum' },
+        { id: 'd25', lv: 2, q: { zh: '苹果三块钱一个，贵不贵？', py: 'Píngguǒ sān kuài qián yí ge, guì bu guì?' }, a: { zh: '太贵了！便宜一点儿吧！', py: 'Tài guì le! Piányi yìdiǎnr ba!' }, pic: 'ny_dear' }
+      ],
+      depth: [
+        { id: 'o7', kind: 'opp', en: 'exit', q: { zh: '“出口”的反义词是什么？', py: '“Chūkǒu” de fǎnyìcí shì shénme?' }, pic: 'ny_exit', options: [{ zh: '入口', py: 'rùkǒu', en: 'entrance', pic: 'ny_entrance' }, { zh: '对面', py: 'duìmiàn', en: 'across from', pic: 'ny_opposite' }, { zh: '地铁站', py: 'dìtiězhàn', en: 'subway station', pic: 'ny_station' }], answer: '入口' },
+        { id: 'o8', kind: 'opp', en: 'to buy', q: { zh: '“买”的反义词是什么？', py: '“Mǎi” de fǎnyìcí shì shénme?' }, pic: 'ny_buy', options: [{ zh: '卖', py: 'mài', en: 'to sell', pic: 'ny_sell' }, { zh: '贵', py: 'guì', en: 'expensive', pic: 'ny_dear' }, { zh: '走', py: 'zǒu', en: 'to walk', pic: 'act_step3' }], answer: '卖' },
+        { id: 'o9', kind: 'opp', en: 'cheap', q: { zh: '“便宜”的反义词是什么？', py: '“Piányi” de fǎnyìcí shì shénme?' }, pic: 'ny_cheap', options: [{ zh: '贵', py: 'guì', en: 'expensive', pic: 'ny_dear' }, { zh: '旁边', py: 'pángbiān', en: 'next to', pic: 'ny_beside' }, { zh: '迷路', py: 'mílù', en: 'to get lost', pic: 'ny_lost' }], answer: '贵' },
+        { id: 'o10', kind: 'opp', en: 'turn left', q: { zh: '“往左拐”的反义词是什么？', py: '“Wǎng zuǒ guǎi” de fǎnyìcí shì shénme?' }, pic: 'ny_left', options: [{ zh: '往右拐', py: 'wǎng yòu guǎi', en: 'turn right', pic: 'ny_right' }, { zh: '一直走', py: 'yìzhí zǒu', en: 'go straight on', pic: 'ny_straight' }, { zh: '过马路', py: 'guò mǎlù', en: 'cross the street', pic: 'ny_cross' }], answer: '往右拐' },
+        { id: 'm7', kind: 'mw', q: { zh: '一什么车？哪个对？', py: 'Yì shénme chē? Nǎge duì?' }, pic: 'ny_car', options: [{ zh: '一辆车', py: 'yí liàng chē', en: 'a car' }, { zh: '一本车', py: 'yì běn chē', en: '(wrong word)' }, { zh: '一张车', py: 'yì zhāng chē', en: '(wrong word)' }], answer: '一辆车' },
+        { id: 'm8', kind: 'mw', q: { zh: '一什么楼？哪个对？', py: 'Yì shénme lóu? Nǎge duì?' }, pic: 'ny_floor', options: [{ zh: '一层楼', py: 'yì céng lóu', en: 'one floor (of a building)' }, { zh: '一本楼', py: 'yì běn lóu', en: '(wrong word)' }, { zh: '一只楼', py: 'yì zhī lóu', en: '(wrong word)' }], answer: '一层楼' },
+        // Word families (Level 2): words that share a character; the family is shown together after the answer
+        { id: 'f1', kind: 'fam', root: '车', rootEn: 'vehicle', q: { zh: '哪个是“火车”？', py: 'Nǎge shì “huǒchē”?' }, options: [{ zh: '火车', py: 'huǒchē', en: 'train', pic: 'ny_train' }, { zh: '汽车', py: 'qìchē', en: 'car', pic: 'ny_car' }, { zh: '自行车', py: 'zìxíngchē', en: 'bicycle', pic: 'ny_bike' }], answer: '火车' },
+        { id: 'f2', kind: 'fam', root: '口', rootEn: 'opening, mouth', q: { zh: '哪个是“路口”？', py: 'Nǎge shì “lùkǒu”?' }, options: [{ zh: '路口', py: 'lùkǒu', en: 'crossroads', pic: 'ny_crossroad' }, { zh: '出口', py: 'chūkǒu', en: 'exit', pic: 'ny_exit' }, { zh: '入口', py: 'rùkǒu', en: 'entrance', pic: 'ny_entrance' }], answer: '路口' }
+      ],
+      actions: [
+        { id: 'left5', zh: '往左转', py: 'wǎng zuǒ zhuǎn', en: 'turn to the left', pic: 'act_left', lv: 1, move: 'sway' },
+        { id: 'right5', zh: '往右转', py: 'wǎng yòu zhuǎn', en: 'turn to the right', pic: 'act_right', lv: 1, move: 'sway' },
+        { id: 'step3', zh: '往前走三步', py: 'wǎng qián zǒu sān bù', en: 'walk three steps forward', pic: 'act_step3', lv: 1, move: 'run' },
+        { id: 'red', zh: '红灯，停！', py: 'Hóngdēng, tíng!', en: 'red light: stop!', pic: 'act_red', lv: 1, move: 'still' },
+        { id: 'green', zh: '绿灯，走！', py: 'Lǜdēng, zǒu!', en: 'green light: go!', pic: 'act_green', lv: 1, move: 'run' },
+        { id: 'look', zh: '左看看，右看看', py: 'zuǒ kànkan, yòu kànkan', en: 'look left, look right', pic: 'act_look', lv: 1, move: 'sway' },
+        { id: 'hold', zh: '拉好扶手', py: 'lā hǎo fúshǒu', en: 'hold on to the handrail', pic: 'act_hold', lv: 1, move: 'still' },
+        { id: 'pigeon', zh: '学鸽子走路', py: 'xué gēzi zǒulù', en: 'walk like a pigeon', pic: 'act_pigeon', lv: 1, move: 'run' }
+      ],
+      orderPool: ['yizhizou', 'wangzuoguai', 'wangyouguai', 'guomalu'],
+      // Pictures that look alike never appear together in one set of bubbles or memory cards
+      lookalike: [['chukou', 'rukou'], ['wangzuoguai', 'wangyouguai', 'yizhizou'], ['duimian', 'pangbian'], ['pianyi', 'gui', 'mai'], ['bowuguan', 'konglong'], ['ditiezhan', 'xiayizhan', 'zuocuo']]
+    }
   ]
 };
 // English meanings of the speaking questions and model answers, shown to the parent (Speak activity)
 (function () {
-  const EN = {"d1": ["What time do you get up in the morning?", "I get up at seven in the morning."], "d2": ["Do you brush your teeth first or wash your face first?", "I brush my teeth first, then wash my face."], "d3": ["Who is in your family?", "Dad, Mum, my little brother and me.", "Dad, Mum, my big sister and me."], "d4": ["Where does your grandma (mum's mum) live?", "My grandma lives in Spain."], "d5": ["What do you do before bed at night?", "First I have a bath, then I brush my teeth, then I go to sleep."], "d6": ["How do you travel to Spain?", "I go to Spain by plane."], "d7": ["Who do you miss?", "I miss Grandpa and Grandma."], "d8": ["Is it cold in Spain?", "Spain is very cold."], "d9": ["What do you eat at New Year?", "I eat twelve grapes."], "d10": ["Happy New Year!", "Happy New Year!"], "d11": ["What do you like to play at break time?", "I like playing on the slide."], "d12": ["Can I play with you?", "Yes! Let's play together."], "d13": ["Why are you raising your hand?", "Because I want to answer the question."], "d14": ["What are the rules for the slide?", "Everyone lines up and takes turns."], "d15": ["You lost. What now?", "That's OK, next time!"], "d16": ["How are you feeling today?", "I'm very happy today!"], "d17": ["When do you get angry?", "When my little brother takes my things, I get angry.", "When my big sister takes my things, I get angry."], "d18": ["Why are you sad?", "Because my castle fell down, I'm sad."], "d19": ["Your friend is crying. What do you do?", "I go and comfort him and give him a hug."], "d20": ["What are you scared of?", "I'm a bit scared of thunder."]};
+  const EN = {"d1": ["What time do you get up in the morning?", "I get up at seven in the morning."], "d2": ["Do you brush your teeth first or wash your face first?", "I brush my teeth first, then wash my face."], "d3": ["Who is in your family?", "Dad, Mum, my little brother and me.", "Dad, Mum, my big sister and me."], "d4": ["Where does your grandma (mum's mum) live?", "My grandma lives in Spain."], "d5": ["What do you do before bed at night?", "First I have a bath, then I brush my teeth, then I go to sleep."], "d6": ["How do you travel to Spain?", "I go to Spain by plane."], "d7": ["Who do you miss?", "I miss Grandpa and Grandma."], "d8": ["Is it cold in Spain?", "Spain is very cold."], "d9": ["What do you eat at New Year?", "I eat twelve grapes."], "d10": ["Happy New Year!", "Happy New Year!"], "d11": ["What do you like to play at break time?", "I like playing on the slide."], "d12": ["Can I play with you?", "Yes! Let's play together."], "d13": ["Why are you raising your hand?", "Because I want to answer the question."], "d14": ["What are the rules for the slide?", "Everyone lines up and takes turns."], "d15": ["You lost. What now?", "That's OK, next time!"], "d16": ["How are you feeling today?", "I'm very happy today!"], "d17": ["When do you get angry?", "When my little brother takes my things, I get angry.", "When my big sister takes my things, I get angry."], "d18": ["Why are you sad?", "Because my castle fell down, I'm sad."], "d19": ["Your friend is crying. What do you do?", "I go and comfort him and give him a hug."], "d20": ["What are you scared of?", "I'm a bit scared of thunder."], "d21": ["How do you get to school?", "I go to school by subway."], "d22": ["If you get lost, what do you do?", "If I get lost, I stand still and ask a police officer for help."], "d23": ["How do we get from our home to the park?", "Out of the door, turn right, go straight on, cross the street and we're there."], "d24": ["Excuse me, where is the museum?", "The museum is across from the park."], "d25": ["Apples are three dollars each. Is that expensive?", "Too expensive! Make it a bit cheaper!"]};
   window.ACADEMY_CONTENT.modules.forEach(m => m.dialogues.forEach(d => { const e = EN[d.id]; if (!e) return; d.q.en = d.q.en || e[0]; d.a.en = d.a.en || e[1]; if (d.aYounger && e[2]) d.aYounger.en = d.aYounger.en || e[2]; }));
 })();
