@@ -1,6 +1,6 @@
 # Panda Mandarin Academy 熊猫中文学校
 
-A small offline-capable web app (Chapters 1–5: Level 1 and the start of Level 2) for practising Mandarin at home: classical poems, word cards, rhymes and stories, listening, tones, writing (stroke order), speaking with voice recording, games and spaced review.
+A small offline-capable web app (Chapters 1–6: Level 1 and Level 2 in progress) for practising Mandarin at home: classical poems, word cards, rhymes and stories, listening, tones, writing (stroke order), speaking with voice recording, games and spaced review.
 
 - Runs on GitHub Pages; can be added to an iPad or iPhone Home Screen and then works offline.
 - Mandarin audio uses the device's own voice. Voice recordings stay on the device, in memory only.

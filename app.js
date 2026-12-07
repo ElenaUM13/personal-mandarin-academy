@@ -53,7 +53,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.3.0-github';
+const APP_VERSION = '1.4.0-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -555,7 +555,7 @@ const ACTS = [
   { id: 'listen', zh: '听一听', en: 'Listen', pic: 'tile_listen', run: () => actListen() },
   { id: 'tones', zh: '声调', en: 'Tones', pic: 'tile_tones', run: () => actTones() },
   // Word depth (gate 4) is a core exercise in the path from Chapter 3, not a game; its name follows what the chapter contains
-  { id: 'depth', zh: '比一比', get en() { const k = (M.depth || []).map(d => d.kind); return ['Opposites', k.includes('mw') && 'measure words', k.includes('deg') && 'how much', k.includes('fam') && 'word families'].filter(Boolean).join(' & '); }, pic: 'tile_depth', need: 'depth', run: () => gameDepth() },
+  { id: 'depth', zh: '比一比', get en() { const k = (M.depth || []).map(d => d.kind); return ['Opposites', k.includes('mw') && 'measure words', k.includes('deg') && 'how much', k.includes('fam') && 'word families', k.includes('cmp') && 'comparing'].filter(Boolean).join(' & '); }, pic: 'tile_depth', need: 'depth', run: () => gameDepth() },
   { id: 'write', zh: '写字', en: 'Write', pic: 'tile_write', run: () => writePicker() },
   { id: 'speak', zh: '说一说', en: 'Speak', pic: 'tile_speak', run: () => actSpeak() },
   { id: 'games', zh: '游戏', en: 'Games', pic: 'tile_games', run: () => gamesPicker() },
@@ -664,7 +664,10 @@ function actListen() {
 
 /* Tones: perception only (reliable; the app knows the right answer) */
 function actTones() {
-  const pairs = shuffle(M.tonePairs.concat(M.tonePairs)).slice(0, 6);
+  // Recycle: up to 2 tone words this child finds hard from earlier chapters come back here (same idea as listening)
+  const olderT = weakKeys().filter(k => k[0] === 't' && modOf[k] && modOf[k] !== M).slice(0, 2)
+    .map(k => LIVE.flatMap(m => m.tonePairs).find(p => p.a.py === k.slice(2) || p.b.py === k.slice(2))).filter(Boolean);
+  const pairs = shuffle(shuffle(M.tonePairs.concat(M.tonePairs)).slice(0, 6 - olderT.length).concat(olderT));
   const rounds = pairs.map(p => {
     const target = Math.random() < 0.5 ? p.a : p.b;
     return { key: 't:' + target.py, text: target.zh, py: target.py,
@@ -754,7 +757,8 @@ function wordCards() {
   };
   const check = () => {
     // Hear the character, pick it. Child 2 picks among picture-characters; child 1 among plain characters.
-    const rounds = shuffle(list).map(c => ({ key: 'c:' + c.ch, text: c.ch, py: c.py,
+    const olderC = weakKeys().filter(k => k[0] === 'c' && modOf[k] && modOf[k] !== M).slice(0, 2).map(k => CHAR[k.slice(2)]).filter(Boolean);
+    const rounds = shuffle(list).concat(olderC).map(c => ({ key: 'c:' + c.ch, text: c.ch, py: c.py,
       options: shuffle([c, ...shuffle(list.filter(x => x.ch !== c.ch)).slice(0, 2)]).map(x => kid.lit >= 2
         ? { id: x.ch, big: x.ch, label: x.py, gloss: x.en, hear: x.ch, es: x.es, correct: x.ch === c.ch }
         : { id: x.ch, pic: 'h_' + x.ch, label: x.ch, gloss: x.en, hear: x.ch, es: x.es, correct: x.ch === c.ch }) }));
@@ -786,6 +790,9 @@ const GAMES = [
 // The pair shown after the right answer: both opposites side by side, or the thing with its whole measure-word phrase
 function depthPair(d, word, thing) {
   const ans = d.options.find(o => o.zh === d.answer) || {};
+  if (d.kind === 'cmp') {  // compare: the two options side by side (much taller / a little taller; 戴 / 穿)
+    return { pairHtml: d.options.map(o => `<button class="pcard" data-say="${esc(o.zh)}">${o.pic ? PIC(o.pic, '#fff') : `<span class="big-zh">${esc(o.zh)}</span>`}<b class="zh">${esc(o.zh)}</b><small class="en">${esc(o.en || '')}</small></button>`).join(''), pairSay: ans.zh };
+  }
   if (d.kind === 'fam') {  // the whole word family side by side, the shared character highlighted
     const hl = z => esc(z).split(esc(d.root)).join(`<span class="hl">${esc(d.root)}</span>`);
     return { pairHtml: d.options.map(o => `<button class="pcard" data-say="${esc(o.zh)}">${PIC(o.pic, '#fff')}<b class="zh">${hl(o.zh)}</b><small class="en">${esc(o.en || '')}</small></button>`).join(''),
@@ -810,7 +817,7 @@ function gameDepth() {
         <div class="zh" style="font-size:44px;font-weight:800;color:var(--coral)">↔</div>
         <div style="width:150px">${PIC('demo_small', '#fff6e6')}<div class="zh" style="font-size:36px;font-weight:800">小</div></div></div>
       <p class="zh" style="font-size:24px;margin:10px 0 4px">“大”的反义词是“小”。</p>
-      <p class="note">For the parent: two kinds of rounds. <b>Opposites</b>: the top card shows a word; tap the picture with the opposite meaning (big ↔ small). ${M.depth.some(d => d.kind === 'mw') ? '<b>Measure words</b>: tap each card to hear it, then pick the one that sounds right (一本书 = a book). ' : ''}${M.depth.some(d => d.kind === 'deg') ? '<b>How much</b>: 有点儿 = a little, 非常 = very; tap the picture that matches. ' : ''}${M.depth.some(d => d.kind === 'fam') ? '<b>Word families</b>: words that share a character (火车, 汽车, 自行车 all have 车); pick the one you hear, then see the family together. ' : ''}Tap any card to hear it.</p>
+      <p class="note">For the parent: two kinds of rounds. <b>Opposites</b>: the top card shows a word; tap the picture with the opposite meaning (big ↔ small). ${M.depth.some(d => d.kind === 'mw') ? '<b>Measure words</b>: tap each card to hear it, then pick the one that sounds right (一本书 = a book). ' : ''}${M.depth.some(d => d.kind === 'deg') ? '<b>How much</b>: 有点儿 = a little, 非常 = very; tap the picture that matches. ' : ''}${M.depth.some(d => d.kind === 'cmp') ? '<b>Comparing</b>: two cards; tap each to hear it, then pick the one that matches (高多了 = much taller, 一样高 = the same height; 戴帽子 but 穿衣服). ' : ''}${M.depth.some(d => d.kind === 'fam') ? '<b>Word families</b>: words that share a character (火车, 汽车, 自行车 all have 车); pick the one you hear, then see the family together. ' : ''}Tap any card to hear it.</p>
       <div class="row" style="justify-content:center"><button class="speak" id="say" aria-label="Listen">${ICON.speaker}</button><button class="btn nextbtn" id="go">开始 →${en('start')}</button></div></div></div>`;
   bindBack(renderHome);
   const demo = async () => { await Voice.say('大的反义词是小。'); };
@@ -821,8 +828,8 @@ function gameDepth() {
       const word = d.kind === 'opp' ? (d.q.zh.match(/“(.+?)”/) || [])[1] : null;
       const thing = d.kind === 'mw' ? d.q.zh.replace(/^一什么(.+?)？.*$/, '$1') : null;
       return { key: 'v:' + M.id + ':' + d.id, text: d.q.zh, py: d.q.py, promptPic: d.pic,
-        display: d.kind === 'deg' ? d.show + '？' : d.kind === 'fam' ? d.root + ' + ？' : word ? word + ' ↔ ？' : '一 ？ ' + thing,
-        hint: d.kind === 'fam' ? `WORD FAMILY · these words all share ${d.root} (${d.rootEn || ''}). Listen, then tap the picture you hear. Tap a card to hear it.` : d.kind === 'deg' ? `HOW MUCH? · 有点儿 = a little (used for unpleasant feelings), 非常 = very. Tap the picture that shows “${d.show}”. Tap a card to hear it.` : word ? `OPPOSITES · “${word}” means “${d.en || ''}”. Tap the picture that means the reverse. Tap a card to hear it.` : `MEASURE WORDS · Tap each card to hear “一…${thing}”. Which one sounds right?`,
+        display: d.kind === 'deg' || d.kind === 'cmp' ? d.show + '？' : d.kind === 'fam' ? d.root + ' + ？' : word ? word + ' ↔ ？' : '一 ？ ' + thing,
+        hint: d.kind === 'cmp' ? `COMPARE · ${d.hintEn || ''}` : d.kind === 'fam' ? `WORD FAMILY · these words all share ${d.root} (${d.rootEn || ''}). Listen, then tap the picture you hear. Tap a card to hear it.` : d.kind === 'deg' ? `HOW MUCH? · 有点儿 = a little (used for unpleasant feelings), 非常 = very. Tap the picture that shows “${d.show}”. Tap a card to hear it.` : word ? `OPPOSITES · “${word}” means “${d.en || ''}”. Tap the picture that means the reverse. Tap a card to hear it.` : `MEASURE WORDS · Tap each card to hear “一…${thing}”. Which one sounds right?`,
         options: shuffle(d.options).map(o => ({ id: o.zh, pic: o.pic, big: o.pic ? null : (d.kind === 'mw' ? o.zh.slice(1, -thing.length) : o.zh), label: o.zh, lp: o.py, gloss: o.en, hear: o.zh, correct: o.zh === d.answer })),
         ...depthPair(d, word, thing) };
     });
@@ -918,7 +925,7 @@ function gameOrder() {
         Voice.say(WORD[b.dataset.id].zh); pos++;
         if (pos === n) {
           buddy('yay'); Sfx.right(); if (!mistakes) { earned++; addStars(1); }
-          record('w:ranhou', mistakes === 0, mistakes, 'game');
+          record('o:' + M.id, mistakes === 0, mistakes, 'game');  // the sequence, not the word 然后 (it was counted as a missed word)
           $('#nextRow').classList.remove('hidden');
         }
       } else { mistakes++; b.classList.add('wrong'); setTimeout(() => b.classList.remove('wrong'), 450); Sfx.soft(); buddy('hmm'); await Voice.say(pick(C.retry).zh); if (tok === NAV) say(); }

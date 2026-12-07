@@ -2,7 +2,7 @@
    Module data is plain JSON-like objects so it can move to any host unchanged.
    Every Chinese string needs a native-speaker check before release (see Parent > Review list). */
 window.ACADEMY_CONTENT = {
-  version: '0.5.0',
+  version: '0.6.0',
   praise: [
     { zh: '太棒了！', py: 'Tài bàng le!' },
     { zh: '真厉害！', py: 'Zhēn lìhai!' },
@@ -770,10 +770,178 @@ window.ACADEMY_CONTENT = {
       // Pictures that look alike never appear together in one set of bubbles or memory cards
       lookalike: [['chukou', 'rukou'], ['wangzuoguai', 'wangyouguai', 'yizhizou'], ['duimian', 'pangbian'], ['pianyi', 'gui', 'mai'], ['bowuguan', 'konglong'], ['ditiezhan', 'xiayizhan', 'zuocuo']]
     }
+    ,
+    {
+      // Level 2, Chapter 6: describing and comparing through a mystery and riddles. Opposites live inside the chapter.
+      // Grammar met: 着 (戴着, 穿着), 比…多了 / 一点儿, 跟…(不)一样, 不是…吗？, 原来, 得 (跳得很快), 离…远/近, 我觉得…因为….
+      id: 'm6', live: true, icon: 'chapter6', level: 2,
+      title: { zh: '小侦探', py: 'Xiǎo zhēntàn', en: 'Little detectives', es: 'Pequeños detectives' },
+      chapterZh: '第六章', chapterEn: 'Chapter 6',
+      poem: {
+        id: 'p6', title: { zh: '画', py: 'Huà', en: 'A painting' }, author: { zh: '相传为王维', py: 'xiāngchuán wéi Wáng Wéi', en: 'traditionally attributed to Wang Wei (Tang dynasty)' },
+        lines: [
+          { zh: '远看山有色，', py: 'Yuǎn kàn shān yǒu sè,', en: 'From far away, the mountain has colour;', pic: 'p6_far', bg: 'day' },
+          { zh: '近听水无声。', py: 'jìn tīng shuǐ wú shēng.', en: 'close up, the water makes no sound.', pic: 'p6_near', bg: 'day' },
+          { zh: '春去花还在，', py: 'Chūn qù huā hái zài,', en: 'Spring has gone, but the flowers are still here;', pic: 'p6_flowers', bg: 'day' },
+          { zh: '人来鸟不惊。', py: 'rén lái niǎo bù jīng.', en: "people come, and the birds aren't scared.", pic: 'p6_birds', bg: 'day' }
+        ],
+        note: 'A riddle poem: what is it? A painting! Everything in it is the opposite of real life (far/near, come/go, have/not have). Next: the word cards for 远 近 色 声 来 去 有 在, and 谁 (to read).'
+      },
+      rhyme: {
+        id: 'r6', title: { zh: '小侦探', py: 'Xiǎo zhēntàn', en: 'Little detective' },
+        lines: [
+          { zh: '小侦探，眼睛亮，', py: 'Xiǎo zhēntàn, yǎnjing liàng,', en: 'Little detective, bright eyes,', pic: 'dt_detective', bg: 'day' },
+          { zh: '看一看，想一想。', py: 'kàn yi kàn, xiǎng yi xiǎng.', en: 'look and look, think and think.', pic: 'dt_guess', bg: 'day' },
+          { zh: '高的矮的不一样，', py: 'Gāo de ǎi de bù yíyàng,', en: 'Tall and short are not the same,', pic: 'dt_short_h', bg: 'day' },
+          { zh: '长的短的比一比。', py: 'cháng de duǎn de bǐ yi bǐ.', en: 'long and short, compare them.', pic: 'dt_long', bg: 'day' },
+          { zh: '远看小，近看大，', py: 'Yuǎn kàn xiǎo, jìn kàn dà,', en: 'Far away it looks small, close up it looks big,', pic: 'dt_far', bg: 'day' },
+          { zh: '听听声音猜一猜。', py: 'tīngting shēngyīn cāi yi cāi.', en: 'listen to the sound and guess.', pic: 'dt_sound', bg: 'day' },
+          { zh: '找到线索笑哈哈，', py: 'Zhǎo dào xiànsuǒ xiào hāhā,', en: 'Found a clue, ha ha ha,', pic: 'dt_clue', bg: 'day' },
+          { zh: '小小侦探本领大！', py: 'xiǎoxiǎo zhēntàn běnlǐng dà!', en: 'little detectives are very clever!', pic: 'dt_found', bg: 'day' }
+        ],
+        questions: [
+          { q: { zh: '儿歌里，高的和什么不一样？', py: 'Érgē li, gāo de hé shénme bù yíyàng?' }, options: ['ai', 'yiyang', 'yuan'], answer: 'ai', lv: 1 },
+          { q: { zh: '小侦探在找什么？', py: 'Xiǎo zhēntàn zài zhǎo shénme?' }, options: ['xiansuo', 'miyu', 'yanse'], answer: 'xiansuo', lv: 1 },
+          { q: { zh: '听什么，猜一猜？', py: 'Tīng shénme, cāi yi cāi?' }, options: ['shengyin', 'yanse', 'jin'], answer: 'shengyin', lv: 2 }
+        ]
+      },
+      words: [
+        { id: 'zhentan', zh: '侦探', py: 'zhēntàn', en: 'detective', es: 'detective', pic: 'dt_detective', lv: 1, s: { zh: '我是小侦探！', py: 'Wǒ shì xiǎo zhēntàn!' } },
+        { id: 'xiansuo', zh: '线索', py: 'xiànsuǒ', en: 'clue', es: 'pista', pic: 'dt_clue', lv: 1, s: { zh: '地上有一个线索。', py: 'Dì shang yǒu yí ge xiànsuǒ.' } },
+        { id: 'cai', zh: '猜', py: 'cāi', en: 'to guess', es: 'adivinar', pic: 'dt_guess', lv: 1, s: { zh: '你猜，我是谁？', py: 'Nǐ cāi, wǒ shì shéi?' } },
+        { id: 'miyu', zh: '谜语', py: 'míyǔ', en: 'riddle', es: 'adivinanza', pic: 'dt_riddle', lv: 1, s: { zh: '我们来猜谜语吧！', py: 'Wǒmen lái cāi míyǔ ba!' } },
+        { id: 'diu', zh: '丢', py: 'diū', en: 'to lose', es: 'perder', pic: 'dt_lost', lv: 1, s: { zh: '我的帽子丢了！', py: 'Wǒ de màozi diū le!' } },
+        { id: 'zhaodao', zh: '找到', py: 'zhǎodào', en: 'to find', es: 'encontrar', pic: 'dt_found', lv: 1, s: { zh: '我找到了！', py: 'Wǒ zhǎo dào le!' } },
+        { id: 'faxian', zh: '发现', py: 'fāxiàn', en: 'to discover, to notice', es: 'descubrir', pic: 'dt_discover', lv: 1, s: { zh: '豆豆发现了一根羽毛。', py: 'Dòudou fāxiàn le yì gēn yǔmáo.' } },
+        { id: 'yuanlai', zh: '原来', py: 'yuánlái', en: 'so it was..., it turns out', es: 'resulta que', pic: 'dt_turnsout', lv: 1, s: { zh: '原来是你呀！', py: 'Yuánlái shì nǐ ya!' } },
+        { id: 'dai', zh: '戴', py: 'dài', en: 'to wear (a hat, glasses)', es: 'llevar puesto (gorro, gafas)', pic: 'dt_wear', lv: 1, s: { zh: '豆豆戴着红帽子。', py: 'Dòudou dàizhe hóng màozi.' } },
+        { id: 'xiang', zh: '像', py: 'xiàng', en: 'to look like', es: 'parecerse a', pic: 'dt_alike', lv: 1, s: { zh: '这个脚印很像弟弟的。', py: 'Zhè ge jiǎoyìn hěn xiàng dìdi de.' } },
+        { id: 'yiyang', zh: '一样', py: 'yíyàng', en: 'the same', es: 'igual', pic: 'dt_same', lv: 1, s: { zh: '我们的帽子一样。', py: 'Wǒmen de màozi yíyàng.' } },
+        { id: 'chang', zh: '长', py: 'cháng', en: 'long', es: 'largo', pic: 'dt_long', lv: 1, s: { zh: '长颈鹿的脖子很长。', py: 'Chángjǐnglù de bózi hěn cháng.' } },
+        { id: 'duan', zh: '短', py: 'duǎn', en: 'short (length)', es: 'corto', pic: 'dt_short', lv: 2, s: { zh: '小兔子的尾巴很短。', py: 'Xiǎo tùzi de wěiba hěn duǎn.' } },
+        { id: 'ai', zh: '矮', py: 'ǎi', en: 'short (height)', es: 'bajo', pic: 'dt_short_h', lv: 2, s: { zh: '小树比大树矮多了。', py: 'Xiǎo shù bǐ dà shù ǎi duō le.' } },
+        { id: 'pang', zh: '胖', py: 'pàng', en: 'chubby (animals)', es: 'gordito', pic: 'dt_fat', lv: 2, s: { zh: '熊猫胖胖的，真可爱。', py: 'Xióngmāo pàngpàng de, zhēn kě\'ài.' } },
+        { id: 'shou', zh: '瘦', py: 'shòu', en: 'thin', es: 'delgado', pic: 'dt_thin', lv: 2, s: { zh: '这只鸽子很瘦。', py: 'Zhè zhī gēzi hěn shòu.' } },
+        { id: 'yuan', zh: '远', py: 'yuǎn', en: 'far', es: 'lejos', pic: 'dt_far', lv: 2, s: { zh: '学校离我家不远。', py: 'Xuéxiào lí wǒ jiā bù yuǎn.' } },
+        { id: 'jin', zh: '近', py: 'jìn', en: 'near', es: 'cerca', pic: 'dt_near', lv: 2, s: { zh: '公园离我家很近。', py: 'Gōngyuán lí wǒ jiā hěn jìn.' } },
+        { id: 'yanse', zh: '颜色', py: 'yánsè', en: 'colour', es: 'color', pic: 'dt_colour', lv: 2, s: { zh: '你喜欢什么颜色？', py: 'Nǐ xǐhuan shénme yánsè?' } },
+        { id: 'shengyin', zh: '声音', py: 'shēngyīn', en: 'sound, voice', es: 'sonido, voz', pic: 'dt_sound', lv: 2, s: { zh: '这是什么声音？', py: 'Zhè shì shénme shēngyīn?' } }
+      ],
+      tonePairs: [
+        { a: { zh: '猜', py: 'cāi', tone: 1, pic: 'dt_guess', en: 'to guess' }, b: { zh: '菜', py: 'cài', tone: 4, pic: 'tn_veg', en: 'vegetable' } },
+        { a: { zh: '远', py: 'yuǎn', tone: 3, pic: 'dt_far', en: 'far' }, b: { zh: '圆', py: 'yuán', tone: 2, pic: 'tn_round', en: 'round' } },
+        { a: { zh: '短', py: 'duǎn', tone: 3, pic: 'dt_short', en: 'short' }, b: { zh: '断', py: 'duàn', tone: 4, pic: 'tn_broken', en: 'broken' } },
+        { a: { zh: '胖', py: 'pàng', tone: 4, pic: 'dt_fat', en: 'chubby' }, b: { zh: '旁', py: 'páng', tone: 2, pic: 'ny_beside', en: 'side (旁边 next to)' } }
+      ],
+      toneSets: {
+        cai: { py: ['cāi', 'cái', 'cǎi', 'cài'], zh: ['猜', '才', '彩', '菜'], en: ['to guess', 'only then', 'colourful', 'vegetable'] }
+      },
+      chars: [
+        { ch: '远', py: 'yuǎn', en: 'far', es: 'lejos', real: false, poem: true, parts: '辶 (walking: the meaning) + 元 yuán (the sound). 辶 is also in 近 这 还 进 过', word: { zh: '远处', py: 'yuǎnchù', en: 'far away' } },
+        { ch: '近', py: 'jìn', en: 'near', es: 'cerca', real: false, poem: true, parts: '辶 (walking: the meaning) + 斤 jīn (the sound)', word: { zh: '附近', py: 'fùjìn', en: 'nearby' } },
+        { ch: '色', py: 'sè', en: 'colour', es: 'color', real: false, poem: true, word: { zh: '颜色', py: 'yánsè', en: 'colour' } },
+        { ch: '声', py: 'shēng', en: 'sound', es: 'sonido', real: false, poem: true, word: { zh: '声音', py: 'shēngyīn', en: 'sound, voice' } },
+        { ch: '来', py: 'lái', en: 'to come', es: 'venir', real: true, poem: true, easy: true, parts: 'Long ago it was a picture of wheat; the word "come" borrowed it', word: { zh: '回来', py: 'huílai', en: 'to come back' } },
+        { ch: '去', py: 'qù', en: 'to go', es: 'ir', real: false, poem: true, easy: true, parts: '土 + 厶', word: { zh: '出去', py: 'chūqu', en: 'to go out' } },
+        { ch: '有', py: 'yǒu', en: 'to have; there is', es: 'tener; hay', real: false, poem: true, easy: true, parts: 'a hand on top + 月', word: { zh: '没有', py: 'méiyǒu', en: "don't have; there isn't" } },
+        { ch: '在', py: 'zài', en: 'at, in; to be (somewhere)', es: 'estar (en)', real: false, poem: true, easy: true, parts: '才 cái (the sound) + 土 (earth)', word: { zh: '现在', py: 'xiànzài', en: 'now' } },
+        { ch: '长', py: 'cháng', en: 'long', es: 'largo', real: true, parts: 'An old man with long hair and a walking stick', word: { zh: '长头发', py: 'cháng tóufa', en: 'long hair' } },
+        { ch: '衣', py: 'yī', en: 'clothes', es: 'ropa', real: true, parts: 'On the left it becomes 衤: 裤 (trousers), 衬衫 (shirt)', word: { zh: '衣服', py: 'yīfu', en: 'clothes' } },
+        { ch: '谁', py: 'shéi', en: 'who', es: 'quién', real: false, read: true, parts: '讠 (words: the meaning) + 隹 (the sound)', word: { zh: '是谁', py: 'shì shéi', en: 'who is it?' } }
+      ],
+      stories: [
+        {
+          id: 's11', title: { zh: '谁拿了我的帽子？', py: 'Shéi ná le wǒ de màozi?', en: 'Who took my hat?' },
+          pages: [
+            { zh: '豆豆的红帽子丢了！他说：“我来当小侦探，一定要找到它！”', py: 'Dòudou de hóng màozi diū le! Tā shuō: “Wǒ lái dāng xiǎo zhēntàn, yídìng yào zhǎo dào tā!”', en: 'Doudou\'s red hat is lost! He says: "I\'ll be a little detective. I\'m going to find it!"', pic: 's11_1', bg: 'day' },
+            { zh: '豆豆发现了第一个线索：地上有一根灰色的羽毛。他猜：“是咕咕吗？”', py: 'Dòudou fāxiàn le dì yī ge xiànsuǒ: dì shang yǒu yì gēn huīsè de yǔmáo. Tā cāi: “Shì Gūgū ma?”', en: 'Doudou finds the first clue: a grey feather on the ground. He guesses: "Is it Coo-coo?"', pic: 's11_2', bg: 'day' },
+            { zh: '咕咕说：“不是我！我只有羽毛，没有帽子。”', py: 'Gūgū shuō: “Bú shì wǒ! Wǒ zhǐ yǒu yǔmáo, méiyǒu màozi.”', en: 'Coo-coo says: "Not me! I only have feathers, I don\'t have a hat."', pic: 's11_3', bg: 'day' },
+            { zh: '第二个线索：一个小脚印，比豆豆的脚小多了，很像弟弟的。', py: 'Dì èr ge xiànsuǒ: yí ge xiǎo jiǎoyìn, bǐ Dòudou de jiǎo xiǎo duō le, hěn xiàng dìdi de.', en: "The second clue: a little footprint, much smaller than Doudou's foot. It looks a lot like his little brother's.", pic: 's11_4', bg: 'day' },
+            { zh: '弟弟说：“不是我！我的帽子是蓝色的，跟你的不一样。”', py: 'Dìdi shuō: “Bú shì wǒ! Wǒ de màozi shì lánsè de, gēn nǐ de bù yíyàng.”', en: 'His little brother says: "Not me! My hat is blue. It\'s not the same as yours."', pic: 's11_5', bg: 'day' },
+            { zh: '乐乐走过来，看了看豆豆，哈哈大笑。', py: 'Lèle zǒu guòlai, kàn le kàn Dòudou, hāhā dà xiào.', en: 'Lele comes over, takes a look at Doudou, and laughs out loud.', pic: 's11_6', bg: 'day' },
+            { zh: '“豆豆，你的帽子不是在你头上吗？”', py: '“Dòudou, nǐ de màozi bú shì zài nǐ tóu shang ma?”', en: '"Doudou, isn\'t your hat on your head?"', pic: 's11_7', bg: 'day' },
+            { zh: '豆豆摸摸头。原来，帽子一直戴在他头上！大家都笑了。', py: 'Dòudou mōmo tóu. Yuánlái, màozi yìzhí dài zài tā tóu shang! Dàjiā dōu xiào le.', en: 'Doudou touches his head. So that\'s where it was: he was wearing the hat all along! Everyone laughs.', pic: 's11_8', bg: 'day' }
+          ],
+          questions: [
+            { q: { zh: '豆豆的帽子怎么了？', py: 'Dòudou de màozi zěnme le?' }, options: ['diu', 'zhaodao', 'yiyang'], answer: 'diu', lv: 1 },
+            { q: { zh: '豆豆想当什么？', py: 'Dòudou xiǎng dāng shénme?' }, options: ['zhentan', 'miyu', 'xiansuo'], answer: 'zhentan', lv: 1 },
+            { q: { zh: '羽毛是谁的？', py: 'Yǔmáo shì shéi de?' }, options: ['gezi', 'didi', 'konglong'], answer: 'gezi', lv: 1 },
+            { q: { zh: '小脚印像谁的？', py: 'Xiǎo jiǎoyìn xiàng shéi de?' }, options: ['didi', 'gezi', 'jiejie'], answer: 'didi', lv: 2 },
+            { q: { zh: '乐乐看了看豆豆，他怎么了？', py: 'Lèle kàn le kàn Dòudou, tā zěnme le?' }, options: ['xiao', 'ku', 'shengqi'], answer: 'xiao', lv: 2 },
+            { q: { zh: '最后，帽子在哪儿？', py: 'Zuìhòu, màozi zài nǎr?' }, options: ['dai', 'diu', 'yuan'], answer: 'dai', lv: 2 }
+          ]
+        },
+        {
+          id: 's12', title: { zh: '猜猜我是谁', py: 'Cāicai wǒ shì shéi', en: 'Guess who I am' },
+          pages: [
+            { zh: '豆豆和姐姐玩猜谜语。姐姐说：“听好了，我是谁？”', py: 'Dòudou hé jiějie wán cāi míyǔ. Jiějie shuō: “Tīng hǎo le, wǒ shì shéi?”', en: 'Doudou and his big sister play a riddle game. She says: "Listen carefully: who am I?"', pic: 's12_1', bg: 'day' },
+            { zh: '“我的脖子很长，比大树还高。我是谁？”“是长颈鹿！”', py: '“Wǒ de bózi hěn cháng, bǐ dà shù hái gāo. Wǒ shì shéi?” “Shì chángjǐnglù!”', en: '"My neck is very long, even taller than a big tree. Who am I?" "A giraffe!"', pic: 's12_2', bg: 'day' },
+            { zh: '“我的耳朵很长，尾巴很短，跳得很快。我是谁？”“是小兔子！”', py: '“Wǒ de ěrduo hěn cháng, wěiba hěn duǎn, tiào de hěn kuài. Wǒ shì shéi?” “Shì xiǎo tùzi!”', en: '"My ears are long, my tail is short, and I hop very fast. Who am I?" "A little rabbit!"', pic: 's12_3', bg: 'day' },
+            { zh: '“我胖胖的，身上只有黑色和白色。我是谁？”“是熊猫，是我！”', py: '“Wǒ pàngpàng de, shēn shang zhǐ yǒu hēisè hé báisè. Wǒ shì shéi?” “Shì xióngmāo, shì wǒ!”', en: '"I\'m chubby, and I\'m only black and white. Who am I?" "A panda: it\'s me!"', pic: 's12_4', bg: 'day' },
+            { zh: '豆豆说：“该我了！我很瘦，很矮，声音很大，早上喔喔叫。”“是大公鸡！”', py: 'Dòudou shuō: “Gāi wǒ le! Wǒ hěn shòu, hěn ǎi, shēngyīn hěn dà, zǎoshang wōwō jiào.” “Shì dà gōngjī!”', en: 'Doudou says: "My turn! I\'m thin and short, my voice is loud, and in the morning I crow cock-a-doodle-doo." "A rooster!"', pic: 's12_5', bg: 'day' },
+            { zh: '姐姐说：“最后一个：远看有颜色，近听没有声音。我是什么？”豆豆说：“是画！”', py: 'Jiějie shuō: “Zuìhòu yí ge: yuǎn kàn yǒu yánsè, jìn tīng méiyǒu shēngyīn. Wǒ shì shénme?” Dòudou shuō: “Shì huà!”', en: 'His sister says: "Last one: from far away I have colours; close up I make no sound. What am I?" Doudou says: "A painting!"', pic: 's12_6', bg: 'day' },
+            { zh: '两个人哈哈大笑：“猜谜语真好玩！”', py: 'Liǎng ge rén hāhā dà xiào: “Cāi míyǔ zhēn hǎowán!”', en: 'They both laugh: "Riddles are so much fun!"', pic: 's12_7', bg: 'day' }
+          ],
+          questions: [
+            { q: { zh: '长颈鹿的脖子怎么样？', py: 'Chángjǐnglù de bózi zěnmeyàng?' }, options: ['chang', 'duan', 'pang'], answer: 'chang', lv: 1 },
+            { q: { zh: '小兔子的尾巴怎么样？', py: 'Xiǎo tùzi de wěiba zěnmeyàng?' }, options: ['duan', 'chang', 'shou'], answer: 'duan', lv: 1 },
+            { q: { zh: '熊猫胖还是瘦？', py: 'Xióngmāo pàng háishi shòu?' }, options: ['pang', 'shou', 'ai'], answer: 'pang', lv: 1 },
+            { q: { zh: '大公鸡高还是矮？', py: 'Dà gōngjī gāo háishi ǎi?' }, options: ['ai', 'chang', 'jin'], answer: 'ai', lv: 2 }
+          ]
+        }
+      ],
+      retell: { story: 's11', groups: [[0, 1], [2, 3], [4, 5], [6, 7]], prompt: { zh: '看图说一说：发生了什么？', py: 'Kàn tú shuō yi shuō: fāshēng le shénme?', en: 'Look at the picture and tell: what happened?' } },
+      newStory: {
+        id: 'n6', title: { zh: '谁的声音？', py: 'Shéi de shēngyīn?', en: 'Whose voice?' },
+        pages: [
+          { zh: '晚上，豆豆听到一个声音：“咕咕，咕咕！”', py: 'Wǎnshang, Dòudou tīng dào yí ge shēngyīn: “Gūgū, gūgū!”', en: 'In the evening, Doudou hears a sound: "Coo, coo!"', pic: 'n6_1', bg: 'night' },
+          { zh: '他说：“我是小侦探，我来找一找！”', py: 'Tā shuō: “Wǒ shì xiǎo zhēntàn, wǒ lái zhǎo yi zhǎo!”', en: 'He says: "I\'m a little detective. I\'ll look for it!"', pic: 'n6_2', bg: 'night' },
+          { zh: '他发现了一个线索：门旁边有一根灰色的羽毛。', py: 'Tā fāxiàn le yí ge xiànsuǒ: mén pángbiān yǒu yì gēn huīsè de yǔmáo.', en: 'He finds a clue: a grey feather next to the door.', pic: 'n6_3', bg: 'night' },
+          { zh: '他打开门，原来是咕咕！咕咕说：“我迷路了！”', py: 'Tā dǎkāi mén, yuánlái shì Gūgū! Gūgū shuō: “Wǒ mílù le!”', en: 'He opens the door, and it\'s Coo-coo! Coo-coo says: "I\'m lost!"', pic: 'n6_4', bg: 'night' },
+          { zh: '豆豆笑着说：“别担心，我送你回家。”', py: 'Dòudou xiàozhe shuō: “Bié dānxīn, wǒ sòng nǐ huí jiā.”', en: 'Doudou smiles: "Don\'t worry, I\'ll take you home."', pic: 'n6_5', bg: 'night' }
+        ],
+        questions: [
+          { q: { zh: '豆豆听到了什么？', py: 'Dòudou tīng dào le shénme?' }, options: ['shengyin', 'yanse', 'miyu'], answer: 'shengyin', lv: 1 },
+          { q: { zh: '门旁边有什么？', py: 'Mén pángbiān yǒu shénme?' }, options: ['xiansuo', 'miyu', 'konglong'], answer: 'xiansuo', lv: 1 },
+          { q: { zh: '原来是谁？', py: 'Yuánlái shì shéi?' }, options: ['gezi', 'didi', 'konglong'], answer: 'gezi', lv: 1 },
+          { q: { zh: '咕咕怎么了？', py: 'Gūgū zěnme le?' }, options: ['milu', 'xiao', 'pang'], answer: 'milu', lv: 2 }
+        ]
+      },
+      dialogues: [
+        { id: 'd26', lv: 1, q: { zh: '你家里谁最高？', py: 'Nǐ jiā li shéi zuì gāo?' }, a: { zh: '爸爸最高，他比妈妈高一点儿。', py: 'Bàba zuì gāo, tā bǐ māma gāo yìdiǎnr.' }, pic: 'cmp_bit' },
+        { id: 'd27', lv: 2, q: { zh: '你觉得是谁拿了帽子？为什么？', py: 'Nǐ juéde shì shéi ná le màozi? Wèishénme?' }, a: { zh: '我觉得是弟弟，因为脚印很小。', py: 'Wǒ juéde shì dìdi, yīnwèi jiǎoyìn hěn xiǎo.' }, pic: 's11_4' },
+        { id: 'd28', lv: 2, q: { zh: '你今天戴着什么？穿着什么？', py: 'Nǐ jīntiān dàizhe shénme? Chuānzhe shénme?' }, a: { zh: '我戴着帽子，穿着红衣服。', py: 'Wǒ dàizhe màozi, chuānzhe hóng yīfu.' }, pic: 'dt_wear' },
+        { id: 'd29', lv: 1, q: { zh: '猜猜我是谁：我胖胖的，喜欢吃竹子。', py: 'Cāicai wǒ shì shéi: wǒ pàngpàng de, xǐhuan chī zhúzi.' }, a: { zh: '你是熊猫！', py: 'Nǐ shì xióngmāo!' }, pic: 'dt_riddle' },
+        { id: 'd30', lv: 2, q: { zh: '你家离学校远吗？', py: 'Nǐ jiā lí xuéxiào yuǎn ma?' }, a: { zh: '不远，很近，走路十分钟。', py: 'Bù yuǎn, hěn jìn, zǒulù shí fēnzhōng.' }, pic: 'dt_near' }
+      ],
+      depth: [
+        { id: 'o11', kind: 'opp', en: 'long', q: { zh: '“长”的反义词是什么？', py: '“Cháng” de fǎnyìcí shì shénme?' }, pic: 'dt_long', options: [{ zh: '短', py: 'duǎn', en: 'short', pic: 'dt_short' }, { zh: '胖', py: 'pàng', en: 'chubby', pic: 'dt_fat' }, { zh: '远', py: 'yuǎn', en: 'far', pic: 'dt_far' }], answer: '短' },
+        { id: 'o12', kind: 'opp', en: 'tall', q: { zh: '“高”的反义词是什么？', py: '“Gāo” de fǎnyìcí shì shénme?' }, pic: 'dt_tall', options: [{ zh: '矮', py: 'ǎi', en: 'short (height)', pic: 'dt_short_h' }, { zh: '瘦', py: 'shòu', en: 'thin', pic: 'dt_thin' }, { zh: '近', py: 'jìn', en: 'near', pic: 'dt_near' }], answer: '矮' },
+        { id: 'o13', kind: 'opp', en: 'far', q: { zh: '“远”的反义词是什么？', py: '“Yuǎn” de fǎnyìcí shì shénme?' }, pic: 'dt_far', options: [{ zh: '近', py: 'jìn', en: 'near', pic: 'dt_near' }, { zh: '长', py: 'cháng', en: 'long', pic: 'dt_long' }, { zh: '一样', py: 'yíyàng', en: 'the same', pic: 'dt_same' }], answer: '近' },
+        { id: 'o14', kind: 'opp', en: 'chubby', q: { zh: '“胖”的反义词是什么？', py: '“Pàng” de fǎnyìcí shì shénme?' }, pic: 'dt_fat', options: [{ zh: '瘦', py: 'shòu', en: 'thin', pic: 'dt_thin' }, { zh: '矮', py: 'ǎi', en: 'short (height)', pic: 'dt_short_h' }, { zh: '短', py: 'duǎn', en: 'short (length)', pic: 'dt_short' }], answer: '瘦' },
+        // Compare (Level 2): how much taller, the same, found vs still looking, and which verb goes with which thing
+        { id: 'c1', kind: 'cmp', show: '高多了', hintEn: '高多了 = much taller; 高一点儿 = a little taller. Tap the picture that shows "much taller".', q: { zh: '哪个是“姐姐比豆豆高多了”？', py: 'Nǎge shì “jiějie bǐ Dòudou gāo duō le”?' }, options: [{ zh: '高多了', py: 'gāo duō le', en: 'much taller', pic: 'cmp_much' }, { zh: '高一点儿', py: 'gāo yìdiǎnr', en: 'a little taller', pic: 'cmp_bit' }], answer: '高多了' },
+        { id: 'c2', kind: 'cmp', show: '一样高', hintEn: '一样高 = just as tall (the same height); 高一点儿 = a little taller.', q: { zh: '哪个是“一样高”？', py: 'Nǎge shì “yíyàng gāo”?' }, options: [{ zh: '一样高', py: 'yíyàng gāo', en: 'the same height', pic: 'cmp_same' }, { zh: '高一点儿', py: 'gāo yìdiǎnr', en: 'a little taller', pic: 'cmp_bit' }], answer: '一样高' },
+        { id: 'c3', kind: 'cmp', show: '找到了', hintEn: '找到了 = found it (the looking is finished); 在找 = still looking.', q: { zh: '哪个是“找到了”？', py: 'Nǎge shì “zhǎo dào le”?' }, options: [{ zh: '找到了', py: 'zhǎo dào le', en: 'found it', pic: 'dt_found' }, { zh: '在找', py: 'zài zhǎo', en: 'still looking', pic: 'dt_lost' }], answer: '找到了' },
+        { id: 'c4', kind: 'cmp', show: '帽子', hintEn: 'A hat is "worn on" with 戴 (戴帽子); clothes are "put on" with 穿 (穿衣服). Tap each card to hear it, then pick the one that sounds right.', q: { zh: '帽子，我们说“戴”还是“穿”？', py: 'Màozi, wǒmen shuō “dài” háishi “chuān”?' }, pic: 'dt_wear', options: [{ zh: '戴帽子', py: 'dài màozi', en: 'to wear a hat' }, { zh: '穿帽子', py: 'chuān màozi', en: '(wrong word)' }], answer: '戴帽子' },
+        { id: 'c5', kind: 'cmp', show: '衣服', hintEn: 'Clothes: 穿衣服. A hat or glasses: 戴. Pick the one that sounds right.', q: { zh: '衣服，我们说“穿”还是“戴”？', py: 'Yīfu, wǒmen shuō “chuān” háishi “dài”?' }, pic: 'chuanyifu', options: [{ zh: '穿衣服', py: 'chuān yīfu', en: 'to put on clothes' }, { zh: '戴衣服', py: 'dài yīfu', en: '(wrong word)' }], answer: '穿衣服' }
+      ],
+      actions: [
+        { id: 'sleuth', zh: '像侦探一样找一找', py: 'xiàng zhēntàn yíyàng zhǎo yi zhǎo', en: 'look around like a detective', pic: 'act_sleuth', lv: 1, move: 'sway' },
+        { id: 'tall6', zh: '站得高高的', py: 'zhàn de gāogāo de', en: 'stand up tall', pic: 'act_tall', lv: 1, move: 'jump' },
+        { id: 'low6', zh: '蹲得矮矮的', py: 'dūn de ǎi\'ǎi de', en: 'crouch down low', pic: 'act_low', lv: 1, move: 'still' },
+        { id: 'arms6', zh: '把手伸得长长的', py: 'bǎ shǒu shēn de chángcháng de', en: 'stretch your arms out long', pic: 'act_longarms', lv: 1, move: 'sway' },
+        { id: 'sneak', zh: '偷偷地走', py: 'tōutōu de zǒu', en: 'tiptoe quietly', pic: 'act_sneak', lv: 1, move: 'run' },
+        { id: 'specs', zh: '用手做眼镜', py: 'yòng shǒu zuò yǎnjìng', en: 'make glasses with your hands', pic: 'act_specs', lv: 1, move: 'still' },
+        { id: 'farlook', zh: '往远处看', py: 'wǎng yuǎnchù kàn', en: 'look far into the distance', pic: 'act_farlook', lv: 1, move: 'still' }
+      ],
+      orderPool: ['diu', 'faxian', 'cai', 'zhaodao', 'dai'],
+      lookalike: [['chang', 'duan'], ['ai', 'yuan', 'jin'], ['pang', 'shou'], ['diu', 'zhaodao', 'faxian', 'xiansuo', 'zhentan'], ['yiyang', 'xiang'], ['cai', 'miyu']]
+    }
   ]
 };
 // English meanings of the speaking questions and model answers, shown to the parent (Speak activity)
 (function () {
-  const EN = {"d1": ["What time do you get up in the morning?", "I get up at seven in the morning."], "d2": ["Do you brush your teeth first or wash your face first?", "I brush my teeth first, then wash my face."], "d3": ["Who is in your family?", "Dad, Mum, my little brother and me.", "Dad, Mum, my big sister and me."], "d4": ["Where does your grandma (mum's mum) live?", "My grandma lives in Spain."], "d5": ["What do you do before bed at night?", "First I have a bath, then I brush my teeth, then I go to sleep."], "d6": ["How do you travel to Spain?", "I go to Spain by plane."], "d7": ["Who do you miss?", "I miss Grandpa and Grandma."], "d8": ["Is it cold in Spain?", "Spain is very cold."], "d9": ["What do you eat at New Year?", "I eat twelve grapes."], "d10": ["Happy New Year!", "Happy New Year!"], "d11": ["What do you like to play at break time?", "I like playing on the slide."], "d12": ["Can I play with you?", "Yes! Let's play together."], "d13": ["Why are you raising your hand?", "Because I want to answer the question."], "d14": ["What are the rules for the slide?", "Everyone lines up and takes turns."], "d15": ["You lost. What now?", "That's OK, next time!"], "d16": ["How are you feeling today?", "I'm very happy today!"], "d17": ["When do you get angry?", "When my little brother takes my things, I get angry.", "When my big sister takes my things, I get angry."], "d18": ["Why are you sad?", "Because my castle fell down, I'm sad."], "d19": ["Your friend is crying. What do you do?", "I go and comfort him and give him a hug."], "d20": ["What are you scared of?", "I'm a bit scared of thunder."], "d21": ["How do you get to school?", "I go to school by subway."], "d22": ["If you get lost, what do you do?", "If I get lost, I stand still and ask a police officer for help."], "d23": ["How do we get from our home to the park?", "Out of the door, turn right, go straight on, cross the street and we're there."], "d24": ["Excuse me, where is the museum?", "The museum is across from the park."], "d25": ["Apples are three dollars each. Is that expensive?", "Too expensive! Make it a bit cheaper!"]};
+  const EN = {"d1": ["What time do you get up in the morning?", "I get up at seven in the morning."], "d2": ["Do you brush your teeth first or wash your face first?", "I brush my teeth first, then wash my face."], "d3": ["Who is in your family?", "Dad, Mum, my little brother and me.", "Dad, Mum, my big sister and me."], "d4": ["Where does your grandma (mum's mum) live?", "My grandma lives in Spain."], "d5": ["What do you do before bed at night?", "First I have a bath, then I brush my teeth, then I go to sleep."], "d6": ["How do you travel to Spain?", "I go to Spain by plane."], "d7": ["Who do you miss?", "I miss Grandpa and Grandma."], "d8": ["Is it cold in Spain?", "Spain is very cold."], "d9": ["What do you eat at New Year?", "I eat twelve grapes."], "d10": ["Happy New Year!", "Happy New Year!"], "d11": ["What do you like to play at break time?", "I like playing on the slide."], "d12": ["Can I play with you?", "Yes! Let's play together."], "d13": ["Why are you raising your hand?", "Because I want to answer the question."], "d14": ["What are the rules for the slide?", "Everyone lines up and takes turns."], "d15": ["You lost. What now?", "That's OK, next time!"], "d16": ["How are you feeling today?", "I'm very happy today!"], "d17": ["When do you get angry?", "When my little brother takes my things, I get angry.", "When my big sister takes my things, I get angry."], "d18": ["Why are you sad?", "Because my castle fell down, I'm sad."], "d19": ["Your friend is crying. What do you do?", "I go and comfort him and give him a hug."], "d20": ["What are you scared of?", "I'm a bit scared of thunder."], "d21": ["How do you get to school?", "I go to school by subway."], "d22": ["If you get lost, what do you do?", "If I get lost, I stand still and ask a police officer for help."], "d23": ["How do we get from our home to the park?", "Out of the door, turn right, go straight on, cross the street and we're there."], "d24": ["Excuse me, where is the museum?", "The museum is across from the park."], "d25": ["Apples are three dollars each. Is that expensive?", "Too expensive! Make it a bit cheaper!"], "d26": ["Who is the tallest in your family?", "Dad is the tallest. He's a little taller than Mum."], "d27": ["Who do you think took the hat? Why?", "I think it was the little brother, because the footprint is small."], "d28": ["What are you wearing on your head today? What clothes are you wearing?", "I'm wearing a hat and red clothes."], "d29": ["Guess who I am: I'm chubby and I like eating bamboo.", "You're a panda!"], "d30": ["Is your home far from school?", "Not far, it's close: a ten-minute walk."]};
   window.ACADEMY_CONTENT.modules.forEach(m => m.dialogues.forEach(d => { const e = EN[d.id]; if (!e) return; d.q.en = d.q.en || e[0]; d.a.en = d.a.en || e[1]; if (d.aYounger && e[2]) d.aYounger.en = d.aYounger.en || e[2]; }));
 })();
