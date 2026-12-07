@@ -59,7 +59,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.5.0-github';
+const APP_VERSION = '1.6.0-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -1149,9 +1149,83 @@ function writePicker() {
   app.innerHTML = topBar('写字', 'home') + `<div class="tiles writegrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">${myChars().map(c => {
     const lvl = (state.chars[c.ch] || {}).lvl || 0;
     return `<button class="tile" data-ch="${esc(c.ch)}" style="${c.ch === nxt ? 'outline:5px solid var(--sun);outline-offset:3px' : ''}">${marks(partDone(M, 'write', c.ch), partRedo(M, 'write', c.ch))}${pic('h_' + c.ch)}<span class="zh">${esc(c.ch)} <small class="en" style="display:inline">${esc(c.en)}</small></span>
-      <span style="display:flex;gap:2px">${[1, 2, 3, 4].map(n => n <= lvl ? STAR.replace('<svg', '<svg width="22" height="22"') : '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="#d8cbb5" stroke-width="1.5"/></svg>').join('')}</span></button>`; }).join('')}</div>`;
+      <span style="display:flex;gap:2px">${[1, 2, 3, 4].map(n => n <= lvl ? STAR.replace('<svg', '<svg width="22" height="22"') : '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="#d8cbb5" stroke-width="1.5"/></svg>').join('')}</span></button>`; }).join('')}${kid.lit >= 2 && M.level >= 2 ? (() => { const all = wordWritePool(), ready = all.filter(wordReady);
+    return `<button class="tile" id="wordsTile"><span class="zh" style="font-size:clamp(30px,4vw,44px)">词语</span><span class="zh">默写 <small class="en" style="display:inline">two-character words from memory</small></span><small class="en">${ready.length ? ready.length + ' words ready' : 'write the characters first'}</small></button>`; })() : ''}</div>`;
   bindBack(renderHome);
-  app.querySelectorAll('.tile').forEach(b => b.addEventListener('click', () => writeChar(CHAR[b.dataset.ch])));
+  app.querySelectorAll('.tile[data-ch]').forEach(b => b.addEventListener('click', () => writeChar(CHAR[b.dataset.ch])));
+  const wt = $('#wordsTile'); if (wt) wt.addEventListener('click', () => writeWords());
+}
+
+/* 词语默写 Two-character words from memory (child 1, Level 2+; Elena, Dec 6). A word is ready when the child has
+   already written both of its characters with hints (writing ladder step 3) in this or an earlier chapter. The child
+   sees the picture and the English and hears the word, then writes both characters with no outline and no hints.
+   Right = at most 2 stroke mistakes in the whole word and no 👀. An extra, not needed to finish the chapter. */
+const wordWritePool = () => {
+  if (!kid || kid.lit < 2) return [];
+  const upto = LIVE.indexOf(M), mods = LIVE.slice(0, upto + 1), seen = new Map();
+  const taught = new Set(mods.flatMap(m => m.chars.filter(writesChar).map(c => c.ch)));
+  const add = (zh, py, en, pic, m) => { if ([...zh].length !== 2 || seen.has(zh) || ![...zh].every(ch => taught.has(ch) && CHARS[ch])) return; seen.set(zh, { zh, py, en, pic, m }); };
+  mods.forEach(m => { (m.writeWords || []).forEach(w => add(w.zh, w.py, w.en, w.pic || null, m)); m.words.forEach(w => add(w.zh, w.py, w.en, w.pic, m)); m.chars.forEach(c => c.word && add(c.word.zh, c.word.py, c.word.en, null, m)); });
+  return [...seen.values()];
+};
+const wordReady = w => [...w.zh].every(ch => ((state.chars[ch] || {}).lvl || 0) >= 3);
+function writeWords() {
+  startActivity('write');
+  const ww = state.wwords || (state.wwords = {});
+  const rank = w => (w.m === M || [...w.zh].some(ch => M.chars.some(c => c.ch === ch)) ? 0 : 1) + (ww[w.zh] ? ww[w.zh].ok / (ww[w.zh].tries || 1) : -0.5) + Math.random() * 0.4;
+  const list = wordWritePool().filter(wordReady).sort((a, b) => rank(a) - rank(b)).slice(0, 4);
+  let i = 0, earned = 0; const tok = ++NAV;
+  if (!list.length) {
+    app.innerHTML = topBar('词语默写', 'home') + `<div class="stage"><p class="note" style="text-align:center;font-size:18px">First write the characters of this chapter (up to step 3, ✍️ write with hints). Then their two-character words come here, to write from memory.</p><div class="row"><button class="btn" id="okB">← 写字${en('back to writing')}</button></div></div>`;
+    bindBack(writePicker); $('#okB').addEventListener('click', writePicker); return;
+  }
+  const one = () => {
+    if (tok !== NAV) return;
+    if (i >= list.length) { endActivity(); save(); showCheer(earned, writePicker); return; }
+    const w = list[i], chs = [...w.zh], rec = ww[w.zh] || (ww[w.zh] = { tries: 0, ok: 0, first: 0, last: 0 });
+    let k = 0, mistakes = 0, peeked = false, attempts = 0; const writers = [];
+    app.innerHTML = topBar('词语默写', 'home') + `<div class="stage">${progressDots(i, list.length)}
+      <div class="wwprompt">${w.pic ? `<div class="ppic">${PIC(w.pic, '#fff6e6')}</div>` : ''}<div class="wwq"><b>${esc(w.en)}</b>${pinyinLine(w.py, 'ww:' + w.zh)}</div></div>
+      <div class="wwrow">${chs.map((_, j) => `<div class="hz2" id="hz${j}"></div>`).join('')}</div>
+      <div class="hint" id="hint" style="text-align:center">✍️ 写两个字 · write both characters from memory</div>
+      <div class="row"><button class="speak" id="say" aria-label="Listen">${ICON.speaker}</button><button class="btn ghost" id="peek">👀 看一看${en('show me')}</button><button class="btn ghost" id="go">↻ 重来${en('start over')}</button><button class="btn nextbtn hidden" id="nextW">${i < list.length - 1 ? '下一个 →' + en('next') : '完成 ✓' + en('finish')}</button></div>
+      <div class="row">${navButtons(i, list.length)}</div></div>`;
+    bindBack(() => { endActivity(); writePicker(); }); bindPinyin(); bindNav(i, n => { i = n; one(); });
+    const size = Math.round(Math.min($('#hz0').clientWidth || 260, window.innerHeight * 0.36));
+    chs.forEach((ch, j) => { const box = $('#hz' + j); box.style.width = size + 'px';
+      writers[j] = window.HanziWriter.create(box, ch, { width: size, height: size, padding: 16, showOutline: false, showCharacter: false,
+        strokeColor: '#2b2622', radicalColor: '#2b2622', outlineColor: '#ddd0bb', drawingColor: '#e5533d', drawingWidth: Math.max(16, size / 14),
+        highlightColor: '#4f86e8', strokeAnimationSpeed: 1.2, delayBetweenStrokes: 200, charDataLoader: (c2, ok) => ok(CHARS[c2]) }); });
+    const sayIt = () => Voice.say(w.zh);
+    $('#say').addEventListener('click', sayIt);
+    const quiz = j => {
+      if (tok !== NAV) return; k = j;
+      app.querySelectorAll('.hz2').forEach((b, n) => b.classList.toggle('live', n === j));
+      writers[j].quiz({ leniency: 1.25, showHintAfterMisses: false, highlightOnComplete: true,
+        onCorrectStroke: () => Sfx.tone(700, 0, 0.08), onMistake: () => { mistakes++; Sfx.soft(); },
+        onComplete: () => { if (j + 1 < chs.length) quiz(j + 1); else done(); } });
+    };
+    const start = () => { attempts++; mistakes = 0; writers.forEach(x => { try { x.cancelQuiz(); x.hideCharacter(); } catch { /* ignore */ } }); quiz(0); };
+    const done = () => {
+      app.querySelectorAll('.hz2').forEach(b => b.classList.remove('live'));
+      const ok = mistakes <= 2 && !peeked, firstGo = ok && attempts === 1;
+      rec.tries++; rec.last = Date.now(); if (ok) rec.ok++; if (firstGo) { rec.first++; earned++; addStars(1); }
+      save();
+      if (ok) { Sfx.right(); $('#hint').textContent = '✓ ' + pick(C.praise).zh + (firstGo ? '' : ' · ' + 'written'); praise(); }
+      else { $('#hint').textContent = peeked ? '👀 You looked, so this one comes back next time' : 'Almost! Tap 👀 to see it, or ↻ to try again'; Voice.say(pick(C.retry).zh); }
+      $('#nextW').classList.remove('hidden');
+    };
+    $('#go').addEventListener('click', () => { Voice.stop(); start(); });
+    $('#peek').addEventListener('click', () => {
+      peeked = true; writers.forEach(x => { try { x.cancelQuiz(); } catch { /* ignore */ } });
+      const anim = j => { if (tok !== NAV || j >= chs.length) { setTimeout(() => { if (tok === NAV) { writers.forEach(x => x.hideCharacter()); peeked = true; start(); } }, 900); return; }
+        writers[j].showCharacter(); writers[j].animateCharacter({ onComplete: () => anim(j + 1) }); };
+      anim(0);
+    });
+    $('#nextW').addEventListener('click', () => { Voice.stop(); i++; one(); });
+    setTimeout(sayIt, 300); start();
+  };
+  one();
 }
 function writeChar(c) {
   startActivity('write');
@@ -1553,7 +1627,9 @@ async function renderParent(childId, view = 'report') {
       ${wordRows.map(({ w, it, st }) => `<tr><td>${chN('w:' + w.id)}</td><td class="zh">${esc(w.zh)}</td><td>${esc(w.py)}</td><td>${esc(w.en)}</td><td>${it ? it.seen : 0}</td><td>${it && it.seen ? Math.round(100 * it.ok / it.seen) + '%' : '—'}</td><td>${st}</td><td>${it && it.card ? new Date(it.card.due).toLocaleDateString() : '—'}</td></tr>`).join('')}</tbody></table></div>
     <h2>Writing</h2><div class="panel scroll"><table class="stack"><thead><tr><th>Character</th><th>Highest step</th><th>Written from memory</th></tr></thead><tbody>
       ${AC.map(c => { const x = s.chars[c.ch] || {}; return `<tr><td class="zh">${esc(c.ch)} ${esc(c.py)}</td><td>${x.lvl ? LADDER_EN[x.lvl - 1] : 'not started'}</td><td>${x.recall ? x.recall + '× (last ' + new Date(x.lastRecall).toLocaleDateString() + ')' : 'no'}</td></tr>`; }).join('')}</tbody></table>
-      <p class="note">Only "wrote from memory" (no outline, no hints) counts as being able to write a character. Tracing shows familiarity, not recall.</p></div>
+      <p class="note">Only "wrote from memory" (no outline, no hints) counts as being able to write a character. Tracing shows familiarity, not recall.</p>
+      ${s.wwords && Object.keys(s.wwords).length ? `<h3>Two-character words from memory</h3><table class="stack"><thead><tr><th>Word</th><th>Tries</th><th>Written from memory</th><th>Right on the first try</th><th>Last</th></tr></thead><tbody>${Object.entries(s.wwords).map(([zh, x]) => `<tr><td class="zh">${esc(zh)}</td><td>${x.tries}</td><td>${x.ok}</td><td>${x.first}</td><td>${x.last ? new Date(x.last).toLocaleDateString() : '—'}</td></tr>`).join('')}</tbody></table>
+      <p class="note">Written from memory = at most 2 stroke mistakes in the whole word, without 👀 show me.</p>` : ''}</div>
 `;
   const settingsHtml = `    <p class="note">Pinyin, speed, sounds and reset are for <b>${esc(KIDS[id].name)}</b> (switch child above). The voice applies to this device.</p><h2>${esc(KIDS[id].name)}</h2><div class="panel" style="display:grid;gap:12px">
       <div>Pinyin: ${seg('pinyin', 0, [['off', 'Off'], ['tap', 'Tap to show'], ['on', 'Always']])}</div>

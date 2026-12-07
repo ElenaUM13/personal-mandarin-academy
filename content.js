@@ -2,7 +2,7 @@
    Module data is plain JSON-like objects so it can move to any host unchanged.
    Every Chinese string needs a native-speaker check before release (see Parent > Review list). */
 window.ACADEMY_CONTENT = {
-  version: '0.8.0',
+  version: '0.8.1',
   praise: [
     { zh: '太棒了！', py: 'Tài bàng le!' },
     { zh: '真厉害！', py: 'Zhēn lìhai!' },
@@ -766,6 +766,8 @@ window.ACADEMY_CONTENT = {
         { id: 'hold', zh: '拉好扶手', py: 'lā hǎo fúshǒu', en: 'hold on to the handrail', pic: 'act_hold', lv: 1, move: 'still' },
         { id: 'pigeon', zh: '学鸽子走路', py: 'xué gēzi zǒulù', en: 'walk like a pigeon', pic: 'act_pigeon', lv: 1, move: 'run' }
       ],
+      // two-character words for 词语默写 (child 1 writes them from memory; both characters already taught)
+      writeWords: [{ zh: '白天', py: 'báitiān', en: 'daytime' }, { zh: '左手', py: 'zuǒshǒu', en: 'left hand' }, { zh: '右手', py: 'yòushǒu', en: 'right hand' }, { zh: '上车', py: 'shàng chē', en: 'to get on (a bus, train)' }, { zh: '下车', py: 'xià chē', en: 'to get off' }, { zh: '出门', py: 'chū mén', en: 'to go out' }],
       orderPool: ['yizhizou', 'wangzuoguai', 'wangyouguai', 'guomalu'],
       // Pictures that look alike never appear together in one set of bubbles or memory cards
       lookalike: [['chukou', 'rukou'], ['wangzuoguai', 'wangyouguai', 'yizhizou'], ['duimian', 'pangbian'], ['pianyi', 'gui', 'mai'], ['bowuguan', 'konglong'], ['ditiezhan', 'xiayizhan', 'zuocuo']]
@@ -935,6 +937,8 @@ window.ACADEMY_CONTENT = {
         { id: 'specs', zh: '用手做眼镜', py: 'yòng shǒu zuò yǎnjìng', en: 'make glasses with your hands', pic: 'act_specs', lv: 1, move: 'still' },
         { id: 'farlook', zh: '往远处看', py: 'wǎng yuǎnchù kàn', en: 'look far into the distance', pic: 'act_farlook', lv: 1, move: 'still' }
       ],
+      // two-character words for 词语默写 (child 1 writes them from memory; both characters already taught)
+      writeWords: [{ zh: '出来', py: 'chūlai', en: 'to come out' }, { zh: '上去', py: 'shàngqu', en: 'to go up' }, { zh: '大衣', py: 'dàyī', en: 'coat' }, { zh: '上衣', py: 'shàngyī', en: 'top (clothes)' }, { zh: '有人', py: 'yǒu rén', en: 'someone is there' }],
       orderPool: ['diu', 'faxian', 'cai', 'zhaodao', 'dai'],
       lookalike: [['chang', 'duan'], ['ai', 'yuan', 'jin'], ['pang', 'shou'], ['diu', 'zhaodao', 'faxian', 'xiansuo', 'zhentan'], ['yiyang', 'xiang_like'], ['cai', 'miyu']]
     }
@@ -1101,6 +1105,8 @@ window.ACADEMY_CONTENT = {
         { id: 'taste7', zh: '尝一尝', py: 'cháng yi cháng', en: 'have a taste', pic: 'ck_taste', lv: 1, move: 'still' },
         { id: 'full7', zh: '摸摸肚子，好饱！', py: 'mōmo dùzi, hǎo bǎo!', en: "rub your tummy: I'm full!", pic: 'act_full', lv: 1, move: 'sway' }
       ],
+      // two-character words for 词语默写 (child 1 writes them from memory; both characters already taught)
+      writeWords: [{ zh: '大米', py: 'dàmǐ', en: 'rice (grains)' }, { zh: '二月', py: 'èryuè', en: 'February' }, { zh: '再来', py: 'zài lái', en: 'again! (one more)' }, { zh: '先走', py: 'xiān zǒu', en: 'to go first' }],
       orderPool: ['xiganjing', 'qie', 'fang', 'jia', 'jiaoban', 'chang_taste'],
       lookalike: [['sheng', 'shu_cooked'], ['tang', 'kaoxiang', 'xiaoxin'], ['jiaoban', 'yishao'], ['yan', 'xian'], ['tian', 'fengmi'], ['xiang_smell', 'chang_taste']]
     }
@@ -1267,6 +1273,8 @@ window.ACADEMY_CONTENT = {
         { id: 'frog8', zh: '像青蛙一样跳，呱呱！', py: 'xiàng qīngwā yíyàng tiào, guāguā!', en: 'jump like a frog: ribbit!', pic: 'lk_frog', lv: 1, move: 'jump' },
         { id: 'bear8', zh: '像小熊一样冬眠', py: 'xiàng xiǎo xióng yíyàng dōngmián', en: 'sleep all winter like a little bear', pic: 'lk_hibernate', lv: 1, move: 'still' }
       ],
+      // two-character words for 词语默写 (child 1 writes them from memory; both characters already taught)
+      writeWords: [{ zh: '小鱼', py: 'xiǎo yú', en: 'little fish' }, { zh: '青草', py: 'qīngcǎo', en: 'green grass' }, { zh: '小草', py: 'xiǎocǎo', en: 'little blades of grass' }, { zh: '花草', py: 'huācǎo', en: 'flowers and plants' }],
       orderPool: ['you', 'pa', 'tiaojin', 'feizou', 'duo'],
       lookalike: [['fu', 'chen', 'yezi', 'shitou'], ['qingwa', 'kedou', 'biancheng', 'tiaojin'], ['you', 'yiqun'], ['pa', 'dongmian'], ['yumao', 'chibang', 'feizou']]
     }
