@@ -2,7 +2,7 @@
    Module data is plain JSON-like objects so it can move to any host unchanged.
    Every Chinese string needs a native-speaker check before release (see Parent > Review list). */
 window.ACADEMY_CONTENT = {
-  version: '0.6.0',
+  version: '0.8.0',
   praise: [
     { zh: '太棒了！', py: 'Tài bàng le!' },
     { zh: '真厉害！', py: 'Zhēn lìhai!' },
@@ -680,14 +680,14 @@ window.ACADEMY_CONTENT = {
         {
           id: 's9', title: { zh: '豆豆坐地铁', py: 'Dòudou zuò dìtiě', en: 'Doudou takes the subway' },
           pages: [
-            { zh: '星期六，妈妈带豆豆和姐姐坐地铁，去博物馆看恐龙。', py: 'Xīngqīliù, māma dài Dòudou hé jiějie zuò dìtiě, qù bówùguǎn kàn kǒnglóng.', en: 'On Saturday, Mum takes Doudou and his big sister on the subway to see the dinosaurs at the museum.', pic: 's9_1', bg: 'day' },
-            { zh: '到了地铁站，豆豆找不到他的地铁卡了。原来，一只鸽子把它叼走了！', py: 'Dào le dìtiězhàn, Dòudou zhǎo bu dào tā de dìtiěkǎ le. Yuánlái, yì zhī gēzi bǎ tā diāo zǒu le!', en: "At the subway station, Doudou can't find his subway card. Then he sees why: a pigeon has carried it off in its beak!", pic: 's9_2', bg: 'day' },
-            { zh: '“咕咕，咕咕！”鸽子飞进了地铁。豆豆追，姐姐追，妈妈也追，大家都上了车！', py: '“Gūgū, gūgū!” Gēzi fēi jìn le dìtiě. Dòudou zhuī, jiějie zhuī, māma yě zhuī, dàjiā dōu shàng le chē!', en: '"Coo, coo!" The pigeon flies onto the train. Doudou chases it, his sister chases it, Mum chases it too, and everyone gets on!', pic: 's9_3', bg: 'day' },
-            { zh: '到了下一站，妈妈看看地图：“糟糕，我们坐错车了！”', py: 'Dào le xià yí zhàn, māma kànkan dìtú: “Zāogāo, wǒmen zuò cuò chē le!”', en: 'At the next stop, Mum looks at the map: "Oh no, we\'re on the wrong train!"', pic: 's9_4', bg: 'day' },
-            { zh: '大家从出口出来，可是这是哪儿呢？他们迷路了。', py: 'Dàjiā cóng chūkǒu chūlai, kěshì zhè shì nǎr ne? Tāmen mílù le.', en: 'Everyone comes out of the exit. But where are they? They are lost.', pic: 's9_5', bg: 'day' },
-            { zh: '豆豆问卖水果的阿姨：“请问，博物馆在哪儿？”阿姨说：“一直走，到红绿灯往左拐，博物馆就在公园对面。”', py: 'Dòudou wèn mài shuǐguǒ de āyí: “Qǐngwèn, bówùguǎn zài nǎr?” Āyí shuō: “Yìzhí zǒu, dào hónglǜdēng wǎng zuǒ guǎi, bówùguǎn jiù zài gōngyuán duìmiàn.”', en: 'Doudou asks the lady selling fruit: "Excuse me, where is the museum?" She says: "Go straight on, turn left at the traffic lights, and the museum is right across from the park."', pic: 's9_6', bg: 'day' },
-            { zh: '他们一直走，往左拐，等绿灯亮了，再过马路……博物馆到了！', py: 'Tāmen yìzhí zǒu, wǎng zuǒ guǎi, děng lǜdēng liàng le, zài guò mǎlù…… Bówùguǎn dào le!', en: 'They go straight on, turn left, wait for the green light and then cross the street... here is the museum!', pic: 's9_7', bg: 'day' },
-            { zh: '他们走进入口，抬头一看：咕咕正站在大恐龙的头上！', py: 'Tāmen zǒu jìn rùkǒu, táitóu yí kàn: Gūgū zhèng zhàn zài dà kǒnglóng de tóu shang!', en: 'They walk in through the entrance and look up: Coo-coo is standing on the big dinosaur\'s head!', pic: 's9_8', bg: 'day' }
+            { zh: '星期六，妈妈带豆豆和姐姐坐地铁，去博物馆看恐龙。', py: 'Xīngqīliù, māma dài Dòudou hé jiějie zuò dìtiě, qù bówùguǎn kàn kǒnglóng.', en: 'On Saturday, Mum takes Doudou and his big sister on the subway to see the dinosaurs at the museum.', pic: 's9_1', bg: 'day', y: { zh: '豆豆坐地铁，去博物馆看恐龙。', py: 'Dòudou zuò dìtiě, qù bówùguǎn kàn kǒnglóng.', en: 'Doudou takes the subway to the museum to see the dinosaurs.' } },
+            { zh: '到了地铁站，豆豆找不到他的地铁卡了。原来，一只鸽子把它叼走了！', py: 'Dào le dìtiězhàn, Dòudou zhǎo bu dào tā de dìtiěkǎ le. Yuánlái, yì zhī gēzi bǎ tā diāo zǒu le!', en: "At the subway station, Doudou can't find his subway card. Then he sees why: a pigeon has carried it off in its beak!", pic: 's9_2', bg: 'day', y: { zh: '鸽子咕咕叼走了地铁卡！', py: 'Gēzi Gūgu diāo zǒu le dìtiě kǎ!', en: 'Gugu the pigeon grabs the subway card!' } },
+            { zh: '“咕咕，咕咕！”鸽子飞进了地铁。豆豆追，姐姐追，妈妈也追，大家都上了车！', py: '“Gūgū, gūgū!” Gēzi fēi jìn le dìtiě. Dòudou zhuī, jiějie zhuī, māma yě zhuī, dàjiā dōu shàng le chē!', en: '"Coo, coo!" The pigeon flies onto the train. Doudou chases it, his sister chases it, Mum chases it too, and everyone gets on!', pic: 's9_3', bg: 'day', y: { zh: '咕咕飞进了地铁。大家都追！', py: 'Gūgu fēi jìn le dìtiě. Dàjiā dōu zhuī!', en: 'Gugu flies into the subway. Everyone chases him!' } },
+            { zh: '到了下一站，妈妈看看地图：“糟糕，我们坐错车了！”', py: 'Dào le xià yí zhàn, māma kànkan dìtú: “Zāogāo, wǒmen zuò cuò chē le!”', en: 'At the next stop, Mum looks at the map: "Oh no, we\'re on the wrong train!"', pic: 's9_4', bg: 'day', y: { zh: '妈妈说：“糟糕，坐错车了！”', py: 'Māma shuō: “Zāogāo, zuò cuò chē le!”', en: 'Mum says: "Oh no, we took the wrong train!"' } },
+            { zh: '大家从出口出来，可是这是哪儿呢？他们迷路了。', py: 'Dàjiā cóng chūkǒu chūlai, kěshì zhè shì nǎr ne? Tāmen mílù le.', en: 'Everyone comes out of the exit. But where are they? They are lost.', pic: 's9_5', bg: 'day', y: { zh: '这是哪儿？他们迷路了。', py: 'Zhè shì nǎr? Tāmen mílù le.', en: 'Where is this? They are lost.' } },
+            { zh: '豆豆问卖水果的阿姨：“请问，博物馆在哪儿？”阿姨说：“一直走，到红绿灯往左拐，博物馆就在公园对面。”', py: 'Dòudou wèn mài shuǐguǒ de āyí: “Qǐngwèn, bówùguǎn zài nǎr?” Āyí shuō: “Yìzhí zǒu, dào hónglǜdēng wǎng zuǒ guǎi, bówùguǎn jiù zài gōngyuán duìmiàn.”', en: 'Doudou asks the lady selling fruit: "Excuse me, where is the museum?" She says: "Go straight on, turn left at the traffic lights, and the museum is right across from the park."', pic: 's9_6', bg: 'day', y: { zh: '阿姨说：“一直走，往左拐，在公园对面。”', py: 'Āyí shuō: “Yìzhí zǒu, wǎng zuǒ guǎi, zài gōngyuán duìmiàn.”', en: 'The lady says: "Go straight, turn left, it\'s across from the park."' } },
+            { zh: '他们一直走，往左拐，等绿灯亮了，再过马路……博物馆到了！', py: 'Tāmen yìzhí zǒu, wǎng zuǒ guǎi, děng lǜdēng liàng le, zài guò mǎlù…… Bówùguǎn dào le!', en: 'They go straight on, turn left, wait for the green light and then cross the street... here is the museum!', pic: 's9_7', bg: 'day', y: { zh: '等绿灯，过马路，博物馆到了！', py: 'Děng lǜdēng, guò mǎlù, bówùguǎn dào le!', en: 'Wait for the green light, cross the road: here is the museum!' } },
+            { zh: '他们走进入口，抬头一看：咕咕正站在大恐龙的头上！', py: 'Tāmen zǒu jìn rùkǒu, táitóu yí kàn: Gūgū zhèng zhàn zài dà kǒnglóng de tóu shang!', en: 'They walk in through the entrance and look up: Coo-coo is standing on the big dinosaur\'s head!', pic: 's9_8', bg: 'day', y: { zh: '看！咕咕站在恐龙的头上！', py: 'Kàn! Gūgu zhàn zài kǒnglóng de tóu shang!', en: 'Look! Gugu is standing on the dinosaur\'s head!' } }
           ],
           questions: [
             { q: { zh: '豆豆他们要去哪儿？', py: 'Dòudou tāmen yào qù nǎr?' }, options: ['bowuguan', 'caochang', 'chukou'], answer: 'bowuguan', lv: 1 },
@@ -701,13 +701,13 @@ window.ACADEMY_CONTENT = {
         {
           id: 's10', title: { zh: '买水果', py: 'Mǎi shuǐguǒ', en: 'Buying fruit' },
           pages: [
-            { zh: '看完恐龙，豆豆饿了。博物馆旁边有一个水果摊。', py: 'Kàn wán kǒnglóng, Dòudou è le. Bówùguǎn pángbiān yǒu yí ge shuǐguǒtān.', en: 'After the dinosaurs, Doudou is hungry. Next to the museum there is a fruit stand.', pic: 's10_1', bg: 'day' },
-            { zh: '卖水果的阿姨说：“快来买！我的苹果又大又甜！”', py: 'Mài shuǐguǒ de āyí shuō: “Kuài lái mǎi! Wǒ de píngguǒ yòu dà yòu tián!”', en: 'The fruit lady calls: "Come and buy! My apples are big and sweet!"', pic: 's10_2', bg: 'day' },
-            { zh: '豆豆问：“阿姨，苹果多少钱一个？”阿姨说：“三块钱一个。”', py: 'Dòudou wèn: “Āyí, píngguǒ duōshao qián yí ge?” Āyí shuō: “Sān kuài qián yí ge.”', en: 'Doudou asks: "How much is one apple?" She says: "Three dollars each."', pic: 's10_3', bg: 'day' },
-            { zh: '姐姐说：“三块？太贵了！便宜一点儿吧！”', py: 'Jiějie shuō: “Sān kuài? Tài guì le! Piányi yìdiǎnr ba!”', en: 'His sister says: "Three dollars? That\'s too expensive! Make it a bit cheaper!"', pic: 's10_4', bg: 'day' },
-            { zh: '阿姨笑了：“好吧，五块钱两个。”妈妈买了两个苹果。', py: 'Āyí xiào le: “Hǎo ba, wǔ kuài qián liǎng ge.” Māma mǎi le liǎng ge píngguǒ.', en: 'She laughs: "All right, two for five dollars." Mum buys two apples.', pic: 's10_5', bg: 'day' },
-            { zh: '这时候，咕咕飞来了，把地铁卡放在豆豆的手里。', py: 'Zhè shíhou, Gūgū fēi lái le, bǎ dìtiěkǎ fàng zài Dòudou de shǒu li.', en: "Just then, Coo-coo flies over and puts the subway card in Doudou's hand.", pic: 's10_6', bg: 'day' },
-            { zh: '豆豆笑着说：“谢谢你，咕咕！”他给了咕咕一小块苹果。', py: 'Dòudou xiàozhe shuō: “Xièxie nǐ, Gūgū!” Tā gěi le Gūgū yì xiǎo kuài píngguǒ.', en: 'Doudou smiles: "Thank you, Coo-coo!" He gives Coo-coo a little piece of apple.', pic: 's10_7', bg: 'day' }
+            { zh: '看完恐龙，豆豆饿了。博物馆旁边有一个水果摊。', py: 'Kàn wán kǒnglóng, Dòudou è le. Bówùguǎn pángbiān yǒu yí ge shuǐguǒtān.', en: 'After the dinosaurs, Doudou is hungry. Next to the museum there is a fruit stand.', pic: 's10_1', bg: 'day', y: { zh: '豆豆饿了。旁边有水果摊。', py: 'Dòudou è le. Pángbiān yǒu shuǐguǒ tān.', en: 'Doudou is hungry. There is a fruit stall next to the museum.' } },
+            { zh: '卖水果的阿姨说：“快来买！我的苹果又大又甜！”', py: 'Mài shuǐguǒ de āyí shuō: “Kuài lái mǎi! Wǒ de píngguǒ yòu dà yòu tián!”', en: 'The fruit lady calls: "Come and buy! My apples are big and sweet!"', pic: 's10_2', bg: 'day', y: { zh: '阿姨卖苹果：“又大又甜！”', py: 'Āyí mài píngguǒ: “Yòu dà yòu tián!”', en: 'The lady sells apples: "Big and sweet!"' } },
+            { zh: '豆豆问：“阿姨，苹果多少钱一个？”阿姨说：“三块钱一个。”', py: 'Dòudou wèn: “Āyí, píngguǒ duōshao qián yí ge?” Āyí shuō: “Sān kuài qián yí ge.”', en: 'Doudou asks: "How much is one apple?" She says: "Three dollars each."', pic: 's10_3', bg: 'day', y: { zh: '“苹果多少钱？”“三块钱一个。”', py: '“Píngguǒ duōshao qián?” “Sān kuài qián yí ge.”', en: '"How much are the apples?" "Three yuan each."' } },
+            { zh: '姐姐说：“三块？太贵了！便宜一点儿吧！”', py: 'Jiějie shuō: “Sān kuài? Tài guì le! Piányi yìdiǎnr ba!”', en: 'His sister says: "Three dollars? That\'s too expensive! Make it a bit cheaper!"', pic: 's10_4', bg: 'day', y: { zh: '姐姐说：“太贵了！便宜一点儿吧！”', py: 'Jiějie shuō: “Tài guì le! Piányi yìdiǎnr ba!”', en: 'His sister says: "Too expensive! A bit cheaper, please!"' } },
+            { zh: '阿姨笑了：“好吧，五块钱两个。”妈妈买了两个苹果。', py: 'Āyí xiào le: “Hǎo ba, wǔ kuài qián liǎng ge.” Māma mǎi le liǎng ge píngguǒ.', en: 'She laughs: "All right, two for five dollars." Mum buys two apples.', pic: 's10_5', bg: 'day', y: { zh: '阿姨说：“好吧，五块钱两个。”', py: 'Āyí shuō: “Hǎo ba, wǔ kuài qián liǎng ge.”', en: 'The lady says: "All right, two for five yuan."' } },
+            { zh: '这时候，咕咕飞来了，把地铁卡放在豆豆的手里。', py: 'Zhè shíhou, Gūgū fēi lái le, bǎ dìtiěkǎ fàng zài Dòudou de shǒu li.', en: "Just then, Coo-coo flies over and puts the subway card in Doudou's hand.", pic: 's10_6', bg: 'day', y: { zh: '咕咕飞来了，送回了地铁卡！', py: 'Gūgu fēi lái le, sòng huí le dìtiě kǎ!', en: 'Gugu flies over and brings back the subway card!' } },
+            { zh: '豆豆笑着说：“谢谢你，咕咕！”他给了咕咕一小块苹果。', py: 'Dòudou xiàozhe shuō: “Xièxie nǐ, Gūgū!” Tā gěi le Gūgū yì xiǎo kuài píngguǒ.', en: 'Doudou smiles: "Thank you, Coo-coo!" He gives Coo-coo a little piece of apple.', pic: 's10_7', bg: 'day', y: { zh: '“谢谢你，咕咕！”豆豆给它一块苹果。', py: '“Xièxie nǐ, Gūgu!” Dòudou gěi tā yí kuài píngguǒ.', en: '"Thank you, Gugu!" Doudou gives him a piece of apple.' } }
           ],
           questions: [
             { q: { zh: '水果摊在哪儿？', py: 'Shuǐguǒtān zài nǎr?' }, options: ['pangbian', 'duimian', 'rukou'], answer: 'pangbian', lv: 1 },
@@ -815,7 +815,7 @@ window.ACADEMY_CONTENT = {
         { id: 'faxian', zh: '发现', py: 'fāxiàn', en: 'to discover, to notice', es: 'descubrir', pic: 'dt_discover', lv: 1, s: { zh: '豆豆发现了一根羽毛。', py: 'Dòudou fāxiàn le yì gēn yǔmáo.' } },
         { id: 'yuanlai', zh: '原来', py: 'yuánlái', en: 'so it was..., it turns out', es: 'resulta que', pic: 'dt_turnsout', lv: 1, s: { zh: '原来是你呀！', py: 'Yuánlái shì nǐ ya!' } },
         { id: 'dai', zh: '戴', py: 'dài', en: 'to wear (a hat, glasses)', es: 'llevar puesto (gorro, gafas)', pic: 'dt_wear', lv: 1, s: { zh: '豆豆戴着红帽子。', py: 'Dòudou dàizhe hóng màozi.' } },
-        { id: 'xiang', zh: '像', py: 'xiàng', en: 'to look like', es: 'parecerse a', pic: 'dt_alike', lv: 1, s: { zh: '这个脚印很像弟弟的。', py: 'Zhè ge jiǎoyìn hěn xiàng dìdi de.' } },
+        { id: 'xiang_like', zh: '像', py: 'xiàng', en: 'to look like', es: 'parecerse a', pic: 'dt_alike', lv: 1, s: { zh: '这个脚印很像弟弟的。', py: 'Zhè ge jiǎoyìn hěn xiàng dìdi de.' } },
         { id: 'yiyang', zh: '一样', py: 'yíyàng', en: 'the same', es: 'igual', pic: 'dt_same', lv: 1, s: { zh: '我们的帽子一样。', py: 'Wǒmen de màozi yíyàng.' } },
         { id: 'chang', zh: '长', py: 'cháng', en: 'long', es: 'largo', pic: 'dt_long', lv: 1, s: { zh: '长颈鹿的脖子很长。', py: 'Chángjǐnglù de bózi hěn cháng.' } },
         { id: 'duan', zh: '短', py: 'duǎn', en: 'short (length)', es: 'corto', pic: 'dt_short', lv: 2, s: { zh: '小兔子的尾巴很短。', py: 'Xiǎo tùzi de wěiba hěn duǎn.' } },
@@ -853,14 +853,14 @@ window.ACADEMY_CONTENT = {
         {
           id: 's11', title: { zh: '谁拿了我的帽子？', py: 'Shéi ná le wǒ de màozi?', en: 'Who took my hat?' },
           pages: [
-            { zh: '豆豆的红帽子丢了！他说：“我来当小侦探，一定要找到它！”', py: 'Dòudou de hóng màozi diū le! Tā shuō: “Wǒ lái dāng xiǎo zhēntàn, yídìng yào zhǎo dào tā!”', en: 'Doudou\'s red hat is lost! He says: "I\'ll be a little detective. I\'m going to find it!"', pic: 's11_1', bg: 'day' },
-            { zh: '豆豆发现了第一个线索：地上有一根灰色的羽毛。他猜：“是咕咕吗？”', py: 'Dòudou fāxiàn le dì yī ge xiànsuǒ: dì shang yǒu yì gēn huīsè de yǔmáo. Tā cāi: “Shì Gūgū ma?”', en: 'Doudou finds the first clue: a grey feather on the ground. He guesses: "Is it Coo-coo?"', pic: 's11_2', bg: 'day' },
-            { zh: '咕咕说：“不是我！我只有羽毛，没有帽子。”', py: 'Gūgū shuō: “Bú shì wǒ! Wǒ zhǐ yǒu yǔmáo, méiyǒu màozi.”', en: 'Coo-coo says: "Not me! I only have feathers, I don\'t have a hat."', pic: 's11_3', bg: 'day' },
-            { zh: '第二个线索：一个小脚印，比豆豆的脚小多了，很像弟弟的。', py: 'Dì èr ge xiànsuǒ: yí ge xiǎo jiǎoyìn, bǐ Dòudou de jiǎo xiǎo duō le, hěn xiàng dìdi de.', en: "The second clue: a little footprint, much smaller than Doudou's foot. It looks a lot like his little brother's.", pic: 's11_4', bg: 'day' },
-            { zh: '弟弟说：“不是我！我的帽子是蓝色的，跟你的不一样。”', py: 'Dìdi shuō: “Bú shì wǒ! Wǒ de màozi shì lánsè de, gēn nǐ de bù yíyàng.”', en: 'His little brother says: "Not me! My hat is blue. It\'s not the same as yours."', pic: 's11_5', bg: 'day' },
-            { zh: '乐乐走过来，看了看豆豆，哈哈大笑。', py: 'Lèle zǒu guòlai, kàn le kàn Dòudou, hāhā dà xiào.', en: 'Lele comes over, takes a look at Doudou, and laughs out loud.', pic: 's11_6', bg: 'day' },
-            { zh: '“豆豆，你的帽子不是在你头上吗？”', py: '“Dòudou, nǐ de màozi bú shì zài nǐ tóu shang ma?”', en: '"Doudou, isn\'t your hat on your head?"', pic: 's11_7', bg: 'day' },
-            { zh: '豆豆摸摸头。原来，帽子一直戴在他头上！大家都笑了。', py: 'Dòudou mōmo tóu. Yuánlái, màozi yìzhí dài zài tā tóu shang! Dàjiā dōu xiào le.', en: 'Doudou touches his head. So that\'s where it was: he was wearing the hat all along! Everyone laughs.', pic: 's11_8', bg: 'day' }
+            { zh: '豆豆的红帽子丢了！他说：“我来当小侦探，一定要找到它！”', py: 'Dòudou de hóng màozi diū le! Tā shuō: “Wǒ lái dāng xiǎo zhēntàn, yídìng yào zhǎo dào tā!”', en: 'Doudou\'s red hat is lost! He says: "I\'ll be a little detective. I\'m going to find it!"', pic: 's11_1', bg: 'day', y: { zh: '豆豆的红帽子丢了！他来当小侦探。', py: 'Dòudou de hóng màozi diū le! Tā lái dāng xiǎo zhēntàn.', en: 'Doudou\'s red hat is lost! He will be a little detective.' } },
+            { zh: '豆豆发现了第一个线索：地上有一根灰色的羽毛。他猜：“是咕咕吗？”', py: 'Dòudou fāxiàn le dì yī ge xiànsuǒ: dì shang yǒu yì gēn huīsè de yǔmáo. Tā cāi: “Shì Gūgū ma?”', en: 'Doudou finds the first clue: a grey feather on the ground. He guesses: "Is it Coo-coo?"', pic: 's11_2', bg: 'day', y: { zh: '线索：一根灰色的羽毛。是咕咕吗？', py: 'Xiànsuǒ: yì gēn huīsè de yǔmáo. Shì Gūgu ma?', en: 'A clue: a grey feather. Is it Gugu?' } },
+            { zh: '咕咕说：“不是我！我只有羽毛，没有帽子。”', py: 'Gūgū shuō: “Bú shì wǒ! Wǒ zhǐ yǒu yǔmáo, méiyǒu màozi.”', en: 'Coo-coo says: "Not me! I only have feathers, I don\'t have a hat."', pic: 's11_3', bg: 'day', y: { zh: '咕咕说：“不是我！”', py: 'Gūgu shuō: “Bú shì wǒ!”', en: 'Gugu says: "Not me!"' } },
+            { zh: '第二个线索：一个小脚印，比豆豆的脚小多了，很像弟弟的。', py: 'Dì èr ge xiànsuǒ: yí ge xiǎo jiǎoyìn, bǐ Dòudou de jiǎo xiǎo duō le, hěn xiàng dìdi de.', en: "The second clue: a little footprint, much smaller than Doudou's foot. It looks a lot like his little brother's.", pic: 's11_4', bg: 'day', y: { zh: '线索：一个小脚印，很像弟弟的。', py: 'Xiànsuǒ: yí ge xiǎo jiǎoyìn, hěn xiàng dìdi de.', en: 'A clue: a small footprint, a lot like little brother\'s.' } },
+            { zh: '弟弟说：“不是我！我的帽子是蓝色的，跟你的不一样。”', py: 'Dìdi shuō: “Bú shì wǒ! Wǒ de màozi shì lánsè de, gēn nǐ de bù yíyàng.”', en: 'His little brother says: "Not me! My hat is blue. It\'s not the same as yours."', pic: 's11_5', bg: 'day', y: { zh: '弟弟说：“不是我！我的帽子是蓝色的。”', py: 'Dìdi shuō: “Bú shì wǒ! Wǒ de màozi shì lánsè de.”', en: 'Little brother says: "Not me! My hat is blue."' } },
+            { zh: '乐乐走过来，看了看豆豆，哈哈大笑。', py: 'Lèle zǒu guòlai, kàn le kàn Dòudou, hāhā dà xiào.', en: 'Lele comes over, takes a look at Doudou, and laughs out loud.', pic: 's11_6', bg: 'day', y: { zh: '乐乐看了看豆豆，哈哈大笑。', py: 'Lèle kàn le kàn Dòudou, hāhā dà xiào.', en: 'Lele looks at Doudou and bursts out laughing.' } },
+            { zh: '“豆豆，你的帽子不是在你头上吗？”', py: '“Dòudou, nǐ de màozi bú shì zài nǐ tóu shang ma?”', en: '"Doudou, isn\'t your hat on your head?"', pic: 's11_7', bg: 'day', y: { zh: '“豆豆，帽子在你头上！”', py: '“Dòudou, màozi zài nǐ tóu shang!”', en: '"Doudou, the hat is on your head!"' } },
+            { zh: '豆豆摸摸头。原来，帽子一直戴在他头上！大家都笑了。', py: 'Dòudou mōmo tóu. Yuánlái, màozi yìzhí dài zài tā tóu shang! Dàjiā dōu xiào le.', en: 'Doudou touches his head. So that\'s where it was: he was wearing the hat all along! Everyone laughs.', pic: 's11_8', bg: 'day', y: { zh: '原来，帽子一直戴在他头上！', py: 'Yuánlái, màozi yìzhí dài zài tā tóu shang!', en: 'So the hat was on his head all along!' } }
           ],
           questions: [
             { q: { zh: '豆豆的帽子怎么了？', py: 'Dòudou de màozi zěnme le?' }, options: ['diu', 'zhaodao', 'yiyang'], answer: 'diu', lv: 1 },
@@ -874,13 +874,13 @@ window.ACADEMY_CONTENT = {
         {
           id: 's12', title: { zh: '猜猜我是谁', py: 'Cāicai wǒ shì shéi', en: 'Guess who I am' },
           pages: [
-            { zh: '豆豆和姐姐玩猜谜语。姐姐说：“听好了，我是谁？”', py: 'Dòudou hé jiějie wán cāi míyǔ. Jiějie shuō: “Tīng hǎo le, wǒ shì shéi?”', en: 'Doudou and his big sister play a riddle game. She says: "Listen carefully: who am I?"', pic: 's12_1', bg: 'day' },
-            { zh: '“我的脖子很长，比大树还高。我是谁？”“是长颈鹿！”', py: '“Wǒ de bózi hěn cháng, bǐ dà shù hái gāo. Wǒ shì shéi?” “Shì chángjǐnglù!”', en: '"My neck is very long, even taller than a big tree. Who am I?" "A giraffe!"', pic: 's12_2', bg: 'day' },
-            { zh: '“我的耳朵很长，尾巴很短，跳得很快。我是谁？”“是小兔子！”', py: '“Wǒ de ěrduo hěn cháng, wěiba hěn duǎn, tiào de hěn kuài. Wǒ shì shéi?” “Shì xiǎo tùzi!”', en: '"My ears are long, my tail is short, and I hop very fast. Who am I?" "A little rabbit!"', pic: 's12_3', bg: 'day' },
-            { zh: '“我胖胖的，身上只有黑色和白色。我是谁？”“是熊猫，是我！”', py: '“Wǒ pàngpàng de, shēn shang zhǐ yǒu hēisè hé báisè. Wǒ shì shéi?” “Shì xióngmāo, shì wǒ!”', en: '"I\'m chubby, and I\'m only black and white. Who am I?" "A panda: it\'s me!"', pic: 's12_4', bg: 'day' },
-            { zh: '豆豆说：“该我了！我很瘦，很矮，声音很大，早上喔喔叫。”“是大公鸡！”', py: 'Dòudou shuō: “Gāi wǒ le! Wǒ hěn shòu, hěn ǎi, shēngyīn hěn dà, zǎoshang wōwō jiào.” “Shì dà gōngjī!”', en: 'Doudou says: "My turn! I\'m thin and short, my voice is loud, and in the morning I crow cock-a-doodle-doo." "A rooster!"', pic: 's12_5', bg: 'day' },
-            { zh: '姐姐说：“最后一个：远看有颜色，近听没有声音。我是什么？”豆豆说：“是画！”', py: 'Jiějie shuō: “Zuìhòu yí ge: yuǎn kàn yǒu yánsè, jìn tīng méiyǒu shēngyīn. Wǒ shì shénme?” Dòudou shuō: “Shì huà!”', en: 'His sister says: "Last one: from far away I have colours; close up I make no sound. What am I?" Doudou says: "A painting!"', pic: 's12_6', bg: 'day' },
-            { zh: '两个人哈哈大笑：“猜谜语真好玩！”', py: 'Liǎng ge rén hāhā dà xiào: “Cāi míyǔ zhēn hǎowán!”', en: 'They both laugh: "Riddles are so much fun!"', pic: 's12_7', bg: 'day' }
+            { zh: '豆豆和姐姐玩猜谜语。姐姐说：“听好了，我是谁？”', py: 'Dòudou hé jiějie wán cāi míyǔ. Jiějie shuō: “Tīng hǎo le, wǒ shì shéi?”', en: 'Doudou and his big sister play a riddle game. She says: "Listen carefully: who am I?"', pic: 's12_1', bg: 'day', y: { zh: '姐姐说：“猜一猜，我是谁？”', py: 'Jiějie shuō: “Cāi yi cāi, wǒ shì shéi?”', en: 'His sister says: "Guess: who am I?"' } },
+            { zh: '“我的脖子很长，比大树还高。我是谁？”“是长颈鹿！”', py: '“Wǒ de bózi hěn cháng, bǐ dà shù hái gāo. Wǒ shì shéi?” “Shì chángjǐnglù!”', en: '"My neck is very long, even taller than a big tree. Who am I?" "A giraffe!"', pic: 's12_2', bg: 'day', y: { zh: '“我的脖子很长。”“是长颈鹿！”', py: '“Wǒ de bózi hěn cháng.” “Shì chángjǐnglù!”', en: '"My neck is very long." "A giraffe!"' } },
+            { zh: '“我的耳朵很长，尾巴很短，跳得很快。我是谁？”“是小兔子！”', py: '“Wǒ de ěrduo hěn cháng, wěiba hěn duǎn, tiào de hěn kuài. Wǒ shì shéi?” “Shì xiǎo tùzi!”', en: '"My ears are long, my tail is short, and I hop very fast. Who am I?" "A little rabbit!"', pic: 's12_3', bg: 'day', y: { zh: '“我的尾巴很短，跳得很快。”“是小兔子！”', py: '“Wǒ de wěiba hěn duǎn, tiào de hěn kuài.” “Shì xiǎo tùzi!”', en: '"My tail is short and I hop fast." "A little rabbit!"' } },
+            { zh: '“我胖胖的，身上只有黑色和白色。我是谁？”“是熊猫，是我！”', py: '“Wǒ pàngpàng de, shēn shang zhǐ yǒu hēisè hé báisè. Wǒ shì shéi?” “Shì xióngmāo, shì wǒ!”', en: '"I\'m chubby, and I\'m only black and white. Who am I?" "A panda: it\'s me!"', pic: 's12_4', bg: 'day', y: { zh: '“我胖胖的，有黑色和白色。”“是熊猫！”', py: '“Wǒ pàngpàng de, yǒu hēisè hé báisè.” “Shì xióngmāo!”', en: '"I\'m chubby, black and white." "A panda!"' } },
+            { zh: '豆豆说：“该我了！我很瘦，很矮，声音很大，早上喔喔叫。”“是大公鸡！”', py: 'Dòudou shuō: “Gāi wǒ le! Wǒ hěn shòu, hěn ǎi, shēngyīn hěn dà, zǎoshang wōwō jiào.” “Shì dà gōngjī!”', en: 'Doudou says: "My turn! I\'m thin and short, my voice is loud, and in the morning I crow cock-a-doodle-doo." "A rooster!"', pic: 's12_5', bg: 'day', y: { zh: '“我很矮，早上喔喔叫。”“是大公鸡！”', py: '“Wǒ hěn ǎi, zǎoshang wōwō jiào.” “Shì dà gōngjī!”', en: '"I\'m short and I crow in the morning." "A big rooster!"' } },
+            { zh: '姐姐说：“最后一个：远看有颜色，近听没有声音。我是什么？”豆豆说：“是画！”', py: 'Jiějie shuō: “Zuìhòu yí ge: yuǎn kàn yǒu yánsè, jìn tīng méiyǒu shēngyīn. Wǒ shì shénme?” Dòudou shuō: “Shì huà!”', en: 'His sister says: "Last one: from far away I have colours; close up I make no sound. What am I?" Doudou says: "A painting!"', pic: 's12_6', bg: 'day', y: { zh: '“我有颜色，没有声音。”“是画！”', py: '“Wǒ yǒu yánsè, méiyǒu shēngyīn.” “Shì huà!”', en: '"I have colours but no sound." "A painting!"' } },
+            { zh: '两个人哈哈大笑：“猜谜语真好玩！”', py: 'Liǎng ge rén hāhā dà xiào: “Cāi míyǔ zhēn hǎowán!”', en: 'They both laugh: "Riddles are so much fun!"', pic: 's12_7', bg: 'day', y: { zh: '“猜谜语真好玩！”', py: '“Cāi míyǔ zhēn hǎowán!”', en: '"Riddles are so much fun!"' } }
           ],
           questions: [
             { q: { zh: '长颈鹿的脖子怎么样？', py: 'Chángjǐnglù de bózi zěnmeyàng?' }, options: ['chang', 'duan', 'pang'], answer: 'chang', lv: 1 },
@@ -936,12 +936,347 @@ window.ACADEMY_CONTENT = {
         { id: 'farlook', zh: '往远处看', py: 'wǎng yuǎnchù kàn', en: 'look far into the distance', pic: 'act_farlook', lv: 1, move: 'still' }
       ],
       orderPool: ['diu', 'faxian', 'cai', 'zhaodao', 'dai'],
-      lookalike: [['chang', 'duan'], ['ai', 'yuan', 'jin'], ['pang', 'shou'], ['diu', 'zhaodao', 'faxian', 'xiansuo', 'zhentan'], ['yiyang', 'xiang'], ['cai', 'miyu']]
+      lookalike: [['chang', 'duan'], ['ai', 'yuan', 'jin'], ['pang', 'shou'], ['diu', 'zhaodao', 'faxian', 'xiansuo', 'zhentan'], ['yiyang', 'xiang_like'], ['cai', 'miyu']]
+    }
+    ,
+    {
+      // Level 2, Chapter 7: cooking with Mama (healthy dinner + yogurt parfait). Grammar met: 把 (把菜洗干净, 把胡萝卜切成小块,
+      // 把鱼放进烤箱), 先…再…然后…最后, 了 (熟了), 别…, 是…的 (是我们自己做的), 要是…就…, 又…又….
+      id: 'm7', live: true, icon: 'chapter7', level: 2,
+      title: { zh: '和妈妈一起做饭', py: 'Hé māma yìqǐ zuò fàn', en: 'Cooking with Mama', es: 'Cocinar con mamá' },
+      chapterZh: '第七章', chapterEn: 'Chapter 7',
+      poem: {
+        id: 'p7', title: { zh: '村居', py: 'Cūn jū', en: 'Life in the village' }, author: { zh: '高鼎', py: 'Gāo Dǐng', en: 'Gao Ding (Qing dynasty)' },
+        lines: [
+          { zh: '草长莺飞二月天，', py: 'Cǎo zhǎng yīng fēi èr yuè tiān,', en: 'In the second month the grass grows and the orioles fly;', pic: 'p7_grass', bg: 'morning' },
+          { zh: '拂堤杨柳醉春烟。', py: 'fú dī yángliǔ zuì chūn yān.', en: 'willows brush the river bank, dreamy in the spring mist.', pic: 'p7_willow', bg: 'morning' },
+          { zh: '儿童散学归来早，', py: 'Értóng sàn xué guī lái zǎo,', en: 'The children come home early from school,', pic: 'p7_children', bg: 'day' },
+          { zh: '忙趁东风放纸鸢。', py: 'máng chèn dōng fēng fàng zhǐyuān.', en: 'and hurry to fly their kites in the east wind.', pic: 'p7_kites', bg: 'day' }
+        ],
+        note: 'The first poem with 7 characters in each line. 长 here is zhǎng, "to grow" (in Chapter 6 it was cháng, "long"): one character, two sounds. 纸鸢 is an old word for kite (today: 风筝). Next: the word cards for 儿 早 二, and 纸 饭 (to read).'
+      },
+      rhyme: {
+        id: 'r7', title: { zh: '做饭歌', py: 'Zuò fàn gē', en: 'The cooking song' },
+        lines: [
+          { zh: '洗洗手，系围裙，', py: 'Xǐxi shǒu, jì wéiqún,', en: 'Wash our hands, tie our aprons,', pic: 'ck_handwash', bg: 'day' },
+          { zh: '和妈妈，做饭啦！', py: 'hé māma, zuò fàn la!', en: "with Mum, let's cook!", pic: 'ck_cook', bg: 'day' },
+          { zh: '洗洗菜，切一切，', py: 'Xǐxi cài, qiē yi qiē,', en: 'Wash the vegetables, chop chop,', pic: 'ck_cut', bg: 'day' },
+          { zh: '加点儿盐，搅一搅。', py: 'jiā diǎnr yán, jiǎo yi jiǎo.', en: 'add a little salt, stir stir.', pic: 'ck_stir', bg: 'day' },
+          { zh: '放进烤箱等一等，', py: 'Fàng jìn kǎoxiāng děng yi děng,', en: 'Into the oven, wait a while,', pic: 'ck_oven', bg: 'day' },
+          { zh: '小心烫，别着急。', py: 'xiǎoxīn tàng, bié zháojí.', en: "careful, it's hot, don't rush.", pic: 'ck_hot', bg: 'day' },
+          { zh: '熟了熟了真香啊，', py: 'Shú le shú le zhēn xiāng a,', en: "It's cooked, it's cooked, it smells so good,", pic: 'ck_smell', bg: 'day' },
+          { zh: '尝一尝，真好吃！', py: 'cháng yi cháng, zhēn hǎochī!', en: 'have a taste: delicious!', pic: 'ck_taste', bg: 'day' }
+        ],
+        questions: [
+          { q: { zh: '做饭以前，先要做什么？', py: 'Zuò fàn yǐqián, xiān yào zuò shénme?' }, options: ['xiganjing', 'qie', 'chang_taste'], answer: 'xiganjing', lv: 1 },
+          { q: { zh: '放进哪儿等一等？', py: 'Fàng jìn nǎr děng yi děng?' }, options: ['kaoxiang', 'suannai', 'yan'], answer: 'kaoxiang', lv: 1 },
+          { q: { zh: '熟了，闻起来怎么样？', py: 'Shú le, wén qǐlai zěnmeyàng?' }, options: ['xiang_smell', 'xian', 'sheng'], answer: 'xiang_smell', lv: 2 }
+        ]
+      },
+      words: [
+        { id: 'zuofan', zh: '做饭', py: 'zuò fàn', en: 'to cook', es: 'cocinar', pic: 'ck_cook', lv: 1, s: { zh: '我和妈妈一起做饭。', py: 'Wǒ hé māma yìqǐ zuò fàn.' } },
+        { id: 'xiganjing', zh: '洗干净', py: 'xǐ gānjìng', en: 'to wash clean', es: 'lavar bien', pic: 'ck_wash', lv: 1, s: { zh: '先把蔬菜洗干净。', py: 'Xiān bǎ shūcài xǐ gānjìng.' } },
+        { id: 'qie', zh: '切', py: 'qiē', en: 'to cut, to chop', es: 'cortar', pic: 'ck_cut', lv: 1, s: { zh: '姐姐把胡萝卜切成小块。', py: 'Jiějie bǎ húluóbo qiē chéng xiǎo kuài.' } },
+        { id: 'fang', zh: '放', py: 'fàng', en: 'to put', es: 'poner', pic: 'ck_put', lv: 1, s: { zh: '把草莓放在酸奶上面。', py: 'Bǎ cǎoméi fàng zài suānnǎi shàngmian.' } },
+        { id: 'jia', zh: '加', py: 'jiā', en: 'to add', es: 'añadir, echar', pic: 'ck_add', lv: 1, s: { zh: '加一点儿蜂蜜。', py: 'Jiā yìdiǎnr fēngmì.' } },
+        { id: 'jiaoban', zh: '搅拌', py: 'jiǎobàn', en: 'to stir, to mix', es: 'remover', pic: 'ck_stir', lv: 1, s: { zh: '用勺子搅拌一下。', py: 'Yòng sháozi jiǎobàn yíxià.' } },
+        { id: 'chang_taste', zh: '尝', py: 'cháng', en: 'to taste', es: 'probar', pic: 'ck_taste', lv: 1, s: { zh: '你尝一尝，好吃吗？', py: 'Nǐ cháng yi cháng, hǎochī ma?' } },
+        { id: 'shu_cooked', zh: '熟', py: 'shú', en: 'cooked, done', es: 'hecho (cocinado)', pic: 'ck_cooked', lv: 1, s: { zh: '鱼熟了，可以吃了。', py: 'Yú shú le, kěyǐ chī le.' } },
+        { id: 'sheng', zh: '生', py: 'shēng', en: 'raw', es: 'crudo', pic: 'ck_raw', lv: 1, s: { zh: '鱼还是生的，不能吃。', py: 'Yú hái shì shēng de, bù néng chī.' } },
+        { id: 'tian', zh: '甜', py: 'tián', en: 'sweet', es: 'dulce', pic: 'ck_sweet', lv: 1, s: { zh: '蜂蜜很甜。', py: 'Fēngmì hěn tián.' } },
+        { id: 'xian', zh: '咸', py: 'xián', en: 'salty', es: 'salado', pic: 'ck_salty', lv: 1, s: { zh: '哎呀，好咸！', py: 'Āiyā, hǎo xián!' } },
+        { id: 'xiang_smell', zh: '香', py: 'xiāng', en: 'smells good', es: 'huele bien', pic: 'ck_smell', lv: 1, s: { zh: '好香啊！', py: 'Hǎo xiāng a!' } },
+        { id: 'tang', zh: '烫', py: 'tàng', en: 'very hot (to touch)', es: 'quema', pic: 'ck_hot', lv: 2, s: { zh: '别碰，很烫！', py: 'Bié pèng, hěn tàng!' } },
+        { id: 'xiaoxin', zh: '小心', py: 'xiǎoxīn', en: 'be careful', es: 'cuidado', pic: 'ck_careful', lv: 2, s: { zh: '小心，刀很快！', py: 'Xiǎoxīn, dāo hěn kuài!' } },
+        { id: 'yan', zh: '盐', py: 'yán', en: 'salt', es: 'sal', pic: 'ck_salt', lv: 2, s: { zh: '加一点儿盐。', py: 'Jiā yìdiǎnr yán.' } },
+        { id: 'fengmi', zh: '蜂蜜', py: 'fēngmì', en: 'honey', es: 'miel', pic: 'ck_honey', lv: 2, s: { zh: '酸奶里加一点儿蜂蜜。', py: 'Suānnǎi li jiā yìdiǎnr fēngmì.' } },
+        { id: 'suannai', zh: '酸奶', py: 'suānnǎi', en: 'yogurt', es: 'yogur', pic: 'ck_yogurt', lv: 2, s: { zh: '先放一层酸奶。', py: 'Xiān fàng yì céng suānnǎi.' } },
+        { id: 'shucai', zh: '蔬菜', py: 'shūcài', en: 'vegetables', es: 'verdura', pic: 'ck_veg', lv: 2, s: { zh: '多吃蔬菜，身体好。', py: 'Duō chī shūcài, shēntǐ hǎo.' } },
+        { id: 'yishao', zh: '一勺', py: 'yì sháo', en: 'a spoonful', es: 'una cucharada', pic: 'ck_spoon', lv: 2, s: { zh: '加一勺蜂蜜。', py: 'Jiā yì sháo fēngmì.' } },
+        { id: 'kaoxiang', zh: '烤箱', py: 'kǎoxiāng', en: 'oven', es: 'horno', pic: 'ck_oven', lv: 2, s: { zh: '妈妈把鱼放进烤箱。', py: 'Māma bǎ yú fàng jìn kǎoxiāng.' } }
+      ],
+      tonePairs: [
+        { a: { zh: '切', py: 'qiē', tone: 1, pic: 'ck_cut', en: 'to cut' }, b: { zh: '茄', py: 'qié', tone: 2, pic: 'tn_eggplant', en: 'aubergine' } },
+        { a: { zh: '天', py: 'tiān', tone: 1, pic: 'h_天', en: 'sky' }, b: { zh: '甜', py: 'tián', tone: 2, pic: 'ck_sweet', en: 'sweet' } },
+        { a: { zh: '香', py: 'xiāng', tone: 1, pic: 'ck_smell', en: 'smells good' }, b: { zh: '想', py: 'xiǎng', tone: 3, pic: 'xiang', en: 'to miss, to want' } },
+        { a: { zh: '先', py: 'xiān', tone: 1, pic: 'tn_first', en: 'first' }, b: { zh: '咸', py: 'xián', tone: 2, pic: 'ck_salty', en: 'salty' } }
+      ],
+      toneSets: {
+        xian: { py: ['xiān', 'xián', 'xiǎn', 'xiàn'], zh: ['先', '咸', '险', '线'], en: ['first', 'salty', 'dangerous', 'thread'] }
+      },
+      chars: [
+        { ch: '儿', py: 'ér', en: 'child', es: 'niño', real: true, poem: true, easy: true, parts: 'A picture of a child (in the old form); compare 人', word: { zh: '儿童', py: 'értóng', en: 'children' } },
+        { ch: '早', py: 'zǎo', en: 'early; morning', es: 'temprano', real: false, poem: true, easy: true, parts: '日 (sun) + 十', word: { zh: '早饭', py: 'zǎofàn', en: 'breakfast' } },
+        { ch: '二', py: 'èr', en: 'two', es: 'dos', real: true, poem: true, easy: true, parts: 'Two lines, like 一 (one) and 三 (three)', word: { zh: '二十', py: 'èrshí', en: 'twenty' } },
+        { ch: '纸', py: 'zhǐ', en: 'paper', es: 'papel', real: false, poem: true, read: true, parts: '纟 (silk: the meaning) + 氏 (the sound)', word: { zh: '一张纸', py: 'yì zhāng zhǐ', en: 'a sheet of paper' } },
+        { ch: '米', py: 'mǐ', en: 'rice (grains)', es: 'arroz', real: true, parts: 'Grains of rice', word: { zh: '米饭', py: 'mǐfàn', en: 'cooked rice' } },
+        { ch: '刀', py: 'dāo', en: 'knife', es: 'cuchillo', real: true, parts: 'On the right it becomes 刂: 别 (don\'t), 到 (to arrive)', word: { zh: '小刀', py: 'xiǎodāo', en: 'small knife' } },
+        { ch: '切', py: 'qiē', en: 'to cut', es: 'cortar', real: false, older: true, parts: '七 qī (the sound) + 刀 (knife: the meaning)', word: { zh: '切菜', py: 'qiē cài', en: 'to chop vegetables' } },
+        { ch: '先', py: 'xiān', en: 'first', es: 'primero', real: false, older: true, word: { zh: '首先', py: 'shǒuxiān', en: 'first of all' } },
+        { ch: '再', py: 'zài', en: 'again; then', es: 'otra vez; después', real: false, older: true, word: { zh: '再见', py: 'zàijiàn', en: 'goodbye' } },
+        { ch: '吃', py: 'chī', en: 'to eat', es: 'comer', real: false, parts: '口 (mouth: the meaning) + 乞 (the sound)', word: { zh: '好吃', py: 'hǎochī', en: 'tasty' } },
+        { ch: '喝', py: 'hē', en: 'to drink', es: 'beber', real: false, older: true, parts: '口 (mouth: the meaning) + 曷 (the sound)', word: { zh: '喝水', py: 'hē shuǐ', en: 'to drink water' } },
+        { ch: '饭', py: 'fàn', en: 'meal; cooked rice', es: 'comida', real: false, read: true, parts: '饣 (food: the meaning) + 反 fǎn (the sound)', word: { zh: '做饭', py: 'zuò fàn', en: 'to cook' } }
+      ],
+      stories: [
+        {
+          id: 's13', title: { zh: '一起做晚饭', py: 'Yìqǐ zuò wǎnfàn', en: 'Making dinner together' },
+          pages: [
+            { zh: '今天，豆豆和姐姐跟妈妈一起做饭。晚饭吃烤三文鱼和蔬菜。', py: 'Jīntiān, Dòudou hé jiějie gēn māma yìqǐ zuò fàn. Wǎnfàn chī kǎo sānwényú hé shūcài.', en: "Today Doudou and his big sister cook with Mum. Dinner is baked salmon and vegetables.", pic: 's13_1', bg: 'evening', y: { zh: '豆豆和姐姐跟妈妈一起做饭。', py: 'Dòudou hé jiějie gēn māma yìqǐ zuò fàn.', en: 'Doudou and his sister cook with Mum.' } },
+            { zh: '妈妈说：“先洗手，再把蔬菜洗干净。”', py: 'Māma shuō: “Xiān xǐ shǒu, zài bǎ shūcài xǐ gānjìng.”', en: 'Mum says: "First wash your hands, then wash the vegetables well."', pic: 's13_2', bg: 'evening', y: { zh: '“先洗手，再把菜洗干净。”', py: '“Xiān xǐ shǒu, zài bǎ cài xǐ gānjìng.”', en: '"First wash your hands, then wash the vegetables well."' } },
+            { zh: '姐姐把胡萝卜切成小块。妈妈说：“小心，刀很快！”', py: 'Jiějie bǎ húluóbo qiē chéng xiǎo kuài. Māma shuō: “Xiǎoxīn, dāo hěn kuài!”', en: 'His sister cuts the carrots into small pieces. Mum says: "Careful, the knife is sharp!"', pic: 's13_3', bg: 'evening', y: { zh: '姐姐切胡萝卜。“小心，刀很快！”', py: 'Jiějie qiē húluóbo. “Xiǎoxīn, dāo hěn kuài!”', en: 'His sister cuts carrots. "Careful, the knife is sharp!"' } },
+            { zh: '豆豆把西兰花放在烤盘里，加了一点儿油和一点儿盐。', py: 'Dòudou bǎ xīlánhuā fàng zài kǎopán li, jiā le yìdiǎnr yóu hé yìdiǎnr yán.', en: 'Doudou puts the broccoli in the baking tray and adds a little oil and a little salt.', pic: 's13_4', bg: 'evening', y: { zh: '豆豆在西兰花上加了一点儿盐。', py: 'Dòudou zài xīlánhuā shang jiā le yìdiǎnr yán.', en: 'Doudou adds a little salt to the broccoli.' } },
+            { zh: '妈妈把三文鱼和蔬菜放进烤箱：“烤二十分钟就好了。”', py: 'Māma bǎ sānwényú hé shūcài fàng jìn kǎoxiāng: “Kǎo èrshí fēnzhōng jiù hǎo le.”', en: 'Mum puts the salmon and vegetables into the oven: "Twenty minutes and it\'s ready."', pic: 's13_5', bg: 'evening', y: { zh: '妈妈把鱼放进烤箱。', py: 'Māma bǎ yú fàng jìn kǎoxiāng.', en: 'Mum puts the fish in the oven.' } },
+            { zh: '二十分钟以后，鱼熟了，不是生的了。好香啊！', py: 'Èrshí fēnzhōng yǐhòu, yú shú le, bú shì shēng de le. Hǎo xiāng a!', en: "Twenty minutes later the fish is cooked; it isn't raw any more. It smells so good!", pic: 's13_6', bg: 'evening', y: { zh: '鱼熟了，好香啊！', py: 'Yú shú le, hǎo xiāng a!', en: 'The fish is cooked. It smells so good!' } },
+            { zh: '豆豆想马上吃。妈妈说：“别碰，很烫！等一等。”', py: 'Dòudou xiǎng mǎshàng chī. Māma shuō: “Bié pèng, hěn tàng! Děng yi děng.”', en: 'Doudou wants to eat it straight away. Mum says: "Don\'t touch, it\'s very hot! Wait a little."', pic: 's13_7', bg: 'evening', y: { zh: '“别碰，很烫！等一等。”', py: '“Bié pèng, hěn tàng! Děng yi děng.”', en: '"Don\'t touch, it\'s very hot! Wait a little."' } },
+            { zh: '大家一起尝一尝：“真好吃！是我们自己做的！”', py: 'Dàjiā yìqǐ cháng yi cháng: “Zhēn hǎochī! Shì wǒmen zìjǐ zuò de!”', en: 'Everyone has a taste: "Delicious! We made it ourselves!"', pic: 's13_8', bg: 'evening', y: { zh: '“真好吃！是我们自己做的！”', py: '“Zhēn hǎochī! Shì wǒmen zìjǐ zuò de!”', en: '"Delicious! We made it ourselves!"' } }
+          ],
+          questions: [
+            { q: { zh: '豆豆和姐姐跟妈妈一起做什么？', py: 'Dòudou hé jiějie gēn māma yìqǐ zuò shénme?' }, options: ['zuofan', 'chang_taste', 'jiaoban'], answer: 'zuofan', lv: 1 },
+            { q: { zh: '姐姐用刀做什么？', py: 'Jiějie yòng dāo zuò shénme?' }, options: ['qie', 'jia', 'chang_taste'], answer: 'qie', lv: 1 },
+            { q: { zh: '豆豆在西兰花上加了什么？', py: 'Dòudou zài xīlánhuā shang jiā le shénme?' }, options: ['yan', 'fengmi', 'suannai'], answer: 'yan', lv: 1 },
+            { q: { zh: '妈妈把鱼放进了哪儿？', py: 'Māma bǎ yú fàng jìn le nǎr?' }, options: ['kaoxiang', 'ditiezhan', 'pangbian'], answer: 'kaoxiang', lv: 2 },
+            { q: { zh: '二十分钟以后，鱼怎么样了？', py: 'Èrshí fēnzhōng yǐhòu, yú zěnmeyàng le?' }, options: ['shu_cooked', 'sheng', 'xian'], answer: 'shu_cooked', lv: 2 },
+            { q: { zh: '妈妈为什么说“别碰”？', py: 'Māma wèishénme shuō “bié pèng”?' }, options: ['tang', 'tian', 'sheng'], answer: 'tang', lv: 2 }
+          ]
+        },
+        {
+          id: 's14', title: { zh: '甜甜的酸奶杯', py: 'Tiántián de suānnǎi bēi', en: 'A sweet yogurt cup' },
+          pages: [
+            { zh: '吃完晚饭，豆豆说：“我想吃甜的！”', py: 'Chī wán wǎnfàn, Dòudou shuō: “Wǒ xiǎng chī tián de!”', en: 'After dinner, Doudou says: "I want something sweet!"', pic: 's14_1', bg: 'evening', y: { zh: '豆豆说：“我想吃甜的！”', py: 'Dòudou shuō: “Wǒ xiǎng chī tián de!”', en: 'Doudou says: "I want something sweet!"' } },
+            { zh: '姐姐说：“我们来做酸奶杯吧！先放一层酸奶，再放一层草莓。”', py: 'Jiějie shuō: “Wǒmen lái zuò suānnǎi bēi ba! Xiān fàng yì céng suānnǎi, zài fàng yì céng cǎoméi.”', en: 'His sister says: "Let\'s make yogurt cups! First a layer of yogurt, then a layer of strawberries."', pic: 's14_2', bg: 'evening', y: { zh: '先放一层酸奶，再放草莓。', py: 'Xiān fàng yì céng suānnǎi, zài fàng cǎoméi.', en: 'First a layer of yogurt, then strawberries.' } },
+            { zh: '“然后再放一层酸奶，最后放蓝莓。”', py: '“Ránhòu zài fàng yì céng suānnǎi, zuìhòu fàng lánméi.”', en: '"Then another layer of yogurt, and blueberries on top."', pic: 's14_3', bg: 'evening', y: { zh: '然后放酸奶，最后放蓝莓。', py: 'Ránhòu fàng suānnǎi, zuìhòu fàng lánméi.', en: 'Then yogurt, and blueberries on top.' } },
+            { zh: '豆豆加了一勺“蜂蜜”，用勺子搅拌了一下。', py: 'Dòudou jiā le yì sháo “fēngmì”, yòng sháozi jiǎobàn le yíxià.', en: 'Doudou adds a spoonful of "honey" and gives it a stir.', pic: 's14_4', bg: 'evening', y: { zh: '豆豆加了一勺“蜂蜜”。', py: 'Dòudou jiā le yì sháo “fēngmì”.', en: 'Doudou adds a spoonful of "honey".' } },
+            { zh: '姐姐尝了一口：“哎呀，好咸！这不是蜂蜜，是盐！”', py: 'Jiějie cháng le yì kǒu: “Āiyā, hǎo xián! Zhè bú shì fēngmì, shì yán!”', en: 'His sister tastes it: "Yuck, so salty! That\'s not honey, it\'s salt!"', pic: 's14_5', bg: 'evening', y: { zh: '“好咸！这不是蜂蜜，是盐！”', py: '“Hǎo xián! Zhè bú shì fēngmì, shì yán!”', en: '"So salty! That\'s not honey, it\'s salt!"' } },
+            { zh: '豆豆不好意思地笑了。这一次，他们加了真的蜂蜜。', py: 'Dòudou bù hǎoyìsi de xiào le. Zhè yí cì, tāmen jiā le zhēn de fēngmì.', en: 'Doudou gives an embarrassed smile. This time they add real honey.', pic: 's14_6', bg: 'evening', y: { zh: '他们加了真的蜂蜜。', py: 'Tāmen jiā le zhēn de fēngmì.', en: 'They add real honey.' } },
+            { zh: '“哇，又甜又好吃！”他们也给妈妈做了一杯。', py: '“Wā, yòu tián yòu hǎochī!” Tāmen yě gěi māma zuò le yì bēi.', en: '"Wow, sweet and delicious!" They make one for Mum too.', pic: 's14_7', bg: 'evening', y: { zh: '“哇，又甜又好吃！”', py: '“Wā, yòu tián yòu hǎochī!”', en: '"Wow, sweet and delicious!"' } }
+          ],
+          questions: [
+            { q: { zh: '吃完晚饭，豆豆想吃什么样的？', py: 'Chī wán wǎnfàn, Dòudou xiǎng chī shénme yàng de?' }, options: ['tian', 'xian', 'tang'], answer: 'tian', lv: 1 },
+            { q: { zh: '先放一层什么？', py: 'Xiān fàng yì céng shénme?' }, options: ['suannai', 'fengmi', 'shucai'], answer: 'suannai', lv: 1 },
+            { q: { zh: '豆豆加的不是蜂蜜，是什么？', py: 'Dòudou jiā de bú shì fēngmì, shì shénme?' }, options: ['yan', 'fengmi', 'suannai'], answer: 'yan', lv: 2 },
+            { q: { zh: '姐姐尝了一口，觉得怎么样？', py: 'Jiějie cháng le yì kǒu, juéde zěnmeyàng?' }, options: ['xian', 'tian', 'xiang_smell'], answer: 'xian', lv: 2 }
+          ]
+        }
+      ],
+      retell: { story: 's13', groups: [[0, 1], [2, 3], [4, 5], [6, 7]], prompt: { zh: '看图说一说：先做什么，再做什么？', py: 'Kàn tú shuō yi shuō: xiān zuò shénme, zài zuò shénme?', en: 'Look at the picture and tell: what do they do first, and what next?' } },
+      newStory: {
+        id: 'n7', title: { zh: '乐乐的早饭', py: 'Lèle de zǎofàn', en: "Lele's breakfast" },
+        pages: [
+          { zh: '星期天早上，乐乐和爸爸一起做早饭。', py: 'Xīngqītiān zǎoshang, Lèle hé bàba yìqǐ zuò zǎofàn.', en: 'On Sunday morning, Lele and his dad make breakfast together.', pic: 'n7_1', bg: 'morning' },
+          { zh: '爸爸先把苹果洗干净，再切成小块。', py: 'Bàba xiān bǎ píngguǒ xǐ gānjìng, zài qiē chéng xiǎo kuài.', en: 'First Dad washes the apples well, then cuts them into small pieces.', pic: 'n7_2', bg: 'morning' },
+          { zh: '乐乐把苹果放在碗里，加了一勺酸奶。', py: 'Lèle bǎ píngguǒ fàng zài wǎn li, jiā le yì sháo suānnǎi.', en: 'Lele puts the apples in a bowl and adds a spoonful of yogurt.', pic: 'n7_3', bg: 'morning' },
+          { zh: '他尝了一口：“不甜。”爸爸说：“加一点儿蜂蜜吧。”', py: 'Tā cháng le yì kǒu: “Bù tián.” Bàba shuō: “Jiā yìdiǎnr fēngmì ba.”', en: 'He tastes it: "Not sweet." Dad says: "Add a little honey."', pic: 'n7_4', bg: 'morning' },
+          { zh: '乐乐又尝了尝：“现在很甜，真好吃！”', py: 'Lèle yòu cháng le cháng: “Xiànzài hěn tián, zhēn hǎochī!”', en: 'Lele tastes it again: "Now it\'s sweet. Delicious!"', pic: 'n7_5', bg: 'morning' }
+        ],
+        questions: [
+          { q: { zh: '乐乐和爸爸一起做什么？', py: 'Lèle hé bàba yìqǐ zuò shénme?' }, options: ['zuofan', 'xiaoxin', 'kaoxiang'], answer: 'zuofan', lv: 1 },
+          { q: { zh: '爸爸先把苹果怎么样？', py: 'Bàba xiān bǎ píngguǒ zěnmeyàng?' }, options: ['xiganjing', 'chang_taste', 'jiaoban'], answer: 'xiganjing', lv: 1 },
+          { q: { zh: '乐乐在苹果上加了什么？', py: 'Lèle zài píngguǒ shang jiā le shénme?' }, options: ['suannai', 'yan', 'shucai'], answer: 'suannai', lv: 1 },
+          { q: { zh: '加了蜂蜜以后，怎么样？', py: 'Jiā le fēngmì yǐhòu, zěnmeyàng?' }, options: ['tian', 'xian', 'tang'], answer: 'tian', lv: 2 }
+        ]
+      },
+      dialogues: [
+        { id: 'd31', lv: 1, q: { zh: '你喜欢吃甜的还是咸的？', py: 'Nǐ xǐhuan chī tián de háishi xián de?' }, a: { zh: '我喜欢吃甜的。', py: 'Wǒ xǐhuan chī tián de.' }, pic: 'ck_sweet' },
+        { id: 'd32', lv: 2, q: { zh: '你会做什么？怎么做？', py: 'Nǐ huì zuò shénme? Zěnme zuò?' }, a: { zh: '我会做酸奶杯：先放酸奶，再放水果，最后加一点儿蜂蜜。', py: 'Wǒ huì zuò suānnǎi bēi: xiān fàng suānnǎi, zài fàng shuǐguǒ, zuìhòu jiā yìdiǎnr fēngmì.' }, pic: 's14_3' },
+        { id: 'd33', lv: 2, q: { zh: '要是太咸了，怎么办？', py: 'Yàoshi tài xián le, zěnme bàn?' }, a: { zh: '要是太咸了，下次就少放一点儿盐。', py: 'Yàoshi tài xián le, xià cì jiù shǎo fàng yìdiǎnr yán.' }, pic: 'ck_salty' },
+        { id: 'd34', lv: 1, q: { zh: '做饭以前要做什么？', py: 'Zuò fàn yǐqián yào zuò shénme?' }, a: { zh: '做饭以前要先洗手。', py: 'Zuò fàn yǐqián yào xiān xǐ shǒu.' }, pic: 'ck_handwash' },
+        { id: 'd35', lv: 2, q: { zh: '为什么不能碰烤箱？', py: 'Wèishénme bù néng pèng kǎoxiāng?' }, a: { zh: '因为烤箱很烫，所以要小心。', py: 'Yīnwèi kǎoxiāng hěn tàng, suǒyǐ yào xiǎoxīn.' }, pic: 'ck_oven' }
+      ],
+      depth: [
+        { id: 'o15', kind: 'opp', en: 'raw', q: { zh: '“生”的反义词是什么？', py: '“Shēng” de fǎnyìcí shì shénme?' }, pic: 'ck_raw', options: [{ zh: '熟', py: 'shú', en: 'cooked', pic: 'ck_cooked' }, { zh: '甜', py: 'tián', en: 'sweet', pic: 'ck_sweet' }, { zh: '香', py: 'xiāng', en: 'smells good', pic: 'ck_smell' }], answer: '熟' },
+        { id: 'c6', kind: 'cmp', show: '咸的', hintEn: '咸 = salty (like salt); 甜 = sweet (like honey). Tap the picture that tastes salty.', q: { zh: '哪个是“咸的”？', py: 'Nǎge shì “xián de”?' }, options: [{ zh: '咸的', py: 'xián de', en: 'salty', pic: 'ck_salty' }, { zh: '甜的', py: 'tián de', en: 'sweet', pic: 'ck_sweet' }], answer: '咸的' },
+        { id: 'm9', kind: 'mw', q: { zh: '一什么饭？哪个对？', py: 'Yì shénme fàn? Nǎge duì?' }, pic: 'ck_rice', options: [{ zh: '一碗饭', py: 'yì wǎn fàn', en: 'a bowl of rice' }, { zh: '一本饭', py: 'yì běn fàn', en: '(wrong word)' }, { zh: '一只饭', py: 'yì zhī fàn', en: '(wrong word)' }], answer: '一碗饭' },
+        { id: 'm10', kind: 'mw', q: { zh: '一什么牛奶？哪个对？', py: 'Yì shénme niúnǎi? Nǎge duì?' }, pic: 'ck_milk', options: [{ zh: '一杯牛奶', py: 'yì bēi niúnǎi', en: 'a glass of milk' }, { zh: '一张牛奶', py: 'yì zhāng niúnǎi', en: '(wrong word)' }, { zh: '一本牛奶', py: 'yì běn niúnǎi', en: '(wrong word)' }], answer: '一杯牛奶' },
+        // Word families with one character used in many ways (打 and 开)
+        { id: 'f3', kind: 'fam', root: '打', rootEn: 'one word, many jobs', q: { zh: '哪个是“打鸡蛋”？', py: 'Nǎge shì “dǎ jīdàn”?' }, options: [{ zh: '打鸡蛋', py: 'dǎ jīdàn', en: 'to crack an egg', pic: 'ck_egg' }, { zh: '打电话', py: 'dǎ diànhuà', en: 'to make a phone call', pic: 'ck_phone' }, { zh: '打球', py: 'dǎ qiú', en: 'to play ball', pic: 'ck_ball' }], answer: '打鸡蛋' },
+        { id: 'f4', kind: 'fam', root: '开', rootEn: 'open: one word, many jobs', q: { zh: '哪个是“开门”？', py: 'Nǎge shì “kāi mén”?' }, options: [{ zh: '开门', py: 'kāi mén', en: 'to open the door', pic: 'ck_door' }, { zh: '花开了', py: 'huā kāi le', en: 'the flowers have opened', pic: 'ck_bloom' }, { zh: '开心', py: 'kāixīn', en: 'happy', pic: 'kaixin' }], answer: '开门' }
+      ],
+      actions: [
+        { id: 'wash7', zh: '洗洗手', py: 'xǐxi shǒu', en: 'wash your hands', pic: 'ck_handwash', lv: 1, move: 'clap' },
+        { id: 'chop7', zh: '切一切', py: 'qiē yi qiē', en: 'chop chop', pic: 'act_chop', lv: 1, move: 'clap' },
+        { id: 'stir7', zh: '搅一搅', py: 'jiǎo yi jiǎo', en: 'stir it round', pic: 'ck_stir', lv: 1, move: 'sway' },
+        { id: 'smell7', zh: '闻一闻，好香！', py: 'wén yi wén, hǎo xiāng!', en: 'sniff: smells good!', pic: 'ck_smell', lv: 1, move: 'still' },
+        { id: 'blow7', zh: '吹一吹，好烫！', py: 'chuī yi chuī, hǎo tàng!', en: "blow on it: it's hot!", pic: 'act_blow', lv: 1, move: 'shiver' },
+        { id: 'taste7', zh: '尝一尝', py: 'cháng yi cháng', en: 'have a taste', pic: 'ck_taste', lv: 1, move: 'still' },
+        { id: 'full7', zh: '摸摸肚子，好饱！', py: 'mōmo dùzi, hǎo bǎo!', en: "rub your tummy: I'm full!", pic: 'act_full', lv: 1, move: 'sway' }
+      ],
+      orderPool: ['xiganjing', 'qie', 'fang', 'jia', 'jiaoban', 'chang_taste'],
+      lookalike: [['sheng', 'shu_cooked'], ['tang', 'kaoxiang', 'xiaoxin'], ['jiaoban', 'yishao'], ['yan', 'xian'], ['tian', 'fengmi'], ['xiang_smell', 'chang_taste']]
+    }
+    ,
+    {
+      // Level 2, Chapter 8: animals at the lake house. Grammar met: 正在 (action in progress), 变成 (become),
+      // V来V去 (游来游去), resultative/directional verbs (跳进, 飞走, 爬上, 沉下去, 长出来), 是…还是…, 因为…所以… (dialogue).
+      id: 'm8', live: true, icon: 'chapter8', level: 2,
+      title: { zh: '湖边的家', py: 'Húbiān de jiā', en: 'The lake house', es: 'La casa del lago' },
+      chapterZh: '第八章', chapterEn: 'Chapter 8',
+      poem: {
+        id: 'p8', title: { zh: '咏鹅', py: 'Yǒng é', en: 'Ode to the goose' }, author: { zh: '骆宾王', py: 'Luò Bīnwáng', en: 'Luo Binwang (Tang dynasty)' },
+        lines: [
+          { zh: '鹅，鹅，鹅，', py: 'É, é, é,', en: 'Goose, goose, goose,', pic: 'p8_goose', bg: 'day' },
+          { zh: '曲项向天歌。', py: 'qū xiàng xiàng tiān gē.', en: 'it bends its neck and sings to the sky.', pic: 'p8_sing', bg: 'day' },
+          { zh: '白毛浮绿水，', py: 'Bái máo fú lǜ shuǐ,', en: 'Its white feathers float on the green water,', pic: 'p8_float', bg: 'day' },
+          { zh: '红掌拨清波。', py: 'hóng zhǎng bō qīng bō.', en: 'its red feet paddle the clear ripples.', pic: 'p8_feet', bg: 'day' }
+        ],
+        note: 'Tradition says Luo Binwang wrote this when he was about seven. Line 2 has two different words that sound alike: 项 xiàng (the neck) and 向 xiàng (towards). Next: the word cards for 毛 红 向 and 鹅 (to read). 白 (Chapter 5), 天 (Chapter 4) and 水 (Chapter 2) are old friends.'
+      },
+      rhyme: {
+        id: 'r8', title: { zh: '湖边歌', py: 'Húbiān gē', en: 'The lake song' },
+        lines: [
+          { zh: '小鱼小鱼游游游，', py: 'Xiǎo yú xiǎo yú yóu yóu yóu,', en: 'Little fish, little fish, swim swim swim,', pic: 'lk_swim', bg: 'day' },
+          { zh: '小兔小兔跳跳跳，', py: 'xiǎo tù xiǎo tù tiào tiào tiào,', en: 'little rabbit, little rabbit, hop hop hop,', pic: 'lk_hop', bg: 'day' },
+          { zh: '小熊小熊爬爬爬，', py: 'xiǎo xióng xiǎo xióng pá pá pá,', en: 'little bear, little bear, climb climb climb,', pic: 'lk_climb', bg: 'day' },
+          { zh: '小鸟小鸟飞飞飞。', py: 'xiǎo niǎo xiǎo niǎo fēi fēi fēi.', en: 'little bird, little bird, fly fly fly.', pic: 'lk_flyaway', bg: 'day' },
+          { zh: '小蝌蚪，摇尾巴，', py: 'Xiǎo kēdǒu, yáo wěiba,', en: 'Little tadpole wiggles its tail,', pic: 'lk_tadpole', bg: 'day' },
+          { zh: '长大变成小青蛙，', py: 'zhǎng dà biàn chéng xiǎo qīngwā,', en: 'grows up and turns into a little frog,', pic: 'lk_become', bg: 'day' },
+          { zh: '跳进湖里扑通通，', py: 'tiào jìn hú li pūtōng tōng,', en: 'jumps into the lake, splash splash,', pic: 'lk_jumpin', bg: 'day' },
+          { zh: '呱呱呱呱回到家！', py: 'guā guā guā guā huí dào jiā!', en: 'ribbit ribbit, back home!', pic: 'lk_frog', bg: 'day' }
+        ],
+        questions: [
+          { q: { zh: '小熊做什么？', py: 'Xiǎo xióng zuò shénme?' }, options: ['pa', 'you', 'feizou'], answer: 'pa', lv: 1 },
+          { q: { zh: '小蝌蚪长大变成什么？', py: 'Xiǎo kēdǒu zhǎng dà biàn chéng shénme?' }, options: ['qingwa', 'kedou', 'heli'], answer: 'qingwa', lv: 1 },
+          { q: { zh: '小青蛙跳进了哪儿？', py: 'Xiǎo qīngwā tiào jìn le nǎr?' }, options: ['hu', 'shitou', 'yezi'], answer: 'hu', lv: 2 }
+        ]
+      },
+      words: [
+        { id: 'hu', zh: '湖', py: 'hú', en: 'lake', es: 'lago', pic: 'lk_lake', lv: 1, s: { zh: '我们的家在湖边。', py: 'Wǒmen de jiā zài húbiān.' } },
+        { id: 'you', zh: '游', py: 'yóu', en: 'to swim', es: 'nadar', pic: 'lk_swim', lv: 1, s: { zh: '小鱼在水里游来游去。', py: 'Xiǎo yú zài shuǐ li yóu lái yóu qù.' } },
+        { id: 'pa', zh: '爬', py: 'pá', en: 'to climb, to crawl', es: 'trepar', pic: 'lk_climb', lv: 1, s: { zh: '小黑熊爬上了树。', py: 'Xiǎo hēixióng pá shàng le shù.' } },
+        { id: 'tiaojin', zh: '跳进', py: 'tiào jìn', en: 'to jump into', es: 'saltar dentro', pic: 'lk_jumpin', lv: 1, s: { zh: '青蛙跳进水里。', py: 'Qīngwā tiào jìn shuǐ li.' } },
+        { id: 'feizou', zh: '飞走', py: 'fēi zǒu', en: 'to fly away', es: 'irse volando', pic: 'lk_flyaway', lv: 1, s: { zh: '小鸟飞走了。', py: 'Xiǎo niǎo fēi zǒu le.' } },
+        { id: 'weiba', zh: '尾巴', py: 'wěiba', en: 'tail', es: 'cola', pic: 'lk_tail', lv: 1, s: { zh: '河狸的尾巴又大又平。', py: 'Hélí de wěiba yòu dà yòu píng.' } },
+        { id: 'chibang', zh: '翅膀', py: 'chìbǎng', en: 'wings', es: 'alas', pic: 'lk_wings', lv: 1, s: { zh: '大白鹅拍拍翅膀。', py: 'Dà bái é pāipai chìbǎng.' } },
+        { id: 'yumao', zh: '羽毛', py: 'yǔmáo', en: 'feathers', es: 'plumas', pic: 'lk_feather', lv: 1, s: { zh: '鹅的羽毛白白的。', py: 'É de yǔmáo báibái de.' } },
+        { id: 'biancheng', zh: '变成', py: 'biàn chéng', en: 'to turn into', es: 'convertirse en', pic: 'lk_become', lv: 1, s: { zh: '小蝌蚪变成了小青蛙。', py: 'Xiǎo kēdǒu biàn chéng le xiǎo qīngwā.' } },
+        { id: 'qingwa', zh: '青蛙', py: 'qīngwā', en: 'frog', es: 'rana', pic: 'lk_frog', lv: 1, s: { zh: '青蛙呱呱叫。', py: 'Qīngwā guāguā jiào.' } },
+        { id: 'kedou', zh: '蝌蚪', py: 'kēdǒu', en: 'tadpole', es: 'renacuajo', pic: 'lk_tadpole', lv: 1, s: { zh: '湖里有一群小蝌蚪。', py: 'Hú li yǒu yì qún xiǎo kēdǒu.' } },
+        { id: 'zhengzai', zh: '正在', py: 'zhèngzài', en: 'right now (in the middle of doing)', es: 'estar (haciendo)', pic: 'lk_busy', lv: 1, s: { zh: '河狸正在搭房子。', py: 'Hélí zhèngzài dā fángzi.' } },
+        { id: 'dongmian', zh: '冬眠', py: 'dōngmián', en: 'to sleep all winter', es: 'hibernar', pic: 'lk_hibernate', lv: 2, s: { zh: '冬天，熊在冬眠。', py: 'Dōngtiān, xióng zài dōngmián.' } },
+        { id: 'heli', zh: '河狸', py: 'hélí', en: 'beaver', es: 'castor', pic: 'lk_beaver', lv: 2, s: { zh: '河狸会用树枝搭房子。', py: 'Hélí huì yòng shùzhī dā fángzi.' } },
+        { id: 'yiqun', zh: '一群', py: 'yì qún', en: 'a group, a flock', es: 'un grupo', pic: 'lk_flock', lv: 2, s: { zh: '一群鸭子在湖里游泳。', py: 'Yì qún yāzi zài hú li yóuyǒng.' } },
+        { id: 'fu', zh: '浮', py: 'fú', en: 'to float', es: 'flotar', pic: 'lk_float', lv: 2, s: { zh: '叶子浮在水上。', py: 'Yèzi fú zài shuǐ shang.' } },
+        { id: 'chen', zh: '沉', py: 'chén', en: 'to sink', es: 'hundirse', pic: 'lk_sink', lv: 2, s: { zh: '石头沉下去了。', py: 'Shítou chén xiàqu le.' } },
+        { id: 'duo', zh: '躲', py: 'duǒ', en: 'to hide', es: 'esconderse', pic: 'lk_hide', lv: 2, s: { zh: '乌龟把头躲进壳里。', py: 'Wūguī bǎ tóu duǒ jìn ké li.' } },
+        { id: 'shitou', zh: '石头', py: 'shítou', en: 'stone, rock', es: 'piedra', pic: 'lk_stone', lv: 2, s: { zh: '乌龟在石头上晒太阳。', py: 'Wūguī zài shítou shang shài tàiyáng.' } },
+        { id: 'yezi', zh: '叶子', py: 'yèzi', en: 'leaf', es: 'hoja', pic: 'lk_leaf', lv: 2, s: { zh: '秋天，叶子变红了。', py: 'Qiūtiān, yèzi biàn hóng le.' } }
+      ],
+      tonePairs: [
+        { a: { zh: '湖', py: 'hú', tone: 2, pic: 'lk_lake', en: 'lake' }, b: { zh: '虎', py: 'hǔ', tone: 3, pic: 'tn_tiger', en: 'tiger' } },
+        { a: { zh: '爬', py: 'pá', tone: 2, pic: 'lk_climb', en: 'to climb' }, b: { zh: '怕', py: 'pà', tone: 4, pic: 'f_haipa', en: 'to be afraid' } },
+        { a: { zh: '游', py: 'yóu', tone: 2, pic: 'lk_swim', en: 'to swim' }, b: { zh: '有', py: 'yǒu', tone: 3, pic: 'h_有', en: 'to have' } },
+        { a: { zh: '鹅', py: 'é', tone: 2, pic: 'p8_goose', en: 'goose' }, b: { zh: '饿', py: 'è', tone: 4, pic: 'tn_hungry', en: 'hungry' } }
+      ],
+      toneSets: {
+        wa: { py: ['wā', 'wá', 'wǎ', 'wà'], zh: ['蛙', '娃', '瓦', '袜'], en: ['frog', 'doll, baby', 'roof tile', 'sock'] }
+      },
+      chars: [
+        { ch: '毛', py: 'máo', en: 'feathers; fur, hair', es: 'pelo, plumas', real: false, poem: true, easy: true, word: { zh: '毛衣', py: 'máoyī', en: 'jumper (sweater)' } },
+        { ch: '红', py: 'hóng', en: 'red', es: 'rojo', real: false, poem: true, parts: '纟 (silk: the meaning) + 工 gōng (the sound)', word: { zh: '红色', py: 'hóngsè', en: 'red (colour)' } },
+        { ch: '向', py: 'xiàng', en: 'towards', es: 'hacia', real: false, poem: true, word: { zh: '向日葵', py: 'xiàngrìkuí', en: 'sunflower' } },
+        { ch: '鹅', py: 'é', en: 'goose', es: 'ganso', real: false, poem: true, read: true, parts: '我 wǒ (the sound) + 鸟 (bird: the meaning)', word: { zh: '大白鹅', py: 'dà bái é', en: 'big white goose' } },
+        { ch: '羽', py: 'yǔ', en: 'feather', es: 'pluma', real: true, parts: 'Two feathers (or two wings) side by side', word: { zh: '羽毛', py: 'yǔmáo', en: 'feathers' } },
+        { ch: '鱼', py: 'yú', en: 'fish', es: 'pez', real: true, parts: 'A fish: head on top, body, tail at the bottom', word: { zh: '金鱼', py: 'jīnyú', en: 'goldfish' } },
+        { ch: '虫', py: 'chóng', en: 'bug, small creature', es: 'bicho', real: false, parts: 'On the left it means "small creature": 蝌蚪 (tadpole), 蛙 (frog), 蚂蚁 (ant)', word: { zh: '虫子', py: 'chóngzi', en: 'bug' } },
+        { ch: '草', py: 'cǎo', en: 'grass', es: 'hierba', real: false, parts: '艹 (plants: the meaning) + 早 zǎo (the sound, from Chapter 7)', word: { zh: '草地', py: 'cǎodì', en: 'meadow, lawn' } },
+        { ch: '石', py: 'shí', en: 'stone', es: 'piedra', real: true, parts: 'A rock 口 at the foot of a cliff 厂', word: { zh: '石头', py: 'shítou', en: 'stone' } },
+        { ch: '青', py: 'qīng', en: 'green-blue', es: 'verde azulado', real: false, older: true, word: { zh: '青蛙', py: 'qīngwā', en: 'frog' } },
+        { ch: '叶', py: 'yè', en: 'leaf', es: 'hoja', real: false, older: true, word: { zh: '叶子', py: 'yèzi', en: 'leaf' } }
+      ],
+      stories: [
+        {
+          id: 's15', title: { zh: '小蝌蚪找妈妈', py: 'Xiǎo kēdǒu zhǎo māma', en: 'The little tadpoles look for their mum' },
+          pages: [
+            { zh: '春天，湖里有一群小蝌蚪。它们有大大的头、长长的尾巴，在水里游来游去。', py: 'Chūntiān, hú li yǒu yì qún xiǎo kēdǒu. Tāmen yǒu dàdà de tóu, chángcháng de wěiba, zài shuǐ li yóu lái yóu qù.', en: 'In spring there is a group of little tadpoles in the lake. They have big heads and long tails, and they swim all around.', pic: 's15_1', bg: 'day', y: { zh: '小蝌蚪在湖里游，尾巴长长的。', py: 'Xiǎo kēdǒu zài hú li yóu, wěiba chángcháng de.', en: 'Little tadpoles swim in the lake. Their tails are long.' } },
+            { zh: '小蝌蚪看见一只大白鹅：“你是我们的妈妈吗？”大白鹅说：“不是。你们看，我有白白的羽毛。”', py: 'Xiǎo kēdǒu kànjiàn yì zhī dà bái é: “Nǐ shì wǒmen de māma ma?” Dà bái é shuō: “Bú shì. Nǐmen kàn, wǒ yǒu báibái de yǔmáo.”', en: 'The tadpoles see a big white goose: "Are you our mum?" The goose says: "No. Look, I have white feathers."', pic: 's15_2', bg: 'day', y: { zh: '大白鹅说：“我不是你们的妈妈。我有白羽毛。”', py: 'Dà bái é shuō: “Wǒ bú shì nǐmen de māma. Wǒ yǒu bái yǔmáo.”', en: 'The big white goose says: "I\'m not your mum. I have white feathers."' } },
+            { zh: '它们游啊游，看见乌龟慢慢。慢慢说：“我不是你们的妈妈。我有硬硬的壳，走路慢慢的。”', py: 'Tāmen yóu a yóu, kànjiàn wūguī Mànman. Mànman shuō: “Wǒ bú shì nǐmen de māma. Wǒ yǒu yìngyìng de ké, zǒu lù mànmàn de.”', en: 'They swim and swim and see Manman the turtle. Manman says: "I\'m not your mum. I have a hard shell and I walk slowly."', pic: 's15_3', bg: 'day', y: { zh: '乌龟慢慢说：“我也不是。我走得很慢。”', py: 'Wūguī Mànman shuō: “Wǒ yě bú shì. Wǒ zǒu de hěn màn.”', en: 'Manman the turtle says: "Not me either. I walk very slowly."' } },
+            { zh: '湖边有一只小兔子和一只小鹿。它们说：“我们也不是。我们不会游泳！”', py: 'Húbiān yǒu yì zhī xiǎo tùzi hé yì zhī xiǎo lù. Tāmen shuō: “Wǒmen yě bú shì. Wǒmen bú huì yóuyǒng!”', en: 'By the lake there are a little rabbit and a little deer. They say: "We\'re not either. We can\'t swim!"', pic: 's15_4', bg: 'day', y: { zh: '小兔子和小鹿说：“我们不会游泳！”', py: 'Xiǎo tùzi hé xiǎo lù shuō: “Wǒmen bú huì yóuyǒng!”', en: 'The rabbit and the deer say: "We can\'t swim!"' } },
+            { zh: '河狸正在搭房子。它说：“你们的妈妈有四条腿，有大大的嘴巴，会跳，也会游。”', py: 'Hélí zhèngzài dā fángzi. Tā shuō: “Nǐmen de māma yǒu sì tiáo tuǐ, yǒu dàdà de zuǐba, huì tiào, yě huì yóu.”', en: 'The beaver is building its house. It says: "Your mum has four legs and a big mouth. She can jump, and she can swim."', pic: 's15_5', bg: 'day', y: { zh: '河狸说：“你们的妈妈会跳，也会游。”', py: 'Hélí shuō: “Nǐmen de māma huì tiào, yě huì yóu.”', en: 'The beaver says: "Your mum can jump, and she can swim."' } },
+            { zh: '树上的小黑熊说：“看，你们长出腿来了！尾巴也变短了！”', py: 'Shù shang de xiǎo hēixióng shuō: “Kàn, nǐmen zhǎng chū tuǐ lái le! Wěiba yě biàn duǎn le!”', en: 'The little black bear up in the tree says: "Look, you\'ve grown legs! And your tails are getting shorter!"', pic: 's15_6', bg: 'day', y: { zh: '小熊说：“看，尾巴变短了！”', py: 'Xiǎo xióng shuō: “Kàn, wěiba biàn duǎn le!”', en: 'The little bear says: "Look, your tails are getting shorter!"' } },
+            { zh: '“扑通”一声，一只青蛙跳进水里：“呱呱，孩子们，我是你们的妈妈！”', py: '“Pūtōng” yì shēng, yì zhī qīngwā tiào jìn shuǐ li: “Guāguā, háizimen, wǒ shì nǐmen de māma!”', en: 'Splash! A frog jumps into the water: "Ribbit, children, I\'m your mum!"', pic: 's15_7', bg: 'day', y: { zh: '青蛙跳进水里：“我是你们的妈妈！”', py: 'Qīngwā tiào jìn shuǐ li: “Wǒ shì nǐmen de māma!”', en: 'A frog jumps into the water: "I\'m your mum!"' } },
+            { zh: '小蝌蚪变成了小青蛙。它们和妈妈一起跳到大叶子上：“呱呱呱！”', py: 'Xiǎo kēdǒu biàn chéng le xiǎo qīngwā. Tāmen hé māma yìqǐ tiào dào dà yèzi shang: “Guā guā guā!”', en: 'The tadpoles turn into little frogs. They jump onto a big leaf with their mum: "Ribbit ribbit!"', pic: 's15_8', bg: 'day', y: { zh: '小蝌蚪变成了小青蛙！', py: 'Xiǎo kēdǒu biàn chéng le xiǎo qīngwā!', en: 'The tadpoles turn into little frogs!' } }
+          ],
+          questions: [
+            { q: { zh: '小蝌蚪的尾巴怎么样？', py: 'Xiǎo kēdǒu de wěiba zěnmeyàng?' }, options: ['chang', 'duan', 'pang'], answer: 'chang', lv: 1 },
+            { q: { zh: '小蝌蚪在水里做什么？', py: 'Xiǎo kēdǒu zài shuǐ li zuò shénme?' }, options: ['you', 'pa', 'feizou'], answer: 'you', lv: 1 },
+            { q: { zh: '大白鹅有白白的什么？', py: 'Dà bái é yǒu báibái de shénme?' }, options: ['yumao', 'weiba', 'shitou'], answer: 'yumao', lv: 1 },
+            { q: { zh: '谁跳进了水里？', py: 'Shéi tiào jìn le shuǐ li?' }, options: ['qingwa', 'heli', 'kedou'], answer: 'qingwa', lv: 2 },
+            { q: { zh: '后来，小蝌蚪的尾巴怎么样了？', py: 'Hòulái, xiǎo kēdǒu de wěiba zěnmeyàng le?' }, options: ['duan', 'chang', 'pang'], answer: 'duan', lv: 2 }
+          ]
+        },
+        {
+          id: 's16', title: { zh: '湖边的一年', py: 'Húbiān de yì nián', en: 'A year at the lake' },
+          pages: [
+            { zh: '我们来到湖边的家。看，动物们正在做什么？', py: 'Wǒmen lái dào húbiān de jiā. Kàn, dòngwùmen zhèngzài zuò shénme?', en: 'We arrive at the lake house. Look, what are the animals doing?', pic: 's16_1', bg: 'day', y: { zh: '看，动物们正在做什么？', py: 'Kàn, dòngwùmen zhèngzài zuò shénme?', en: 'Look, what are the animals doing?' } },
+            { zh: '小鱼正在水里游来游去。一群鸭子也在游泳。', py: 'Xiǎo yú zhèngzài shuǐ li yóu lái yóu qù. Yì qún yāzi yě zài yóuyǒng.', en: 'Little fish are swimming all around in the water. A group of ducks is swimming too.', pic: 's16_2', bg: 'day', y: { zh: '小鱼正在水里游。', py: 'Xiǎo yú zhèngzài shuǐ li yóu.', en: 'Little fish are swimming in the water.' } },
+            { zh: '河狸正在用树枝搭房子。它的尾巴又大又平。', py: 'Hélí zhèngzài yòng shùzhī dā fángzi. Tā de wěiba yòu dà yòu píng.', en: 'The beaver is building its house with sticks. Its tail is big and flat.', pic: 's16_3', bg: 'day', y: { zh: '河狸正在搭房子。', py: 'Hélí zhèngzài dā fángzi.', en: 'The beaver is building its house.' } },
+            { zh: '慢慢正在石头上晒太阳。我们一走过去，它就把头躲进壳里了。', py: 'Mànman zhèngzài shítou shang shài tàiyáng. Wǒmen yì zǒu guòqu, tā jiù bǎ tóu duǒ jìn ké li le.', en: 'Manman is sunbathing on a rock. As soon as we walk over, it hides its head in its shell.', pic: 's16_4', bg: 'day', y: { zh: '慢慢在石头上。它把头躲进壳里。', py: 'Mànman zài shítou shang. Tā bǎ tóu duǒ jìn ké li.', en: 'Manman is on a rock. It hides its head in its shell.' } },
+            { zh: '小兔子在草地上跳来跳去。小鹿跑得很快。', py: 'Xiǎo tùzi zài cǎodì shang tiào lái tiào qù. Xiǎo lù pǎo de hěn kuài.', en: 'The little rabbit hops all over the meadow. The little deer runs very fast.', pic: 's16_5', bg: 'day', y: { zh: '小兔子跳，小鹿跑。', py: 'Xiǎo tùzi tiào, xiǎo lù pǎo.', en: 'The rabbit hops, the deer runs.' } },
+            { zh: '秋天，叶子变红了。小黑熊爬上树，正在吃果子。', py: 'Qiūtiān, yèzi biàn hóng le. Xiǎo hēixióng pá shàng shù, zhèngzài chī guǒzi.', en: 'In autumn the leaves turn red. The little black bear climbs a tree and eats berries.', pic: 's16_6', bg: 'day', y: { zh: '秋天，叶子红了。小熊爬上树。', py: 'Qiūtiān, yèzi hóng le. Xiǎo xióng pá shàng shù.', en: 'In autumn the leaves turn red. The little bear climbs a tree.' } },
+            { zh: '冬天，湖水变成了冰。小黑熊在哪儿？它正在冬眠，要睡一个冬天！', py: 'Dōngtiān, húshuǐ biàn chéng le bīng. Xiǎo hēixióng zài nǎr? Tā zhèngzài dōngmián, yào shuì yí ge dōngtiān!', en: 'In winter the lake turns to ice. Where is the little black bear? It is hibernating: it will sleep all winter!', pic: 's16_7', bg: 'night', y: { zh: '冬天，小熊在冬眠。', py: 'Dōngtiān, xiǎo xióng zài dōngmián.', en: 'In winter the little bear is hibernating.' } }
+          ],
+          questions: [
+            { q: { zh: '小鱼在水里做什么？', py: 'Xiǎo yú zài shuǐ li zuò shénme?' }, options: ['you', 'pa', 'duo'], answer: 'you', lv: 1 },
+            { q: { zh: '秋天，什么变红了？', py: 'Qiūtiān, shénme biàn hóng le?' }, options: ['yezi', 'shitou', 'yumao'], answer: 'yezi', lv: 1 },
+            { q: { zh: '慢慢在哪儿晒太阳？', py: 'Mànman zài nǎr shài tàiyáng?' }, options: ['shitou', 'yezi', 'hu'], answer: 'shitou', lv: 2 },
+            { q: { zh: '我们走过去，慢慢做什么了？', py: 'Wǒmen zǒu guòqu, Mànman zuò shénme le?' }, options: ['duo', 'pa', 'tiaojin'], answer: 'duo', lv: 2 },
+            { q: { zh: '冬天，小黑熊在做什么？', py: 'Dōngtiān, xiǎo hēixióng zài zuò shénme?' }, options: ['dongmian', 'you', 'feizou'], answer: 'dongmian', lv: 2 }
+          ]
+        }
+      ],
+      retell: { story: 's15', groups: [[0, 1], [2, 3], [4, 5], [6, 7]], prompt: { zh: '看图说一说：小蝌蚪遇到了谁？', py: 'Kàn tú shuō yi shuō: xiǎo kēdǒu yù dào le shéi?', en: 'Look at the picture and tell: who did the tadpoles meet?' } },
+      newStory: {
+        id: 'n8', title: { zh: '浮还是沉？', py: 'Fú háishi chén?', en: 'Float or sink?' },
+        pages: [
+          { zh: '乐乐和爸爸来到湖边。湖水很清。', py: 'Lèle hé bàba lái dào húbiān. Húshuǐ hěn qīng.', en: 'Lele and his dad come to the lake. The water is very clear.', pic: 'n8_1', bg: 'day' },
+          { zh: '乐乐把一片叶子放在水上。叶子浮在水上。', py: 'Lèle bǎ yí piàn yèzi fàng zài shuǐ shang. Yèzi fú zài shuǐ shang.', en: 'Lele puts a leaf on the water. The leaf floats.', pic: 'n8_2', bg: 'day' },
+          { zh: '他又把一块小石头放进水里。“咚！”石头沉下去了。', py: 'Tā yòu bǎ yí kuài xiǎo shítou fàng jìn shuǐ li. “Dōng!” Shítou chén xiàqu le.', en: 'Then he puts a small stone into the water. Plop! The stone sinks.', pic: 'n8_3', bg: 'day' },
+          { zh: '一只小青蛙从石头旁边跳出来：“呱！”乐乐吓了一跳。', py: 'Yì zhī xiǎo qīngwā cóng shítou pángbiān tiào chūlai: “Guā!” Lèle xià le yí tiào.', en: 'A little frog jumps out from beside the rock: "Ribbit!" Lele gets a fright.', pic: 'n8_4', bg: 'day' },
+          { zh: '小青蛙跳进水里，游走了。乐乐笑着说：“再见，小青蛙！”', py: 'Xiǎo qīngwā tiào jìn shuǐ li, yóu zǒu le. Lèle xiào zhe shuō: “Zàijiàn, xiǎo qīngwā!”', en: 'The little frog jumps into the water and swims away. Lele laughs: "Bye, little frog!"', pic: 'n8_5', bg: 'day' }
+        ],
+        questions: [
+          { q: { zh: '叶子放在水上，怎么样？', py: 'Yèzi fàng zài shuǐ shang, zěnmeyàng?' }, options: ['fu', 'chen', 'duo'], answer: 'fu', lv: 1 },
+          { q: { zh: '石头放进水里，怎么样了？', py: 'Shítou fàng jìn shuǐ li, zěnmeyàng le?' }, options: ['chen', 'fu', 'feizou'], answer: 'chen', lv: 1 },
+          { q: { zh: '谁从石头旁边跳出来？', py: 'Shéi cóng shítou pángbiān tiào chūlai?' }, options: ['qingwa', 'heli', 'kedou'], answer: 'qingwa', lv: 1 },
+          { q: { zh: '最后，小青蛙做什么了？', py: 'Zuìhòu, xiǎo qīngwā zuò shénme le?' }, options: ['tiaojin', 'pa', 'feizou'], answer: 'tiaojin', lv: 2 }
+        ]
+      },
+      dialogues: [
+        { id: 'd36', lv: 1, q: { zh: '你在湖边看见过什么动物？', py: 'Nǐ zài húbiān kànjiàn guo shénme dòngwù?' }, a: { zh: '我看见过大白鹅、乌龟和小鹿。', py: 'Wǒ kànjiàn guo dà bái é, wūguī hé xiǎo lù.' }, pic: 's16_1' },
+        { id: 'd37', lv: 2, q: { zh: '小蝌蚪怎么变成青蛙？', py: 'Xiǎo kēdǒu zěnme biàn chéng qīngwā?' }, a: { zh: '先长出腿来，然后尾巴变短，最后变成青蛙。', py: 'Xiān zhǎng chū tuǐ lái, ránhòu wěiba biàn duǎn, zuìhòu biàn chéng qīngwā.' }, pic: 'lk_become' },
+        { id: 'd38', lv: 2, q: { zh: '熊冬天为什么睡觉？', py: 'Xióng dōngtiān wèishénme shuìjiào?' }, a: { zh: '因为冬天很冷，没有东西吃，所以熊要冬眠。', py: 'Yīnwèi dōngtiān hěn lěng, méiyǒu dōngxi chī, suǒyǐ xióng yào dōngmián.' }, pic: 'lk_hibernate' },
+        { id: 'd39', lv: 1, q: { zh: '你最喜欢什么动物？为什么？', py: 'Nǐ zuì xǐhuan shénme dòngwù? Wèishénme?' }, a: { zh: '我最喜欢河狸，因为它会搭房子。', py: 'Wǒ zuì xǐhuan hélí, yīnwèi tā huì dā fángzi.' }, pic: 'lk_beaver' },
+        { id: 'd40', lv: 1, q: { zh: '石头放进水里，会浮还是会沉？', py: 'Shítou fàng jìn shuǐ li, huì fú háishi huì chén?' }, a: { zh: '石头会沉下去。', py: 'Shítou huì chén xiàqu.' }, pic: 'lk_sink' }
+      ],
+      depth: [
+        { id: 'o16', kind: 'opp', en: 'to float', q: { zh: '“浮”的反义词是什么？', py: '“Fú” de fǎnyìcí shì shénme?' }, pic: 'lk_float', options: [{ zh: '沉', py: 'chén', en: 'to sink', pic: 'lk_sink' }, { zh: '游', py: 'yóu', en: 'to swim', pic: 'lk_swim' }, { zh: '爬', py: 'pá', en: 'to climb', pic: 'lk_climb' }], answer: '沉' },
+        { id: 'c7', kind: 'cmp', show: '爬', hintEn: '爬 = climb or crawl (the bear goes up the tree); 跳 = jump (the rabbit hops). Tap the climbing one.', q: { zh: '哪个是“爬”？', py: 'Nǎge shì “pá”?' }, options: [{ zh: '爬', py: 'pá', en: 'to climb', pic: 'lk_climb' }, { zh: '跳', py: 'tiào', en: 'to jump', pic: 'lk_hop' }], answer: '爬' },
+        { id: 'c8', kind: 'cmp', show: '飞走了', hintEn: '游走了 = swam away (in the water); 飞走了 = flew away (in the sky). Tap the one that flew away.', q: { zh: '哪个是“飞走了”？', py: 'Nǎge shì “fēi zǒu le”?' }, options: [{ zh: '飞走了', py: 'fēi zǒu le', en: 'flew away', pic: 'lk_flyaway' }, { zh: '游走了', py: 'yóu zǒu le', en: 'swam away', pic: 'lk_swimaway' }], answer: '飞走了' },
+        { id: 'm11', kind: 'mw', q: { zh: '一什么鹅？哪个对？', py: 'Yì shénme é? Nǎge duì?' }, pic: 'p8_goose', options: [{ zh: '一只鹅', py: 'yì zhī é', en: 'a goose' }, { zh: '一本鹅', py: 'yì běn é', en: '(wrong word)' }, { zh: '一张鹅', py: 'yì zhāng é', en: '(wrong word)' }], answer: '一只鹅' },
+        { id: 'm12', kind: 'mw', q: { zh: '一什么鱼？哪个对？', py: 'Yì shénme yú? Nǎge duì?' }, pic: 'lk_fish', options: [{ zh: '一条鱼', py: 'yì tiáo yú', en: 'a fish' }, { zh: '一本鱼', py: 'yì běn yú', en: '(wrong word)' }, { zh: '一辆鱼', py: 'yí liàng yú', en: '(wrong word)' }], answer: '一条鱼' },
+        { id: 'm13', kind: 'mw', q: { zh: '一什么鸭子？哪个对？', py: 'Yì shénme yāzi? Nǎge duì?' }, pic: 'lk_flock', options: [{ zh: '一群鸭子', py: 'yì qún yāzi', en: 'a group of ducks' }, { zh: '一本鸭子', py: 'yì běn yāzi', en: '(wrong word)' }, { zh: '一辆鸭子', py: 'yí liàng yāzi', en: '(wrong word)' }], answer: '一群鸭子' },
+        { id: 'm14', kind: 'mw', q: { zh: '一什么叶子？哪个对？', py: 'Yì shénme yèzi? Nǎge duì?' }, pic: 'lk_leaf', options: [{ zh: '一片叶子', py: 'yí piàn yèzi', en: 'a leaf' }, { zh: '一辆叶子', py: 'yí liàng yèzi', en: '(wrong word)' }, { zh: '一本叶子', py: 'yì běn yèzi', en: '(wrong word)' }], answer: '一片叶子' },
+        { id: 'f5', kind: 'fam', root: '鱼', rootEn: 'fish', q: { zh: '哪个是“钓鱼”？', py: 'Nǎge shì “diàoyú”?' }, options: [{ zh: '钓鱼', py: 'diàoyú', en: 'to go fishing', pic: 'lk_fishing' }, { zh: '金鱼', py: 'jīnyú', en: 'goldfish', pic: 'lk_goldfish' }, { zh: '鲸鱼', py: 'jīngyú', en: 'whale', pic: 'lk_whale' }], answer: '钓鱼' }
+      ],
+      actions: [
+        { id: 'swim8', zh: '像小鱼一样游', py: 'xiàng xiǎo yú yíyàng yóu', en: 'swim like a little fish', pic: 'lk_swim', lv: 1, move: 'sway' },
+        { id: 'hop8', zh: '像小兔子一样跳', py: 'xiàng xiǎo tùzi yíyàng tiào', en: 'hop like a little rabbit', pic: 'lk_hop', lv: 1, move: 'jump' },
+        { id: 'climb8', zh: '像小熊一样爬', py: 'xiàng xiǎo xióng yíyàng pá', en: 'climb like a little bear', pic: 'lk_climb', lv: 1, move: 'run' },
+        { id: 'goose8', zh: '像大白鹅一样拍拍翅膀', py: 'xiàng dà bái é yíyàng pāipai chìbǎng', en: 'flap your wings like the big white goose', pic: 'lk_wings', lv: 1, move: 'sway' },
+        { id: 'slow8', zh: '像乌龟一样慢慢走', py: 'xiàng wūguī yíyàng mànmàn zǒu', en: 'walk slowly like a turtle', pic: 'act_slow', lv: 1, move: 'still' },
+        { id: 'frog8', zh: '像青蛙一样跳，呱呱！', py: 'xiàng qīngwā yíyàng tiào, guāguā!', en: 'jump like a frog: ribbit!', pic: 'lk_frog', lv: 1, move: 'jump' },
+        { id: 'bear8', zh: '像小熊一样冬眠', py: 'xiàng xiǎo xióng yíyàng dōngmián', en: 'sleep all winter like a little bear', pic: 'lk_hibernate', lv: 1, move: 'still' }
+      ],
+      orderPool: ['you', 'pa', 'tiaojin', 'feizou', 'duo'],
+      lookalike: [['fu', 'chen', 'yezi', 'shitou'], ['qingwa', 'kedou', 'biancheng', 'tiaojin'], ['you', 'yiqun'], ['pa', 'dongmian'], ['yumao', 'chibang', 'feizou']]
     }
   ]
 };
 // English meanings of the speaking questions and model answers, shown to the parent (Speak activity)
 (function () {
-  const EN = {"d1": ["What time do you get up in the morning?", "I get up at seven in the morning."], "d2": ["Do you brush your teeth first or wash your face first?", "I brush my teeth first, then wash my face."], "d3": ["Who is in your family?", "Dad, Mum, my little brother and me.", "Dad, Mum, my big sister and me."], "d4": ["Where does your grandma (mum's mum) live?", "My grandma lives in Spain."], "d5": ["What do you do before bed at night?", "First I have a bath, then I brush my teeth, then I go to sleep."], "d6": ["How do you travel to Spain?", "I go to Spain by plane."], "d7": ["Who do you miss?", "I miss Grandpa and Grandma."], "d8": ["Is it cold in Spain?", "Spain is very cold."], "d9": ["What do you eat at New Year?", "I eat twelve grapes."], "d10": ["Happy New Year!", "Happy New Year!"], "d11": ["What do you like to play at break time?", "I like playing on the slide."], "d12": ["Can I play with you?", "Yes! Let's play together."], "d13": ["Why are you raising your hand?", "Because I want to answer the question."], "d14": ["What are the rules for the slide?", "Everyone lines up and takes turns."], "d15": ["You lost. What now?", "That's OK, next time!"], "d16": ["How are you feeling today?", "I'm very happy today!"], "d17": ["When do you get angry?", "When my little brother takes my things, I get angry.", "When my big sister takes my things, I get angry."], "d18": ["Why are you sad?", "Because my castle fell down, I'm sad."], "d19": ["Your friend is crying. What do you do?", "I go and comfort him and give him a hug."], "d20": ["What are you scared of?", "I'm a bit scared of thunder."], "d21": ["How do you get to school?", "I go to school by subway."], "d22": ["If you get lost, what do you do?", "If I get lost, I stand still and ask a police officer for help."], "d23": ["How do we get from our home to the park?", "Out of the door, turn right, go straight on, cross the street and we're there."], "d24": ["Excuse me, where is the museum?", "The museum is across from the park."], "d25": ["Apples are three dollars each. Is that expensive?", "Too expensive! Make it a bit cheaper!"], "d26": ["Who is the tallest in your family?", "Dad is the tallest. He's a little taller than Mum."], "d27": ["Who do you think took the hat? Why?", "I think it was the little brother, because the footprint is small."], "d28": ["What are you wearing on your head today? What clothes are you wearing?", "I'm wearing a hat and red clothes."], "d29": ["Guess who I am: I'm chubby and I like eating bamboo.", "You're a panda!"], "d30": ["Is your home far from school?", "Not far, it's close: a ten-minute walk."]};
+  const EN = {"d1": ["What time do you get up in the morning?", "I get up at seven in the morning."], "d2": ["Do you brush your teeth first or wash your face first?", "I brush my teeth first, then wash my face."], "d3": ["Who is in your family?", "Dad, Mum, my little brother and me.", "Dad, Mum, my big sister and me."], "d4": ["Where does your grandma (mum's mum) live?", "My grandma lives in Spain."], "d5": ["What do you do before bed at night?", "First I have a bath, then I brush my teeth, then I go to sleep."], "d6": ["How do you travel to Spain?", "I go to Spain by plane."], "d7": ["Who do you miss?", "I miss Grandpa and Grandma."], "d8": ["Is it cold in Spain?", "Spain is very cold."], "d9": ["What do you eat at New Year?", "I eat twelve grapes."], "d10": ["Happy New Year!", "Happy New Year!"], "d11": ["What do you like to play at break time?", "I like playing on the slide."], "d12": ["Can I play with you?", "Yes! Let's play together."], "d13": ["Why are you raising your hand?", "Because I want to answer the question."], "d14": ["What are the rules for the slide?", "Everyone lines up and takes turns."], "d15": ["You lost. What now?", "That's OK, next time!"], "d16": ["How are you feeling today?", "I'm very happy today!"], "d17": ["When do you get angry?", "When my little brother takes my things, I get angry.", "When my big sister takes my things, I get angry."], "d18": ["Why are you sad?", "Because my castle fell down, I'm sad."], "d19": ["Your friend is crying. What do you do?", "I go and comfort him and give him a hug."], "d20": ["What are you scared of?", "I'm a bit scared of thunder."], "d21": ["How do you get to school?", "I go to school by subway."], "d22": ["If you get lost, what do you do?", "If I get lost, I stand still and ask a police officer for help."], "d23": ["How do we get from our home to the park?", "Out of the door, turn right, go straight on, cross the street and we're there."], "d24": ["Excuse me, where is the museum?", "The museum is across from the park."], "d25": ["Apples are three dollars each. Is that expensive?", "Too expensive! Make it a bit cheaper!"], "d26": ["Who is the tallest in your family?", "Dad is the tallest. He's a little taller than Mum."], "d27": ["Who do you think took the hat? Why?", "I think it was the little brother, because the footprint is small."], "d28": ["What are you wearing on your head today? What clothes are you wearing?", "I'm wearing a hat and red clothes."], "d29": ["Guess who I am: I'm chubby and I like eating bamboo.", "You're a panda!"], "d30": ["Is your home far from school?", "Not far, it's close: a ten-minute walk."], "d31": ["Do you like sweet food or salty food?", "I like sweet food."], "d32": ["What can you make? How do you make it?", "I can make a yogurt cup: first yogurt, then fruit, and last a little honey."], "d33": ["If it's too salty, what do you do?", "If it's too salty, next time I put in less salt."], "d34": ["What do you do before cooking?", "Before cooking, first I wash my hands."], "d35": ["Why can't you touch the oven?", "Because the oven is very hot, so I have to be careful."], "d36": ["What animals have you seen by the lake?", "I've seen a big white goose, a turtle and a little deer."], "d37": ["How does a tadpole turn into a frog?", "First it grows legs, then its tail gets shorter, and last it turns into a frog."], "d38": ["Why do bears sleep in winter?", "Because winter is very cold and there is nothing to eat, so bears hibernate."], "d39": ["What is your favourite animal? Why?", "My favourite is the beaver, because it can build a house."], "d40": ["If you put a stone in the water, will it float or sink?", "A stone will sink."]};
+  // English for the comprehension questions (Level 2: shown when the parent taps EN)
+  const ENQ = {"出了站，往哪儿拐？": "Out of the station, which way do you turn?", "公园在哪儿？": "Where is the park?", "一直走，然后做什么？": "Go straight, and then what?", "豆豆他们要去哪儿？": "Where are Doudou and his family going?", "是谁叼走了地铁卡？": "Who grabbed the subway card?", "到了下一站，妈妈发现了什么？": "At the next stop, what did Mum realise?", "阿姨说先一直走，然后呢？": "The lady says go straight first. Then what?", "博物馆在公园的哪儿？": "Where is the museum, compared with the park?", "最后，咕咕站在什么上面？": "At the end, what is Gugu standing on?", "水果摊在哪儿？": "Where is the fruit stall?", "阿姨在做什么？": "What is the lady doing?", "三块钱一个，姐姐觉得怎么样？": "Three yuan each: what does his sister think?", "五块钱两个，是贵了还是便宜了？": "Two for five yuan: is that more expensive or cheaper?", "谁把地铁卡送回来了？": "Who brought the subway card back?", "乐乐和爸爸怎么去公园？": "How do Lele and his dad get to the park?", "他们从哪儿出来？": "Where do they come out?", "鸽子飞到乐乐头上，乐乐怎么了？": "A pigeon lands on Lele's head. What does Lele do?", "儿歌里，高的和什么不一样？": "In the rhyme, tall is different from what?", "小侦探在找什么？": "What is the little detective looking for?", "听什么，猜一猜？": "What do you listen to, to guess?", "豆豆的帽子怎么了？": "What happened to Doudou's hat?", "豆豆想当什么？": "What does Doudou want to be?", "羽毛是谁的？": "Whose feather is it?", "小脚印像谁的？": "Whose footprint does the small one look like?", "乐乐看了看豆豆，他怎么了？": "Lele looks at Doudou. What does he do?", "最后，帽子在哪儿？": "In the end, where is the hat?", "长颈鹿的脖子怎么样？": "What is the giraffe's neck like?", "小兔子的尾巴怎么样？": "What is the rabbit's tail like?", "熊猫胖还是瘦？": "Is the panda chubby or thin?", "大公鸡高还是矮？": "Is the rooster tall or short?", "豆豆听到了什么？": "What did Doudou hear?", "门旁边有什么？": "What is next to the door?", "原来是谁？": "Who was it?", "咕咕怎么了？": "What happened to Gugu?", "做饭以前，先要做什么？": "Before cooking, what do you do first?", "放进哪儿等一等？": "Where do you put it and wait?", "熟了，闻起来怎么样？": "When it's cooked, how does it smell?", "豆豆和姐姐跟妈妈一起做什么？": "What do Doudou and his sister do with Mum?", "姐姐用刀做什么？": "What does his sister do with the knife?", "豆豆在西兰花上加了什么？": "What did Doudou add to the broccoli?", "妈妈把鱼放进了哪儿？": "Where did Mum put the fish?", "二十分钟以后，鱼怎么样了？": "After twenty minutes, what is the fish like?", "妈妈为什么说“别碰”？": "Why does Mum say \"don't touch\"?", "吃完晚饭，豆豆想吃什么样的？": "After dinner, what kind of food does Doudou want?", "先放一层什么？": "What goes in first, as the first layer?", "豆豆加的不是蜂蜜，是什么？": "What Doudou added wasn't honey. What was it?", "姐姐尝了一口，觉得怎么样？": "His sister tastes it. What does she think?", "乐乐和爸爸一起做什么？": "What do Lele and his dad do together?", "爸爸先把苹果怎么样？": "What does Dad do to the apples first?", "乐乐在苹果上加了什么？": "What does Lele add to the apples?", "加了蜂蜜以后，怎么样？": "After adding honey, how is it?", "小熊做什么？": "What does the little bear do?", "小蝌蚪长大变成什么？": "What does the little tadpole turn into when it grows up?", "小青蛙跳进了哪儿？": "Where did the little frog jump into?", "小蝌蚪的尾巴怎么样？": "What are the tadpoles' tails like?", "小蝌蚪在水里做什么？": "What do the tadpoles do in the water?", "大白鹅有白白的什么？": "The big goose has white what?", "谁跳进了水里？": "Who jumped into the water?", "后来，小蝌蚪的尾巴怎么样了？": "Later, what happened to the tadpoles' tails?", "小鱼在水里做什么？": "What are the little fish doing in the water?", "秋天，什么变红了？": "In autumn, what turns red?", "慢慢在哪儿晒太阳？": "Where does Manman sunbathe?", "我们走过去，慢慢做什么了？": "When we walk over, what does Manman do?", "冬天，小黑熊在做什么？": "In winter, what is the little black bear doing?", "叶子放在水上，怎么样？": "What happens when the leaf is put on the water?", "石头放进水里，怎么样了？": "What happened when the stone went into the water?", "谁从石头旁边跳出来？": "Who jumps out from beside the rock?", "最后，小青蛙做什么了？": "In the end, what did the little frog do?"};
+  window.ACADEMY_CONTENT.modules.forEach(m => [m.rhyme, ...(m.stories || []), m.newStory].forEach(t => t && (t.questions || []).forEach(q => { if (ENQ[q.q.zh] && !q.q.en) q.q.en = ENQ[q.q.zh]; })));
   window.ACADEMY_CONTENT.modules.forEach(m => m.dialogues.forEach(d => { const e = EN[d.id]; if (!e) return; d.q.en = d.q.en || e[0]; d.a.en = d.a.en || e[1]; if (d.aYounger && e[2]) d.aYounger.en = d.aYounger.en || e[2]; }));
 })();

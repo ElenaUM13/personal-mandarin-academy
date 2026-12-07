@@ -34,14 +34,20 @@ const TONE_ES = { 妈: 'mamá', 麻: 'entumecido', 马: 'caballo', 骂: 'regaña
   包: 'bollo', 雹: 'granizo', 饱: 'lleno', 抱: 'abrazar', 猪: 'cerdo', 竹: 'bambú', 煮: 'cocer', 住: 'vivir', 鼻: 'nariz', 笔: 'lápiz', 币: 'moneda',
   抛: 'lanzar', 袍: 'túnica', 跑: 'correr', 泡: 'burbuja', 衣: 'ropa', 姨: 'tía', 椅: 'silla',
   哭: 'llorar', 裤: 'pantalones', 小: 'pequeño', 笑: 'reír', 心: 'corazón', 信: 'carta', 雷: 'trueno', 累: 'cansado',
-  买: 'comprar', 卖: 'vender', 左: 'izquierda', 坐: 'sentarse', 贵: 'caro', 鬼: 'fantasma', 七: 'siete', 骑: 'montar', 起: 'levantarse', 气: 'aire' };
+  买: 'comprar', 卖: 'vender', 左: 'izquierda', 坐: 'sentarse', 贵: 'caro', 鬼: 'fantasma', 七: 'siete', 骑: 'montar', 起: 'levantarse', 气: 'aire',
+  猜: 'adivinar', 才: 'solo entonces', 彩: 'de colores', 菜: 'verdura', 远: 'lejos', 圆: 'redondo', 短: 'corto', 断: 'roto', 胖: 'gordito', 旁: 'al lado',
+  切: 'cortar', 茄: 'berenjena', 天: 'cielo', 甜: 'dulce', 香: 'huele bien', 想: 'echar de menos, querer', 先: 'primero', 咸: 'salado', 险: 'peligroso', 线: 'hilo',
+  湖: 'lago', 虎: 'tigre', 爬: 'trepar', 怕: 'tener miedo', 游: 'nadar', 有: 'tener', 鹅: 'ganso', 饿: 'tener hambre', 蛙: 'rana', 娃: 'muñeca, bebé', 瓦: 'teja', 袜: 'calcetín' };
 // Picture for each tone-set word: a wrong tone card flips to show what its sound means. Rare words show the character.
 const TONE_PIC = { 妈: 'mom', 麻: 't_numb', 马: 'horse', 骂: 't_scold', 猫: 'cat', 毛: 't_fur', 帽: 'hat', 汤: 'soup', 糖: 'candy', 躺: 'lie', 烫: 't_hot',
   书: 'book', 熟: 't_ripe', 鼠: 't_mouse', 树: 'tree', 鱼: 'fish', 雨: 'p_rain', 玉: 't_jade', 烟: 't_smoke', 盐: 'salt', 眼: 'eye', 燕: 't_swallow',
   包: 'baozi', 雹: 't_hail', 饱: 't_full', 抱: 'yongbao',
   猪: 't_pig', 竹: 't_bamboo', 煮: 't_cook', 住: 't_live', 鼻: 'act_nose', 笔: 't_pencil', 币: 't_coin',
   抛: 't_throw', 袍: 't_robe', 跑: 't_run', 泡: 't_bubbles', 衣: 'chuanyifu', 姨: 't_aunt', 椅: 't_chair',
-  七: 'tn_seven', 骑: 'ny_bike', 起: 'qichuang', 气: 'h_气' };
+  七: 'tn_seven', 骑: 'ny_bike', 起: 'qichuang', 气: 'h_气',
+  猜: 'dt_guess', 彩: 'dt_colour', 菜: 'tn_veg', 远: 'dt_far', 圆: 'tn_round', 短: 'dt_short', 断: 'tn_broken', 胖: 'dt_fat', 旁: 'ny_beside',
+  切: 'ck_cut', 茄: 'tn_eggplant', 天: 'h_天', 甜: 'ck_sweet', 香: 'ck_smell', 想: 'xiang', 先: 'tn_first', 咸: 'ck_salty', 险: 'tn_danger', 线: 'tn_thread',
+  湖: 'lk_lake', 虎: 'tn_tiger', 爬: 'lk_climb', 怕: 'f_haipa', 游: 'lk_swim', 有: 'h_有', 鹅: 'p8_goose', 饿: 'tn_hungry', 蛙: 'lk_frog', 娃: 'tn_doll', 瓦: 'tn_tile', 袜: 'tn_sock' };
 const toneBase = py => py.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const KIDS = {
   // level = listening/speaking difficulty (equal for both); lit = reading & writing (child 1 is learning to read and write)
@@ -53,7 +59,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.4.0-github';
+const APP_VERSION = '1.5.0-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -62,6 +68,32 @@ const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const en = t => `<small class="en">${t}</small>`; // English subtitle on buttons, for the parent
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Reading aloud (poem, rhyme, stories): one phrase at a time, with a short pause, at the slower reading speed.
+const phrasesOf = t => { const raw = String(t).match(/[^，。！？：；]+[，。！？：；]?[”」]?/g) || [String(t)]; const out = [];
+  raw.forEach(x => { const han = (x.match(/[\u4e00-\u9fff]/g) || []).length; if (out.length && (out[out.length - 1].han < 3)) { out[out.length - 1].t += x; out[out.length - 1].han += han; } else out.push({ t: x, han }); });
+  if (out.length > 1 && out[out.length - 1].han < 3) { const l = out.pop(); out[out.length - 1].t += l.t; }
+  return out.map(x => x.t); };
+const readRate = slow => { const r = (state && state.settings.readRate) || 0.65; return slow ? Math.max(0.5, r - 0.12) : r; };  // the 🐢 switch slows it further (in Voice.say)
+const phraseSpans = t => phrasesOf(t).map((x, i) => `<span class="ph" data-i="${i}">${esc(x)}</span>`).join('');
+async function sayPhrases(root, text, alive, slow) {
+  const ps = phrasesOf(text), spans = root ? root.querySelectorAll('.ph') : [];
+  for (let i = 0; i < ps.length; i++) {
+    if (!alive()) break;
+    spans.forEach((sp, j) => sp.classList.toggle('lit', j === i));
+    await Voice.say(ps[i], readRate(slow));
+    if (!alive()) break;
+    await sleep(/[。！？]/.test(ps[i]) ? 550 : 300);
+  }
+  spans.forEach(sp => sp.classList.remove('lit'));
+}
+// Level 2 stories: child 2 hears the short version of each page (y), child 1 the full text
+const pageText = pg => (kid && kid.lit < 2 && pg.y) ? pg.y : pg;
+// Level 2+: two switches in the top bar of every screen. 🐢 slows every voice down; EN shows the English
+// of what is said (story text, rhyme lines, questions). Where the spoken word IS the answer (listening, tones, cards),
+// its English appears only after the answer, as before, so the score still measures Mandarin.
+const L2 = () => !!(kid && M && M.level >= 2);
+const trEn = (t, l1 = false) => t ? (L2() ? `<small class="en tr">${esc(t)}</small>` : l1 ? `<small class="en">${esc(t)}</small>` : '') : '';
+const applyToggles = () => { document.body.classList.toggle('showen', L2() && SHOW_EN); };
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const Diag = {
   log: (() => { try { return JSON.parse(localStorage.getItem('pma-diag') || '[]'); } catch { return []; } })(),
@@ -250,6 +282,7 @@ const Voice = {
         const u = new SpeechSynthesisUtterance(text);
         u.lang = 'zh-CN'; if (this.voice) u.voice = this.voice;
         u.rate = rate || (kid ? state.settings.rate : 0.8);
+        if (SLOW && kid && M && M.level >= 2) u.rate = Math.max(0.5, u.rate - 0.15);
         u.onend = finish; u.onerror = finish;
         setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { Diag.add('speak: ' + e); finish(); } }, 60);
         // safety timeout only (in case the device never reports the end); slower voices need longer
@@ -282,13 +315,13 @@ const celebrate = () => {
 };
 
 /* ---------- Learner state and spaced review (FSRS) ---------- */
-let kid = null, state = null, actStart = 0, NAV = 0; // NAV changes on every screen change so late timers never pull a child back
+let kid = null, state = null, actStart = 0, NAV = 0, TEST = false, SHOW_EN = false, SLOW = false, EN_HOOK = null; // NAV changes on every screen change so late timers never pull a child back
 const fsrs = window.FSRS ? window.FSRS.fsrs({ request_retention: 0.9, enable_fuzz: true }) : null;
 function freshState(id) {
   return { v: 1, kid: id, stars: 0, items: {}, chars: {}, days: {}, log: [], done: {}, parts: {}, levels: { listen: KIDS[id].level },
-    settings: { pinyin: id === 'kid1' ? 'tap' : 'off', rate: 0.8, rateV2: true, sound: true, effects: true, chapters: 'open', es: id === 'kid2' } };
+    settings: { pinyin: id === 'kid1' ? 'tap' : 'off', rate: 0.8, readRate: 0.65, rateV2: true, sound: true, effects: true, chapters: 'open', es: id === 'kid2' } };
 }
-const save = () => Store.save('academy-' + kid.id, state);
+const save = () => { if (!TEST) Store.save('academy-' + kid.id, state); };  // test mode: nothing is saved or synced
 function item(key) { return state.items[key] || (state.items[key] = { seen: 0, ok: 0, bad: 0 }); }
 function record(key, firstTry, mistakes, act, wrongPick, score) {
   try { recordInner(key, firstTry, mistakes, act, wrongPick, score); } catch (e) { Diag.add('record ' + key + ': ' + e); }
@@ -399,9 +432,13 @@ function endActivity() {
 const pic = (key, bg) => `<div class="pic">${PIC(key, bg)}</div>`;
 function topBar(title, back) {
   return `<div class="top"><button class="iconbtn" id="backBtn" aria-label="Back">${back === 'profiles' ? ICON.home : ICON.back}</button>
-    <h1 class="zh">${title}</h1><button class="stars" id="albumBtn" aria-label="Stars and sticker album">${STAR}<span id="starCount">${state ? state.stars : 0}</span><i class="sep"></i>${PIC('album')}<span id="stkCount">${state ? stickerCount() : 0}</span></button></div>`;
+    <h1 class="zh">${title}</h1>${L2() ? `<span class="tgls"><button class="tgl${SLOW ? ' on' : ''}" id="slowT" aria-pressed="${SLOW}" aria-label="Slow voice">🐢<small>slow</small></button><button class="tgl${SHOW_EN ? ' on' : ''}" id="enT" aria-pressed="${SHOW_EN}" aria-label="Show English">EN<small>English</small></button></span>` : ''}<button class="stars" id="albumBtn" aria-label="Stars and sticker album">${STAR}<span id="starCount">${state ? state.stars : 0}</span><i class="sep"></i>${PIC('album')}<span id="stkCount">${state ? stickerCount() : 0}</span></button></div>`;
 }
-function bindBack(fn) { $('#backBtn').addEventListener('click', () => { Voice.stop(); fn(); }); const a = $('#albumBtn'); if (a) a.addEventListener('click', openAlbum); }
+function bindBack(fn) { EN_HOOK = null; applyToggles();
+  const sl = $('#slowT'), et = $('#enT');
+  if (sl) sl.addEventListener('click', () => { SLOW = !SLOW; sl.classList.toggle('on', SLOW); sl.setAttribute('aria-pressed', SLOW); });
+  if (et) et.addEventListener('click', () => { SHOW_EN = !SHOW_EN; et.classList.toggle('on', SHOW_EN); et.setAttribute('aria-pressed', SHOW_EN); applyToggles(); if (SHOW_EN && EN_HOOK) EN_HOOK(); });
+  $('#backBtn').addEventListener('click', () => { Voice.stop(); fn(); }); const a = $('#albumBtn'); if (a) a.addEventListener('click', openAlbum); }
 function pinyinLine(py, id) {
   const mode = state.settings.pinyin;
   if (mode === 'on') return `<div class="py">${esc(py)}</div>`;
@@ -462,7 +499,7 @@ async function runQuiz({ title, rounds, actName, onDone, part }) {
         <button class="speak" id="say" aria-label="Listen again">${ICON.speaker}</button>
         ${r.display ? `<div class="zh" style="font-size:clamp(30px,4.6vw,48px);font-weight:800;white-space:nowrap">${esc(r.display)}</div>` : r.showText ? `<div class="zh">${esc(r.text)}</div>` : ''}</div>
       ${r.hint ? `<p class="note" style="text-align:center;margin:2px 0 0">${esc(r.hint)}</p>` : ''}
-      ${r.py ? pinyinLine(r.py, r.key) : ''}
+      ${r.py ? pinyinLine(r.py, r.key) : ''}${r.en ? `<div style="text-align:center">${trEn(r.en)}</div>` : ''}
       <div class="opts${r.options.length === 2 ? ' two' : ''}" style="--n:${Math.min(r.options.length, 4)}">${r.options.map((o, k) => `<button class="opt" data-k="${k}" aria-label="option ${k + 1}">
         ${o.pic ? pic(o.pic, '#fff6e6') : ''}${o.big ? `<span class="big-zh"${o.big.length > 2 ? ' style="font-size:clamp(30px,4.6vw,46px);white-space:nowrap"' : ''}>${esc(o.big)}</span>` : ''}${o.tone ? toneSvg(o.tone) : ''}
         ${o.back ? `<span class="flipface">${o.back.pic ? pic(o.back.pic, '#fff') : `<span class="big-zh">${esc(o.back.zh)}</span>`}<small>${esc(o.back.zh)} · ${esc(o.back.en)}</small></span>` : ''}
@@ -520,9 +557,19 @@ async function runQuiz({ title, rounds, actName, onDone, part }) {
 
 /* ---------- Screens ---------- */
 const parentBtn = document.getElementById('parentLink'), nativeBtn = document.getElementById('nativeLink'), setBtn = document.getElementById('setLink');
-const adultBtns = show => [parentBtn, nativeBtn, setBtn].forEach(b => b && b.classList.toggle('hidden', !show));
+const testBtn = document.getElementById('testLink');
+const adultBtns = show => [parentBtn, nativeBtn, setBtn, testBtn].forEach(b => b && b.classList.toggle('hidden', !show));
+// 🧪 Test mode (parent): try any chapter exactly as a child sees it; stars, stickers, answers and recordings are not saved or synced
+function renderTestPicker() {
+  adultBtns(false); NAV++;
+  app.innerHTML = `<div class="hello">${pic('mascot')}<div><h1>🧪 Test mode</h1><p>Try every activity exactly as your child sees it. <b>Nothing is saved</b>: no stars, stickers, answers or review dates, and nothing is synced.</p></div></div>
+    <div class="kids">${Object.values(KIDS).map(k => `<button class="kid" data-id="${k.id}">${pic(k.avatar, '#f3eefc')}<b>Test as ${esc(k.name)}</b></button>`).join('')}</div>
+    <div class="row"><button class="btn ghost" id="tBack">← Back</button></div>`;
+  app.querySelectorAll('.kid').forEach(b => b.addEventListener('click', () => openKid(b.dataset.id, true)));
+  $('#tBack').addEventListener('click', renderProfiles);
+}
 function renderProfiles() {
-  adultBtns(true); NAV++; kid = null; state = null; Voice.stop();
+  adultBtns(true); NAV++; kid = null; state = null; Voice.stop(); TEST = false; document.body.classList.remove('testing');
   app.innerHTML = `<div class="hello">${pic('mascot')}<div><h1 class="zh">熊猫中文学校</h1><p>Panda Mandarin Academy · 谁来学习？</p></div></div>
     <div class="kids">${Object.values(KIDS).map(k => `<button class="kid" data-id="${k.id}">${pic(k.avatar, k.id === 'kid1' ? '#dcecfb' : '#e1f1e2')}<b>${esc(k.name)}</b></button>`).join('')}</div>
     ${Names.apply() ? '' : `<div class="panel" id="namesForm" style="max-width:560px;margin:10px auto;text-align:left"><p class="note"><b>Parent, first time on this device:</b> type the children's first names. They stay on this device (and in your private sync, if you set it up), never in the public code.</p>
@@ -531,19 +578,20 @@ function renderProfiles() {
       <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="nSave">Save names</button></div></div>`}
     <div class="adultrow"></div>`;
   $('#nSave')?.addEventListener('click', () => { const a = $('#n1').value.trim(), b = $('#n2').value.trim(); if (!a || !b) return; Store.save('names', { kid1: a, kid2: b }); Names.apply(); renderProfiles(); });
-  app.querySelector('.adultrow').append(nativeBtn, setBtn, parentBtn);  // in the page flow, so they're visible on every screen size
+  app.querySelector('.adultrow').append(nativeBtn, setBtn, testBtn, parentBtn);  // in the page flow, so they're visible on every screen size
   app.querySelectorAll('.kid').forEach(b => b.addEventListener('click', () => openKid(b.dataset.id)));
 }
-async function openKid(id) {
-  kid = KIDS[id];
-  const loaded = await Store.load('academy-' + id);
+async function openKid(id, test = false) {
+  kid = KIDS[id]; TEST = !!test; document.body.classList.toggle('testing', TEST);
+  let loaded = await Store.load('academy-' + id);
+  if (TEST) loaded = loaded ? JSON.parse(JSON.stringify(loaded)) : null;  // a private copy: the child's real progress is never touched
   state = Object.assign(freshState(id), loaded || {});
   state.settings = Object.assign(freshState(id).settings, (loaded && loaded.settings) || {});
   state.levels = Object.assign({ listen: kid.level }, state.levels || {});
   state.parts = state.parts || {};
-  // v1.2: the default voice is slower (Elena found 0.9 too fast); a speed a parent chose on purpose is kept
+  // v1.2: the default voice is slower (0.9 was found too fast); a speed a parent chose on purpose is kept
   if (!loaded || !loaded.settings || !loaded.settings.rateV2) { if (state.settings.rate === 0.9) state.settings.rate = 0.8; state.settings.rateV2 = true; }
-  if (!state.settings.chaptersChosen) state.settings.chapters = 'open';
+  if (!state.settings.chaptersChosen || TEST) state.settings.chapters = 'open';
   setChapter(chapterOpen(state.chapter || 0) ? state.chapter : 0);
   renderMap(true);
 }
@@ -703,7 +751,7 @@ function readText(text, actName, opts = {}) {
   let cur = 0, hide = false;
   app.innerHTML = topBar(esc(text.title.zh), 'home') + `<div class="stage">
     <div class="reader"><div class="rpic" id="rpic">${pic(lines[0].pic, lines[0].bg)}</div>
-      <div class="rlines">${text.author ? `<div class="note zh">${esc(text.author.zh)} · ${esc(text.author.en)}</div>` : ''}${lines.map((l, k) => `<div class="rline" role="button" tabindex="0" data-k="${k}"><span class="zh">${esc(l.zh)}</span>${pinyinLine(l.py, '')}<small class="en">${esc(l.en)}</small></div>`).join('')}</div></div>
+      <div class="rlines">${text.author ? `<div class="note zh">${esc(text.author.zh)} · ${esc(text.author.en)}</div>` : ''}${lines.map((l, k) => `<div class="rline" role="button" tabindex="0" data-k="${k}"><span class="zh">${esc(l.zh)}</span>${pinyinLine(l.py, '')}${trEn(l.en, true)}</div>`).join('')}</div></div>
     <div class="row"><button class="speak" id="playAll" aria-label="Read it all">${ICON.speaker}</button>
       <button class="btn ghost" id="slow">🐢 慢慢读${en('read slowly')}</button>
       ${isPoem ? `<button class="btn ghost" id="recite">🙈 我来背${en('say it from memory')}</button>` : ''}
@@ -711,17 +759,17 @@ function readText(text, actName, opts = {}) {
     ${isPoem && text.note ? `<p class="note">${esc(text.note)}</p>` : ''}</div>`;
   bindBack(() => { endActivity(); isPoem ? renderHome() : storyPicker(); }); bindPinyin();
   const show = k => { cur = k; app.querySelectorAll('.rline').forEach((b, j) => { b.classList.toggle('lit', j === k); if (j === k) b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); $('#rpic').innerHTML = pic(lines[k].pic, lines[k].bg); };
-  const sayLine = async (k, rate) => { if (tok !== NAV) return; show(k); await Voice.say(lines[k].zh, rate); };
-  const playAll = async rate => { for (let k = 0; k < lines.length; k++) { if (tok !== NAV) return; await sayLine(k, rate); await sleep(250); } };
+  const sayLine = async (k, slow) => { if (tok !== NAV) return; show(k); await Voice.say(lines[k].zh, readRate(slow)); };
+  const playAll = async slow => { for (let k = 0; k < lines.length; k++) { if (tok !== NAV) return; await sayLine(k, slow); await sleep(650); } };
   app.querySelectorAll('.rline').forEach(b => b.addEventListener('click', e => { if (!e.target.closest('.pybtn')) sayLine(+b.dataset.k); }));
   $('#playAll').addEventListener('click', () => playAll());
-  $('#slow').addEventListener('click', () => playAll(Math.max(0.5, Math.min(0.65, state.settings.rate - 0.15))));
+  $('#slow').addEventListener('click', () => playAll(true));
   if ($('#recite')) $('#recite').addEventListener('click', () => { hide = !hide; app.querySelector('.rlines').classList.toggle('hidetext', hide); $('#recite').innerHTML = hide ? '👀 看字' + en('show the words') : '🙈 我来背' + en('say it from memory'); });
   $('#goOn').addEventListener('click', () => {
     Voice.stop();
     if (!isPoem && text.questions) {
       const qs = text.questions.filter(q => q.lv <= kid.level);
-      runQuiz({ title: esc(text.title.zh), actName, part: ['story', 'rhyme'], onDone: storyPicker, rounds: qs.map((q, k) => ({ key: `s:${text.id}:${k}`, text: q.q.zh, py: q.q.py, showText: kid.lit >= 2,
+      runQuiz({ title: esc(text.title.zh), actName, part: ['story', 'rhyme'], onDone: storyPicker, rounds: qs.map((q, k) => ({ key: `s:${text.id}:${k}`, text: q.q.zh, py: q.q.py, en: q.q.en, showText: kid.lit >= 2,
         options: shuffle(q.options).map(id => ({ id, pic: WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) })) });
     } else if (isPoem) { finishPart('poem', 'poem', null); endActivity(); wordCards(); } else { finishPart('story', 'rhyme', null); showCheer(0, storyPicker); }
   });
@@ -913,7 +961,7 @@ function gameOrder() {
         <div><div class="zh">听一听，排一排！</div><small class="en">Listen, then tap the pictures in that order</small></div></div>
       <div class="slots">${seq.map((_, k) => `<div class="slot" data-k="${k}"><span>${k + 1}</span></div>`).join('')}</div>
       <div class="opts" style="--n:${n}">${shuffle(seq).map(id => `<button class="opt" data-id="${id}">${pic(WORD[id].pic, '#fff6e6')}</button>`).join('')}</div>
-      <div class="row hidden" id="nextRow"><div class="zh" style="font-size:22px">${esc(sentence)}</div><button class="btn nextbtn" id="nextT">下一个 →${en('next')}</button></div></div>`;
+      <div class="row hidden" id="nextRow"><div class="zh" style="font-size:22px">${esc(sentence)}${trEn(seq.map((id, k) => (k === 0 ? 'first ' : k === n - 1 && n >= 4 ? 'last ' : 'then ') + WORD[id].en).join(', '))}</div><button class="btn nextbtn" id="nextT">下一个 →${en('next')}</button></div></div>`;
     bindBack(backToGames);
     const say = async () => { $('#say').classList.add('playing'); await Voice.say(sentence, kid.level >= 2 ? undefined : 0.75); $('#say') && $('#say').classList.remove('playing'); };
     $('#say').addEventListener('click', say);
@@ -1033,21 +1081,24 @@ function readStory(story) {
   let p = 0; const tok = ++NAV;
   const page = async () => {
     if (tok !== NAV) return;
-    const pg = story.pages[p];
+    const pg = story.pages[p], tx = pageText(pg);
     app.innerHTML = topBar(esc(story.title.zh), 'home') + `<div class="stage">${progressDots(p + 1, story.pages.length)}
-      <div class="book">${pic(pg.pic, pg.bg)}<div class="text"><div class="zh"><span id="sent">${esc(pg.zh)}</span></div>${pinyinLine(pg.py)}
+      <div class="book">${pic(pg.pic, pg.bg)}<div class="text"><div class="zh"><span id="sent">${phraseSpans(tx.zh)}</span></div>${pinyinLine(tx.py)}${trEn(tx.en)}
       <div class="row" style="justify-content:flex-start"><button class="speak" id="say" aria-label="Read again">${ICON.speaker}</button>
       ${p > 0 ? `<button class="btn ghost" id="navPrev">← 上一页${en('back')}</button>` : ''}<button class="btn" id="nextPg">${p < story.pages.length - 1 ? '下一页 →' + en('next page') : '问题 →' + en('questions')}</button></div></div></div></div>`;
     bindBack(() => { endActivity(); storyPicker(); }); bindPinyin();
     bindNav(p, k => { p = k; page(); });
-    const read = async () => { $('#sent').classList.add('lit'); $('#say').classList.add('playing'); await Voice.say(pg.zh); $('#sent') && $('#sent').classList.remove('lit'); $('#say') && $('#say').classList.remove('playing'); };
-    $('#say').addEventListener('click', read); $('#sent').addEventListener('click', read);
+    let rt = 0;
+    const read = async slow => { const my = ++rt; Voice.stop(); $('#say').classList.add('playing'); await sayPhrases($('#sent'), tx.zh, () => tok === NAV && my === rt, slow); if (my === rt && $('#say')) $('#say').classList.remove('playing'); };
+    $('#say').addEventListener('click', () => read());
+    // tap one phrase to hear just that phrase, slowly
+    app.querySelectorAll('#sent .ph').forEach(sp => sp.addEventListener('click', async () => { ++rt; Voice.stop(); $('#say').classList.remove('playing'); app.querySelectorAll('#sent .ph').forEach(x => x.classList.toggle('lit', x === sp)); await Voice.say(sp.textContent, readRate(true)); sp.classList.remove('lit'); }));
     $('#nextPg').addEventListener('click', () => { Voice.stop(); p++; if (p < story.pages.length) page(); else questions(); });
     await sleep(300); if (tok === NAV) read();
   };
   const questions = () => {
     const qs = story.questions.filter(q => q.lv <= kid.level);
-    const rounds = qs.map((q, k) => ({ key: `s:${story.id}:${k}`, text: q.q.zh, py: q.q.py, showText: kid.lit >= 2,
+    const rounds = qs.map((q, k) => ({ key: `s:${story.id}:${k}`, text: q.q.zh, py: q.q.py, en: q.q.en, showText: kid.lit >= 2,
       options: shuffle(q.options).map(id => ({ id, pic: WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) }));
     runQuiz({ title: esc(story.title.zh), rounds, actName: 'story', part: ['story', story.id], onDone: storyPicker });
   };
@@ -1062,16 +1113,18 @@ function actNewStory() {
   const reader = kid.lit >= 2, tok = ++NAV, help = new Set(); let p = 0;
   const page = async () => {
     if (tok !== NAV) return;
-    const pg = S.pages[p], last = p === S.pages.length - 1;
+    const pg = S.pages[p], last = p === S.pages.length - 1, tx = pageText(pg);
     app.innerHTML = topBar(esc(S.title.zh), 'home') + `<div class="stage">${progressDots(p + 1, S.pages.length)}
       ${p === 0 ? `<p class="note" style="text-align:center;margin:0 0 6px">${reader ? 'A story your child has never seen. Let them read each page aloud first. 🔊 and 拼音 are there if they need help; the app notes which pages needed help.' : 'A story your child has never seen. Listen to each page, then answer the questions.'}</p>` : ''}
-      <div class="book">${pic(pg.pic, pg.bg)}<div class="text"><div class="zh"><span id="sent">${esc(pg.zh)}</span></div>${pinyinLine(pg.py, 'n:' + S.id + ':' + p)}
+      <div class="book">${pic(pg.pic, pg.bg)}<div class="text"><div class="zh"><span id="sent">${phraseSpans(tx.zh)}</span></div>${pinyinLine(tx.py, 'n:' + S.id + ':' + p)}${trEn(tx.en)}
       <div class="row" style="justify-content:flex-start"><button class="speak" id="say" aria-label="Listen">${ICON.speaker}</button>
       ${p > 0 ? `<button class="btn ghost" id="navPrev">← 上一页${en('back')}</button>` : ''}<button class="btn" id="nextPg">${reader ? (last ? '我读好了 · 问题 →' + en('I read it · questions') : '我读好了 →' + en('I read it')) : (last ? '问题 →' + en('questions') : '下一页 →' + en('next page'))}</button></div></div></div></div>`;
     bindBack(() => { endActivity(); renderHome(); });
     app.querySelectorAll('.pybtn').forEach(b => b.addEventListener('click', () => help.add(p)));
-    bindPinyin(); bindNav(p, k => { p = k; page(); });
-    const read = async () => { $('#sent').classList.add('lit'); $('#say').classList.add('playing'); await Voice.say(pg.zh); $('#sent') && $('#sent').classList.remove('lit'); $('#say') && $('#say').classList.remove('playing'); };
+    bindPinyin(); bindNav(p, k => { p = k; page(); }); EN_HOOK = () => { if (reader) help.add(p); };  // reading the English counts as help
+    if (reader && SHOW_EN) help.add(p);
+    let rt = 0;
+    const read = async () => { const my = ++rt; Voice.stop(); $('#say').classList.add('playing'); await sayPhrases($('#sent'), tx.zh, () => tok === NAV && my === rt); if (my === rt && $('#say')) $('#say').classList.remove('playing'); };
     $('#say').addEventListener('click', () => { if (reader) help.add(p); read(); });
     $('#nextPg').addEventListener('click', () => { Voice.stop(); p++; if (p < S.pages.length) page(); else questions(); });
     if (!reader) { await sleep(300); if (tok === NAV) read(); }
@@ -1080,7 +1133,7 @@ function actNewStory() {
     state.reads = (state.reads || []).concat({ t: Date.now(), m: M.id, id: S.id, pages: S.pages.length, help: reader ? help.size : null }).slice(-30); save();
     const qs = S.questions.filter(q => q.lv <= kid.level);
     runQuiz({ title: esc(S.title.zh), actName: 'newstory', part: ['newstory', 'newstory'], onDone: renderHome,
-      rounds: qs.map((q, k) => ({ key: `s:${S.id}:${k}`, text: q.q.zh, py: q.q.py, showText: reader,
+      rounds: qs.map((q, k) => ({ key: `s:${S.id}:${k}`, text: q.q.zh, py: q.q.py, en: q.q.en, showText: reader,
         options: shuffle(q.options).map(id => ({ id, pic: WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) })) });
   };
   page();
@@ -1271,7 +1324,8 @@ function actSpeak() {
   if (rs) {
     const G = M.retell.groups || rs.pages.map((_, n) => [n]);  // Level 2: each picture covers two pages, so the child links the events
     G.forEach((g, n) => { const ps = g.map(k => rs.pages[k]);
-      turns.push({ type: 'retell', n, of: G.length, st: rs, p: { zh: ps.map(x => x.zh).join(''), py: ps.map(x => x.py).join(' '), en: ps.map(x => x.en).join(' '), pic: ps[ps.length - 1].pic } }); });
+      const tx = ps.map(pageText);
+      turns.push({ type: 'retell', n, of: G.length, st: rs, p: { zh: tx.map(x => x.zh).join(''), py: tx.map(x => x.py).join(' '), en: tx.map(x => x.en).join(' '), pic: ps[ps.length - 1].pic } }); });
   }
   let i = 0, earned = 0; const tok = ++NAV; const saidSet = new Set();
   const turn = async () => {
@@ -1504,6 +1558,7 @@ async function renderParent(childId, view = 'report') {
   const settingsHtml = `    <p class="note">Pinyin, speed, sounds and reset are for <b>${esc(KIDS[id].name)}</b> (switch child above). The voice applies to this device.</p><h2>${esc(KIDS[id].name)}</h2><div class="panel" style="display:grid;gap:12px">
       <div>Pinyin: ${seg('pinyin', 0, [['off', 'Off'], ['tap', 'Tap to show'], ['on', 'Always']])}</div>
       <div>Voice speed: ${seg('rate', 0, [[0.6, 'Very slow'], [0.7, 'Slow'], [0.8, 'Gentle (default)'], [0.9, 'Normal'], [1, 'Natural']])}</div>
+      <div>Reading speed (poem, rhyme, stories): ${seg('readRate', 0, [[0.55, 'Very slow'], [0.65, 'Slow (default)'], [0.75, 'Gentle'], [0.85, 'Normal']])} <span class="note">Read one phrase at a time, with a pause. 🐢 reads even slower.</span></div>
       <div>Spanish help 🇪🇸: ${seg('es', 0, [[true, 'On'], [false, 'Off']])} <span class="note">A 🇪🇸 button says the word in Spanish (Spain), only when tapped and only after the Mandarin.</span></div>
       <div>Chapters: ${seg('chapters', 0, [['locked', 'Open one by one'], ['open', 'All open']])} <span class="note">One by one: the next chapter opens at ${Math.round(UNLOCK_AT * 100)}% stickers in the one before.</span></div>
       <div>Sounds: ${seg('sound', 0, [[true, 'On'], [false, 'Off']])} &nbsp; Celebrations: ${seg('effects', 0, [[true, 'On'], [false, 'Off']])}</div>
@@ -1576,6 +1631,7 @@ ${view === 'settings' ? settingsHtml : reportHtml}</div>`;
 const mascotSlot = $('.hello .pic'); if (mascotSlot) mascotSlot.innerHTML = PIC('mascot');
 holdToOpen(document.getElementById('parentLink'), () => renderParent());
 holdToOpen(document.getElementById('setLink'), () => renderParent(null, 'settings'));
+holdToOpen(document.getElementById('testLink'), () => renderTestPicker());
 /* ---------- Native speaker check: every Chinese line of every chapter, with sound, stroke order and a flag ---------- */
 async function renderNative(modIdx = 0, rate = 0.9) {
   adultBtns(false); NAV++; Voice.stop();
@@ -1643,7 +1699,7 @@ holdToOpen(document.getElementById('nativeLink'), () => renderNative());
 Voice.init();
 Names.apply();
 // A newer copy from another device: refresh names, and the open child's progress when no activity is running
-Sync.onRemote = (key, body) => { if (key === 'names') Names.apply(); if (kid && state && key === 'academy-' + kid.id) { state = Object.assign(freshState(kid.id), body); state.settings = Object.assign(freshState(kid.id).settings, body.settings || {}); } };
+Sync.onRemote = (key, body) => { if (key === 'names') Names.apply(); if (kid && state && !TEST && key === 'academy-' + kid.id) { state = Object.assign(freshState(kid.id), body); state.settings = Object.assign(freshState(kid.id).settings, body.settings || {}); } };
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch { /* ignore */ }
 if ('serviceWorker' in navigator && OWN_SITE && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(e => Diag.add('offline setup: ' + e));
 Store.init().then(() => withTimeout(Sync.all(), 6000)).then(renderProfiles, renderProfiles);
