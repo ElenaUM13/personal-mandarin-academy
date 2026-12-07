@@ -1,5 +1,5 @@
 /* Offline support. Change VERSION on every update so devices fetch the new files (next time the app is opened). */
-const VERSION = 'pma-1.6.1';
+const VERSION = 'pma-1.6.2';
 const FILES = ['./', 'index.html', 'app.js', 'content.js', 'chars.js', 'pics.js',
   'lib/ts-fsrs.umd.js', 'lib/hanzi-writer.min.js', 'lib/confetti.browser.js',
   'manifest.webmanifest', 'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
