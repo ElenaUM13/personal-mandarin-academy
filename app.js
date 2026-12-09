@@ -59,7 +59,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.6.3-github';
+const APP_VERSION = '1.7.0-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -780,7 +780,7 @@ function readText(text, actName, opts = {}) {
     if (!isPoem && text.questions) {
       const qs = text.questions.filter(q => q.lv <= kid.level);
       runQuiz({ title: esc(text.title.zh), actName, part: ['story', 'rhyme'], onDone: storyPicker, rounds: qs.map((q, k) => ({ key: `s:${text.id}:${k}`, text: q.q.zh, py: q.q.py, en: q.q.en, showText: kid.lit >= 2,
-        options: shuffle(q.options).map(id => ({ id, pic: WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) })) });
+        options: shuffle(q.options).map(id => ({ id, pic: (q.pics && q.pics[id]) || WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) })) });
     } else if (isPoem) { finishPart('poem', 'poem', null); endActivity(); wordCards(); } else { finishPart('story', 'rhyme', null); showCheer(0, storyPicker); }
   });
   sleep(400).then(() => tok === NAV && playAll());
@@ -1109,7 +1109,7 @@ function readStory(story) {
   const questions = () => {
     const qs = story.questions.filter(q => q.lv <= kid.level);
     const rounds = qs.map((q, k) => ({ key: `s:${story.id}:${k}`, text: q.q.zh, py: q.q.py, en: q.q.en, showText: kid.lit >= 2,
-      options: shuffle(q.options).map(id => ({ id, pic: WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) }));
+      options: shuffle(q.options).map(id => ({ id, pic: (q.pics && q.pics[id]) || WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) }));
     runQuiz({ title: esc(story.title.zh), rounds, actName: 'story', part: ['story', story.id], onDone: storyPicker });
   };
   page();
@@ -1144,7 +1144,7 @@ function actNewStory() {
     const qs = S.questions.filter(q => q.lv <= kid.level);
     runQuiz({ title: esc(S.title.zh), actName: 'newstory', part: ['newstory', 'newstory'], onDone: renderHome,
       rounds: qs.map((q, k) => ({ key: `s:${S.id}:${k}`, text: q.q.zh, py: q.q.py, en: q.q.en, showText: reader,
-        options: shuffle(q.options).map(id => ({ id, pic: WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) })) });
+        options: shuffle(q.options).map(id => ({ id, pic: (q.pics && q.pics[id]) || WORD[id].pic, label: WORD[id].zh, gloss: WORD[id].en, hear: WORD[id].zh, correct: id === q.answer })) })) });
   };
   page();
 }

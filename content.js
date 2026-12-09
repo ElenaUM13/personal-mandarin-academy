@@ -2,7 +2,7 @@
    Module data is plain JSON-like objects so it can move to any host unchanged.
    Every Chinese string needs a native-speaker check before release (see Parent > Review list). */
 window.ACADEMY_CONTENT = {
-  version: '0.8.1',
+  version: '0.9.0',
   praise: [
     { zh: '太棒了！', py: 'Tài bàng le!' },
     { zh: '真厉害！', py: 'Zhēn lìhai!' },
@@ -80,7 +80,7 @@ window.ACADEMY_CONTENT = {
       rhyme: {
         id: 'r1', title: { zh: '熊猫豆豆', py: 'Xióngmāo Dòudou', en: 'Doudou the panda' },
         lines: [
-          { zh: '我是熊猫小豆豆，', py: 'Wǒ shì xióngmāo xiǎo Dòudou,', en: "I'm little Doudou the panda,", pic: 'mascot', bg: 'morning' },
+          { zh: '我是熊猫小豆豆，', py: 'Wǒ shì xióngmāo xiǎo Dòudou,', en: "I'm little Doudou the panda,", pic: 'doudou_hi', bg: 'morning' },
           { zh: '早上起床哈哈笑。', py: 'zǎoshang qǐchuáng hāhā xiào.', en: 'in the morning I get up laughing.', pic: 'qichuang', bg: 'morning' },
           { zh: '刷刷牙，洗洗脸，', py: 'Shuāshua yá, xǐxi liǎn,', en: 'Brush my teeth, wash my face,', pic: 'shuaya_xilian', bg: 'morning' },
           { zh: '穿好衣服吃早饭。', py: 'chuān hǎo yīfu chī zǎofàn.', en: 'get dressed and eat breakfast.', pic: 'chizaofan', bg: 'morning' },
@@ -156,18 +156,18 @@ window.ACADEMY_CONTENT = {
           ]
         },
         {
-          id: 's2', title: { zh: '豆豆的大家庭', py: 'Dòudou de dà jiātíng', en: "Doudou's big family" },
+          id: 's2', title: { zh: '乐乐的大家庭', py: 'Lèle de dà jiātíng', en: "Lele's big family" },
           pages: [
-            { zh: '这是豆豆的家。', py: 'Zhè shì Dòudou de jiā.', en: "This is Doudou's family.", pic: 'family_all', bg: 'day' },
+            { zh: '这是乐乐的家。', py: 'Zhè shì Lèle de jiā.', en: "This is Lele's family.", pic: 'family_all', bg: 'day' },
             { zh: '爸爸的爸爸是爷爷，爸爸的妈妈是奶奶。', py: 'Bàba de bàba shì yéye, bàba de māma shì nǎinai.', en: "Dad's dad is Yeye, dad's mum is Nainai.", pic: 'dad_side', bg: 'day' },
             { zh: '妈妈的爸爸是外公，妈妈的妈妈是外婆。', py: 'Māma de bàba shì wàigōng, māma de māma shì wàipó.', en: "Mum's dad is Waigong, mum's mum is Waipo.", pic: 'mum_side', bg: 'day' },
-            { zh: '豆豆有一个姐姐，还有一个弟弟。', py: 'Dòudou yǒu yí ge jiějie, hái yǒu yí ge dìdi.', en: 'Doudou has a big sister and a little brother.', pic: 'siblings', bg: 'day' },
-            { zh: '姐姐比豆豆大，弟弟比豆豆小。', py: 'Jiějie bǐ Dòudou dà, dìdi bǐ Dòudou xiǎo.', en: 'His sister is older than Doudou, his brother is younger.', pic: 'siblings', bg: 'day' },
+            { zh: '乐乐是姐姐，豆豆是弟弟。', py: 'Lèle shì jiějie, Dòudou shì dìdi.', en: 'Lele is the big sister, and Doudou is the little brother.', pic: 'siblings', bg: 'day' },
+            { zh: '乐乐比豆豆大，豆豆比乐乐小。', py: 'Lèle bǐ Dòudou dà, Dòudou bǐ Lèle xiǎo.', en: 'Lele is older than Doudou, and Doudou is younger than Lele.', pic: 'siblings', bg: 'day' },
             { zh: '周末，大家一起吃饭。真热闹！', py: 'Zhōumò, dàjiā yìqǐ chīfàn. Zhēn rènao!', en: 'At the weekend, everyone eats together. So lively!', pic: 'family_dinner', bg: 'evening' }
           ],
           questions: [
             { q: { zh: '妈妈的妈妈是谁？', py: 'Māma de māma shì shéi?' }, options: ['nainai', 'waipo'], answer: 'waipo', lv: 1 },
-            { q: { zh: '谁比豆豆小？', py: 'Shéi bǐ Dòudou xiǎo?' }, options: ['jiejie', 'didi'], answer: 'didi', lv: 1 },
+            { q: { zh: '谁比乐乐小？', py: 'Shéi bǐ Lèle xiǎo?' }, options: ['jiejie', 'didi'], answer: 'didi', lv: 1 },
             { q: { zh: '爸爸的爸爸是谁？', py: 'Bàba de bàba shì shéi?' }, options: ['yeye', 'waigong', 'gege'], answer: 'yeye', lv: 2 }
           ]
         }
@@ -279,13 +279,13 @@ window.ACADEMY_CONTENT = {
           id: 's4', title: { zh: '新年快乐', py: 'Xīnnián kuàilè', en: 'Happy New Year' },
           pages: [
             { zh: '西班牙很冷，下雪了。', py: 'Xībānyá hěn lěng, xià xuě le.', en: "It's very cold in Spain. It's snowing.", pic: 'xue', bg: 'day' },
-            { zh: '豆豆和外公一起堆雪人。', py: 'Dòudou hé wàigōng yìqǐ duī xuěrén.', en: 'Doudou and Grandpa build a snowman together.', pic: 'snowman', bg: 'day' },
-            { zh: '外婆给豆豆一个礼物。', py: 'Wàipó gěi Dòudou yí ge lǐwù.', en: 'Grandma gives Doudou a present.', pic: 'liwu', bg: 'evening' },
+            { zh: '乐乐和外公一起堆雪人。', py: 'Lèle hé wàigōng yìqǐ duī xuěrén.', en: 'Lele and Grandpa build a snowman together.', pic: 'snowman', bg: 'day' },
+            { zh: '外婆给乐乐一个礼物。', py: 'Wàipó gěi Lèle yí ge lǐwù.', en: 'Grandma gives Lele a present.', pic: 's4_gift', bg: 'evening' },
             { zh: '晚上十二点，大家一起吃十二颗葡萄。', py: "Wǎnshang shí'èr diǎn, dàjiā yìqǐ chī shí'èr kē pútao.", en: 'At twelve at night, everyone eats twelve grapes together.', pic: 'putao', bg: 'night' },
             { zh: '天上有很多烟花。新年快乐！', py: 'Tiānshang yǒu hěn duō yānhuā. Xīnnián kuàilè!', en: 'The sky is full of fireworks. Happy New Year!', pic: 'yanhua', bg: 'night' }
           ],
           questions: [
-            { q: { zh: '外婆给豆豆什么？', py: 'Wàipó gěi Dòudou shénme?' }, options: ['liwu', 'putao', 'xue'], answer: 'liwu', lv: 1 },
+            { q: { zh: '外婆给乐乐什么？', py: 'Wàipó gěi Lèle shénme?' }, options: ['liwu', 'putao', 'xue'], answer: 'liwu', lv: 1 },
             { q: { zh: '晚上十二点，大家吃什么？', py: "Wǎnshang shí'èr diǎn, dàjiā chī shénme?" }, options: ['putao', 'liwu', 'xinglixiang'], answer: 'putao', lv: 1 },
             { q: { zh: '天上有什么？', py: 'Tiānshang yǒu shénme?' }, options: ['yanhua', 'xue', 'feiji'], answer: 'yanhua', lv: 1 },
             { q: { zh: '西班牙冷不冷？', py: 'Xībānyá lěng bu lěng?' }, options: ['leng', 'kaixin', 'yueliang'], answer: 'leng', lv: 2 }
@@ -351,7 +351,7 @@ window.ACADEMY_CONTENT = {
         ]
       },
       words: [
-        { id: 'tongxue', zh: '同学', py: 'tóngxué', en: 'classmate', es: 'compañero de clase', pic: 'tongxue', lv: 1, s: { zh: '乐乐是我的同学。', py: 'Lèle shì wǒ de tóngxué.' } },
+        { id: 'tongxue', zh: '同学', py: 'tóngxué', en: 'classmate', es: 'compañero de clase', pic: 'tongxue', lv: 1, s: { zh: '小明是我的同学。', py: 'Xiǎomíng shì wǒ de tóngxué.' } },
         { id: 'caochang', zh: '操场', py: 'cāochǎng', en: 'playground', es: 'patio', pic: 'caochang', lv: 1, s: { zh: '下课了，我们去操场。', py: 'Xià kè le, wǒmen qù cāochǎng.' } },
         { id: 'huati', zh: '滑梯', py: 'huátī', en: 'slide', es: 'tobogán', pic: 'huati', lv: 1, s: { zh: '滑梯好高啊！', py: 'Huátī hǎo gāo a!' } },
         { id: 'qiuqian', zh: '秋千', py: 'qiūqiān', en: 'swing', es: 'columpio', pic: 'qiuqian', lv: 1, s: { zh: '我喜欢荡秋千。', py: 'Wǒ xǐhuan dàng qiūqiān.' } },
@@ -398,14 +398,14 @@ window.ACADEMY_CONTENT = {
           pages: [
             { zh: '下课了！豆豆跑到操场。', py: 'Xià kè le! Dòudou pǎo dào cāochǎng.', en: 'Class is over! Doudou runs to the playground.', pic: 'caochang', bg: 'day' },
             { zh: '滑梯前面有很多同学，大家在排队。', py: 'Huátī qiánmiàn yǒu hěn duō tóngxué, dàjiā zài pái duì.', en: 'Lots of classmates are in front of the slide, lining up.', pic: 'paidui', bg: 'day' },
-            { zh: '乐乐想先玩。豆豆说：“我们轮流玩吧！”', py: 'Lèle xiǎng xiān wán. Dòudou shuō: “Wǒmen lúnliú wán ba!”', en: 'Lele wants to go first. Doudou says: "Let\'s take turns!"', pic: 'lele_first', bg: 'day' },
-            { zh: '乐乐摔倒了。豆豆说：“你没事吧？我来帮你。”', py: 'Lèle shuāidǎo le. Dòudou shuō: “Nǐ méi shì ba? Wǒ lái bāng nǐ.”', en: 'Lele falls down. Doudou says: "Are you OK? Let me help you."', pic: 'bangmang', bg: 'day' },
+            { zh: '小明想先玩。豆豆说：“我们轮流玩吧！”', py: 'Xiǎomíng xiǎng xiān wán. Dòudou shuō: “Wǒmen lúnliú wán ba!”', en: 'Xiaoming wants to go first. Doudou says: "Let\'s take turns!"', pic: 'lele_first', bg: 'day' },
+            { zh: '小明摔倒了。豆豆说：“你没事吧？我来帮你。”', py: 'Xiǎomíng shuāidǎo le. Dòudou shuō: “Nǐ méi shì ba? Wǒ lái bāng nǐ.”', en: 'Xiaoming falls down. Doudou says: "Are you OK? Let me help you."', pic: 'bangmang', bg: 'day' },
             { zh: '后来，他们一起玩捉迷藏，还荡了秋千，真开心！', py: 'Hòulái, tāmen yìqǐ wán zhuōmícáng, hái dàng le qiūqiān, zhēn kāixīn!', en: 'Then they play hide-and-seek and go on the swings together. What fun!', pic: 'zhuomicang_swing', bg: 'day' }
           ],
           questions: [
             { q: { zh: '下课了，豆豆跑到哪里？', py: 'Xià kè le, Dòudou pǎo dào nǎli?' }, options: ['caochang', 'wufan', 'xiake'], answer: 'caochang', lv: 1 },
             { q: { zh: '滑梯前面，大家在做什么？', py: 'Huátī qiánmiàn, dàjiā zài zuò shénme?' }, options: ['paidui', 'jushou', 'huida'], answer: 'paidui', lv: 1 },
-            { q: { zh: '乐乐摔倒了，豆豆做什么？', py: 'Lèle shuāidǎo le, Dòudou zuò shénme?' }, options: ['bangmang', 'jie', 'ying'], answer: 'bangmang', lv: 1 },
+            { q: { zh: '小明摔倒了，豆豆做什么？', py: 'Xiǎomíng shuāidǎo le, Dòudou zuò shénme?' }, options: ['bangmang', 'jie', 'ying'], answer: 'bangmang', lv: 1 },
             { q: { zh: '最后他们玩什么？', py: 'Zuìhòu tāmen wán shénme?' }, options: ['zhuomicang', 'wufan', 'guize'], answer: 'zhuomicang', lv: 2 }
           ]
         },
@@ -416,14 +416,14 @@ window.ACADEMY_CONTENT = {
             { zh: '老师拿出一本书，问了一个问题：“小鸟住在哪里？”', py: 'Lǎoshī ná chū yì běn shū, wèn le yí ge wèntí: “Xiǎoniǎo zhù zài nǎli?”', en: 'The teacher takes out a book and asks a question: "Where do little birds live?"', pic: 'wenti', bg: 'day' },
             { zh: '豆豆举手回答：“小鸟住在树上！”', py: 'Dòudou jǔ shǒu huídá: “Xiǎoniǎo zhù zài shù shang!”', en: 'Doudou raises his hand and answers: "Little birds live in trees!"', pic: 'jushou', bg: 'day' },
             { zh: '中午，大家一起吃午饭，饭菜真香！', py: 'Zhōngwǔ, dàjiā yìqǐ chī wǔfàn, fàncài zhēn xiāng!', en: 'At noon everyone eats lunch together. It smells so good!', pic: 'wufan', bg: 'day' },
-            { zh: '乐乐没有笔，豆豆借给他一支笔。', py: 'Lèle méiyǒu bǐ, Dòudou jiè gěi tā yì zhī bǐ.', en: "Lele hasn't got a pencil, so Doudou lends him one.", pic: 'jie', bg: 'day' },
-            { zh: '下午玩游戏，大家先听规则。乐乐赢了，豆豆输了。', py: 'Xiàwǔ wán yóuxì, dàjiā xiān tīng guīzé. Lèle yíng le, Dòudou shū le.', en: 'In the afternoon they play a game. First everyone listens to the rules. Lele wins and Doudou loses.', pic: 'lele_wins', bg: 'day' },
+            { zh: '小明没有笔，豆豆借给他一支笔。', py: 'Xiǎomíng méiyǒu bǐ, Dòudou jiè gěi tā yì zhī bǐ.', en: "Xiaoming hasn't got a pencil, so Doudou lends him one.", pic: 'jie', bg: 'day' },
+            { zh: '下午玩游戏，大家先听规则。小明赢了，豆豆输了。', py: 'Xiàwǔ wán yóuxì, dàjiā xiān tīng guīzé. Xiǎomíng yíng le, Dòudou shū le.', en: 'In the afternoon they play a game. First everyone listens to the rules. Xiaoming wins and Doudou loses.', pic: 'lele_wins', bg: 'day' },
             { zh: '豆豆说：“没关系，下次再来！”', py: 'Dòudou shuō: “Méi guānxi, xià cì zài lái!”', en: 'Doudou says: "That\'s OK, next time!"', pic: 'shu', bg: 'day' }
           ],
           questions: [
             { q: { zh: '上课的时候，教室里怎么样？', py: 'Shàng kè de shíhou, jiàoshì li zěnmeyàng?' }, options: ['anjing', 'ying', 'xiake'], answer: 'anjing', lv: 1 },
             { q: { zh: '豆豆举手做什么？', py: 'Dòudou jǔ shǒu zuò shénme?' }, options: ['huida', 'bangmang', 'paidui'], answer: 'huida', lv: 1 },
-            { q: { zh: '乐乐没有笔，豆豆做什么？', py: 'Lèle méiyǒu bǐ, Dòudou zuò shénme?' }, options: ['jie', 'fenxiang', 'lunliu'], answer: 'jie', lv: 1 },
+            { q: { zh: '小明没有笔，豆豆做什么？', py: 'Xiǎomíng méiyǒu bǐ, Dòudou zuò shénme?' }, options: ['jie', 'fenxiang', 'lunliu'], answer: 'jie', lv: 1 },
             { q: { zh: '玩游戏的时候，豆豆赢了还是输了？', py: 'Wán yóuxì de shíhou, Dòudou yíng le háishi shū le?' }, options: ['shu', 'ying', 'guize'], answer: 'shu', lv: 2 }
           ]
         }
@@ -508,7 +508,7 @@ window.ACADEMY_CONTENT = {
         { id: 'jinzhang', zh: '紧张', py: 'jǐnzhāng', en: 'nervous', es: 'nervioso', pic: 'f_jinzhang', lv: 2, s: { zh: '上台唱歌，我有点儿紧张。', py: 'Shàng tái chàng gē, wǒ yǒudiǎnr jǐnzhāng.' } },
         { id: 'shiwang', zh: '失望', py: 'shīwàng', en: 'disappointed', es: 'decepcionado', pic: 'f_shiwang', lv: 2, s: { zh: '冰淇淋掉了，豆豆很失望。', py: 'Bīngqílín diào le, Dòudou hěn shīwàng.' } },
         { id: 'yonggan', zh: '勇敢', py: 'yǒnggǎn', en: 'brave', es: 'valiente', pic: 'f_yonggan', lv: 2, s: { zh: '你真勇敢！', py: 'Nǐ zhēn yǒnggǎn!' } },
-        { id: 'anwei', zh: '安慰', py: 'ānwèi', en: 'to comfort', es: 'consolar', pic: 'f_anwei', lv: 2, s: { zh: '乐乐哭了，豆豆安慰他。', py: 'Lèle kū le, Dòudou ānwèi tā.' } },
+        { id: 'anwei', zh: '安慰', py: 'ānwèi', en: 'to comfort', es: 'consolar', pic: 'f_anwei', lv: 2, s: { zh: '乐乐哭了，豆豆安慰她。', py: 'Lèle kū le, Dòudou ānwèi tā.' } },
         { id: 'daoqian', zh: '道歉', py: 'dàoqiàn', en: 'to say sorry', es: 'pedir perdón', pic: 'f_daoqian', lv: 2, s: { zh: '做错了要道歉。', py: 'Zuò cuò le yào dàoqiàn.' } },
         { id: 'yuanliang', zh: '原谅', py: 'yuánliàng', en: 'to forgive', es: 'perdonar', pic: 'f_yuanliang', lv: 2, s: { zh: '没关系，我原谅你了。', py: 'Méi guānxi, wǒ yuánliàng nǐ le.' } },
         { id: 'shenhuxi', zh: '深呼吸', py: 'shēn hūxī', en: 'take a deep breath', es: 'respirar hondo', pic: 'f_shenhuxi', lv: 2, s: { zh: '生气的时候，先深呼吸。', py: 'Shēngqì de shíhou, xiān shēn hūxī.' } },
@@ -535,33 +535,33 @@ window.ACADEMY_CONTENT = {
           id: 's7', title: { zh: '城堡倒了', py: 'Chéngbǎo dǎo le', en: 'The castle fell down' },
           pages: [
             { zh: '豆豆用积木搭了一座高高的城堡。', py: 'Dòudou yòng jīmù dā le yí zuò gāogāo de chéngbǎo.', en: 'Doudou builds a tall, tall castle out of blocks.', pic: 'blocks_castle', bg: 'day' },
-            { zh: '弟弟跑过来，一不小心，城堡倒了！', py: 'Dìdi pǎo guòlai, yí bù xiǎoxīn, chéngbǎo dǎo le!', en: 'His little brother runs over and, oops, the castle falls down!', pic: 'castle_falls', bg: 'day' },
+            { zh: '姐姐跑过来，一不小心，城堡倒了！', py: 'Jiějie pǎo guòlai, yí bù xiǎoxīn, chéngbǎo dǎo le!', en: 'His big sister runs over and, oops, the castle falls down!', pic: 'castle_falls', bg: 'day' },
             { zh: '豆豆又失望又生气，大叫：“我生气了！”', py: 'Dòudou yòu shīwàng yòu shēngqì, dà jiào: “Wǒ shēngqì le!”', en: 'Doudou is disappointed and angry. He shouts: "I\'m angry!"', pic: 'angry_castle', bg: 'day' },
             { zh: '妈妈说：“别生气，先深呼吸。”豆豆慢慢冷静下来。', py: 'Māma shuō: “Bié shēngqì, xiān shēn hūxī.” Dòudou mànmàn lěngjìng xiàlai.', en: 'Mum says: "Don\'t be angry. First take a deep breath." Slowly, Doudou calms down.', pic: 'mum_breathe', bg: 'day' },
-            { zh: '弟弟向豆豆道歉：“对不起！”', py: 'Dìdi xiàng Dòudou dàoqiàn: “Duìbuqǐ!”', en: 'His little brother says sorry to Doudou: "Sorry!"', pic: 'didi_sorry', bg: 'day' },
-            { zh: '豆豆原谅了弟弟：“没关系，我们一起再搭一个吧！”', py: 'Dòudou yuánliàng le dìdi: “Méi guānxi, wǒmen yìqǐ zài dā yí ge ba!”', en: 'Doudou forgives him: "That\'s OK, let\'s build another one together!"', pic: 'rebuild', bg: 'day' }
+            { zh: '姐姐向豆豆道歉：“对不起！”', py: 'Jiějie xiàng Dòudou dàoqiàn: “Duìbuqǐ!”', en: 'His big sister says sorry to Doudou: "Sorry!"', pic: 'didi_sorry', bg: 'day' },
+            { zh: '豆豆原谅了姐姐：“没关系，我们一起再搭一个吧！”', py: 'Dòudou yuánliàng le jiějie: “Méi guānxi, wǒmen yìqǐ zài dā yí ge ba!”', en: 'Doudou forgives her: "That\'s OK, let\'s build another one together!"', pic: 'rebuild', bg: 'day' }
           ],
           questions: [
             { q: { zh: '城堡倒了，豆豆心情怎么样？', py: 'Chéngbǎo dǎo le, Dòudou xīnqíng zěnmeyàng?' }, options: ['shengqi', 'xiao', 'lei'], answer: 'shengqi', lv: 1 },
             { q: { zh: '妈妈说，先做什么？', py: 'Māma shuō, xiān zuò shénme?' }, options: ['shenhuxi', 'ku', 'xiao'], answer: 'shenhuxi', lv: 1 },
-            { q: { zh: '弟弟说“对不起”，他在做什么？', py: 'Dìdi shuō “duìbuqǐ”, tā zài zuò shénme?' }, options: ['daoqian', 'anwei', 'wuliao'], answer: 'daoqian', lv: 2 },
-            { q: { zh: '弟弟道歉以后，豆豆做什么？', py: 'Dìdi dàoqiàn yǐhòu, Dòudou zuò shénme?' }, options: ['yuanliang', 'shengqi', 'ku'], answer: 'yuanliang', lv: 2 }
+            { q: { zh: '姐姐说“对不起”，她在做什么？', py: 'Jiějie shuō “duìbuqǐ”, tā zài zuò shénme?' }, options: ['daoqian', 'anwei', 'wuliao'], answer: 'daoqian', lv: 2 },
+            { q: { zh: '姐姐道歉以后，豆豆做什么？', py: 'Jiějie dàoqiàn yǐhòu, Dòudou zuò shénme?' }, options: ['yuanliang', 'shengqi', 'ku'], answer: 'yuanliang', lv: 2 }
           ]
         },
         {
           id: 's8', title: { zh: '你怎么了？', py: 'Nǐ zěnme le?', en: "What's wrong?" },
           pages: [
-            { zh: '今天乐乐不说话，一个人坐着。', py: 'Jīntiān Lèle bù shuōhuà, yí ge rén zuòzhe.', en: "Today Lele isn't talking. He's sitting on his own.", pic: 'lele_alone', bg: 'day' },
-            { zh: '豆豆走过去问：“乐乐，你怎么了？”', py: 'Dòudou zǒu guòqu wèn: “Lèle, nǐ zěnme le?”', en: 'Doudou goes over and asks: "Lele, what\'s wrong?"', pic: 'ask_lele', bg: 'day' },
+            { zh: '今天乐乐不说话，一个人坐着。', py: 'Jīntiān Lèle bù shuōhuà, yí ge rén zuòzhe.', en: "Today Lele isn't talking. She's sitting on her own.", pic: 'lele_alone', bg: 'day' },
+            { zh: '豆豆走过去问：“姐姐，你怎么了？”', py: 'Dòudou zǒu guòqu wèn: “Jiějie, nǐ zěnme le?”', en: 'Doudou goes over and asks: "Big sister, what\'s wrong?"', pic: 'ask_lele', bg: 'day' },
             { zh: '乐乐说：“明天我要唱歌，我有点儿紧张，也有点儿害羞。”', py: 'Lèle shuō: “Míngtiān wǒ yào chàng gē, wǒ yǒudiǎnr jǐnzhāng, yě yǒudiǎnr hàixiū.”', en: 'Lele says: "Tomorrow I have to sing. I\'m a bit nervous, and a bit shy too."', pic: 'lele_nervous', bg: 'day' },
-            { zh: '豆豆安慰他：“别担心，你唱得非常好！”', py: 'Dòudou ānwèi tā: “Bié dānxīn, nǐ chàng de fēicháng hǎo!”', en: 'Doudou comforts him: "Don\'t worry, you sing really well!"', pic: 'anwei_lele', bg: 'day' },
-            { zh: '第二天，乐乐唱完歌，豆豆说：“你真勇敢！”', py: 'Dì-èr tiān, Lèle chàng wán gē, Dòudou shuō: “Nǐ zhēn yǒnggǎn!”', en: 'The next day, Lele finishes his song. Doudou says: "You\'re so brave!"', pic: 'lele_sings', bg: 'day' },
+            { zh: '豆豆安慰她：“别担心，你唱得非常好！”', py: 'Dòudou ānwèi tā: “Bié dānxīn, nǐ chàng de fēicháng hǎo!”', en: 'Doudou comforts her: "Don\'t worry, you sing really well!"', pic: 'anwei_lele', bg: 'day' },
+            { zh: '第二天，乐乐唱完歌，豆豆说：“你真勇敢！”', py: 'Dì-èr tiān, Lèle chàng wán gē, Dòudou shuō: “Nǐ zhēn yǒnggǎn!”', en: 'The next day, Lele finishes her song. Doudou says: "You\'re so brave!"', pic: 'lele_sings', bg: 'day' },
             { zh: '乐乐送给豆豆一张画，豆豆又吃惊又开心！', py: 'Lèle sòng gěi Dòudou yì zhāng huà, Dòudou yòu chījīng yòu kāixīn!', en: 'Lele gives Doudou a drawing. Doudou is surprised and happy!', pic: 'gift_drawing', bg: 'day' }
           ],
           questions: [
-            { q: { zh: '乐乐为什么不说话？', py: 'Lèle wèishénme bù shuōhuà?' }, options: ['jinzhang', 'lei', 'shengqi'], answer: 'jinzhang', lv: 1 },
+            { q: { zh: '乐乐为什么不说话？', py: 'Lèle wèishénme bù shuōhuà?' }, options: ['jinzhang', 'lei', 'shengqi'], answer: 'jinzhang', pics: {'jinzhang': 'lf_jinzhang', 'lei': 'lf_lei', 'shengqi': 'lf_shengqi'}, lv: 1 },
             { q: { zh: '乐乐紧张，豆豆做什么？', py: 'Lèle jǐnzhāng, Dòudou zuò shénme?' }, options: ['anwei', 'daoqian', 'ku'], answer: 'anwei', lv: 1 },
-            { q: { zh: '乐乐唱完歌，豆豆说他怎么样？', py: 'Lèle chàng wán gē, Dòudou shuō tā zěnmeyàng?' }, options: ['yonggan', 'haipa', 'wuliao'], answer: 'yonggan', lv: 2 },
+            { q: { zh: '乐乐唱完歌，豆豆说她怎么样？', py: 'Lèle chàng wán gē, Dòudou shuō tā zěnmeyàng?' }, options: ['yonggan', 'haipa', 'wuliao'], answer: 'yonggan', pics: {'yonggan': 'lf_yonggan', 'haipa': 'lf_haipa', 'wuliao': 'lf_wuliao'}, lv: 2 },
             { q: { zh: '看到画，豆豆心情怎么样？', py: 'Kàn dào huà, Dòudou xīnqíng zěnmeyàng?' }, options: ['chijing', 'nanguo', 'lei'], answer: 'chijing', lv: 2 }
           ]
         }
@@ -725,7 +725,7 @@ window.ACADEMY_CONTENT = {
       newStory: {
         id: 'n5', title: { zh: '去公园', py: 'Qù gōngyuán', en: 'Going to the park' },
         pages: [
-          { zh: '星期天，乐乐和爸爸坐地铁去公园。', py: 'Xīngqītiān, Lèle hé bàba zuò dìtiě qù gōngyuán.', en: 'On Sunday, Lele and his dad take the subway to the park.', pic: 'n5_1', bg: 'day' },
+          { zh: '星期天，乐乐和爸爸坐地铁去公园。', py: 'Xīngqītiān, Lèle hé bàba zuò dìtiě qù gōngyuán.', en: 'On Sunday, Lele and her dad take the subway to the park.', pic: 'n5_1', bg: 'day' },
           { zh: '到了下一站，他们下车，从出口出来。', py: 'Dào le xià yí zhàn, tāmen xià chē, cóng chūkǒu chūlai.', en: 'At the next stop they get off and come out of the exit.', pic: 'n5_2', bg: 'day' },
           { zh: '爸爸说：“一直走，过马路，公园就在对面。”', py: 'Bàba shuō: “Yìzhí zǒu, guò mǎlù, gōngyuán jiù zài duìmiàn.”', en: 'Dad says: "Go straight on, cross the street, and the park is right across."', pic: 'n5_3', bg: 'day' },
           { zh: '在公园里，乐乐看到很多鸽子，鸽子在吃东西。', py: 'Zài gōngyuán li, Lèle kàn dào hěn duō gēzi, gēzi zài chī dōngxi.', en: 'In the park, Lele sees lots of pigeons. The pigeons are eating.', pic: 'n5_4', bg: 'day' },
@@ -735,7 +735,7 @@ window.ACADEMY_CONTENT = {
           { q: { zh: '乐乐和爸爸怎么去公园？', py: 'Lèle hé bàba zěnme qù gōngyuán?' }, options: ['ditiezhan', 'zuofeiji', 'huati'], answer: 'ditiezhan', lv: 1 },
           { q: { zh: '他们从哪儿出来？', py: 'Tāmen cóng nǎr chūlai?' }, options: ['chukou', 'rukou', 'pangbian'], answer: 'chukou', lv: 1 },
           { q: { zh: '公园在哪儿？', py: 'Gōngyuán zài nǎr?' }, options: ['duimian', 'pangbian', 'ditiezhan'], answer: 'duimian', lv: 1 },
-          { q: { zh: '鸽子飞到乐乐头上，乐乐怎么了？', py: 'Gēzi fēi dào Lèle tóu shang, Lèle zěnme le?' }, options: ['xiao', 'ku', 'shengqi'], answer: 'xiao', lv: 2 }
+          { q: { zh: '鸽子飞到乐乐头上，乐乐怎么了？', py: 'Gēzi fēi dào Lèle tóu shang, Lèle zěnme le?' }, options: ['xiao', 'ku', 'shengqi'], answer: 'xiao', pics: {'xiao': 'lf_xiao', 'ku': 'lf_ku', 'shengqi': 'lf_shengqi'}, lv: 2 }
         ]
       },
       dialogues: [
@@ -816,7 +816,7 @@ window.ACADEMY_CONTENT = {
         { id: 'zhaodao', zh: '找到', py: 'zhǎodào', en: 'to find', es: 'encontrar', pic: 'dt_found', lv: 1, s: { zh: '我找到了！', py: 'Wǒ zhǎo dào le!' } },
         { id: 'faxian', zh: '发现', py: 'fāxiàn', en: 'to discover, to notice', es: 'descubrir', pic: 'dt_discover', lv: 1, s: { zh: '豆豆发现了一根羽毛。', py: 'Dòudou fāxiàn le yì gēn yǔmáo.' } },
         { id: 'yuanlai', zh: '原来', py: 'yuánlái', en: 'so it was..., it turns out', es: 'resulta que', pic: 'dt_turnsout', lv: 1, s: { zh: '原来是你呀！', py: 'Yuánlái shì nǐ ya!' } },
-        { id: 'dai', zh: '戴', py: 'dài', en: 'to wear (a hat, glasses)', es: 'llevar puesto (gorro, gafas)', pic: 'dt_wear', lv: 1, s: { zh: '豆豆戴着红帽子。', py: 'Dòudou dàizhe hóng màozi.' } },
+        { id: 'dai', zh: '戴', py: 'dài', en: 'to wear (a hat, glasses)', es: 'llevar puesto (gorro, gafas)', pic: 'dt_wear', lv: 1, s: { zh: '乐乐戴着红帽子。', py: 'Lèle dàizhe hóng màozi.' } },
         { id: 'xiang_like', zh: '像', py: 'xiàng', en: 'to look like', es: 'parecerse a', pic: 'dt_alike', lv: 1, s: { zh: '这个脚印很像弟弟的。', py: 'Zhè ge jiǎoyìn hěn xiàng dìdi de.' } },
         { id: 'yiyang', zh: '一样', py: 'yíyàng', en: 'the same', es: 'igual', pic: 'dt_same', lv: 1, s: { zh: '我们的帽子一样。', py: 'Wǒmen de màozi yíyàng.' } },
         { id: 'chang', zh: '长', py: 'cháng', en: 'long', es: 'largo', pic: 'dt_long', lv: 1, s: { zh: '长颈鹿的脖子很长。', py: 'Chángjǐnglù de bózi hěn cháng.' } },
@@ -855,21 +855,21 @@ window.ACADEMY_CONTENT = {
         {
           id: 's11', title: { zh: '谁拿了我的帽子？', py: 'Shéi ná le wǒ de màozi?', en: 'Who took my hat?' },
           pages: [
-            { zh: '豆豆的红帽子丢了！他说：“我来当小侦探，一定要找到它！”', py: 'Dòudou de hóng màozi diū le! Tā shuō: “Wǒ lái dāng xiǎo zhēntàn, yídìng yào zhǎo dào tā!”', en: 'Doudou\'s red hat is lost! He says: "I\'ll be a little detective. I\'m going to find it!"', pic: 's11_1', bg: 'day', y: { zh: '豆豆的红帽子丢了！他来当小侦探。', py: 'Dòudou de hóng màozi diū le! Tā lái dāng xiǎo zhēntàn.', en: 'Doudou\'s red hat is lost! He will be a little detective.' } },
-            { zh: '豆豆发现了第一个线索：地上有一根灰色的羽毛。他猜：“是咕咕吗？”', py: 'Dòudou fāxiàn le dì yī ge xiànsuǒ: dì shang yǒu yì gēn huīsè de yǔmáo. Tā cāi: “Shì Gūgū ma?”', en: 'Doudou finds the first clue: a grey feather on the ground. He guesses: "Is it Coo-coo?"', pic: 's11_2', bg: 'day', y: { zh: '线索：一根灰色的羽毛。是咕咕吗？', py: 'Xiànsuǒ: yì gēn huīsè de yǔmáo. Shì Gūgu ma?', en: 'A clue: a grey feather. Is it Gugu?' } },
+            { zh: '乐乐的红帽子丢了！她说：“我来当小侦探，一定要找到它！”', py: 'Lèle de hóng màozi diū le! Tā shuō: “Wǒ lái dāng xiǎo zhēntàn, yídìng yào zhǎo dào tā!”', en: 'Lele\'s red hat is lost! She says: "I\'ll be a little detective. I\'m going to find it!"', pic: 's11_1', bg: 'day', y: { zh: '乐乐的红帽子丢了！她来当小侦探。', py: 'Lèle de hóng màozi diū le! Tā lái dāng xiǎo zhēntàn.', en: 'Lele\'s red hat is lost! She will be a little detective.' } },
+            { zh: '乐乐发现了第一个线索：地上有一根灰色的羽毛。她猜：“是咕咕吗？”', py: 'Lèle fāxiàn le dì yī ge xiànsuǒ: dì shang yǒu yì gēn huīsè de yǔmáo. Tā cāi: “Shì Gūgū ma?”', en: 'Lele finds the first clue: a grey feather on the ground. She guesses: "Is it Coo-coo?"', pic: 's11_2', bg: 'day', y: { zh: '线索：一根灰色的羽毛。是咕咕吗？', py: 'Xiànsuǒ: yì gēn huīsè de yǔmáo. Shì Gūgu ma?', en: 'A clue: a grey feather. Is it Gugu?' } },
             { zh: '咕咕说：“不是我！我只有羽毛，没有帽子。”', py: 'Gūgū shuō: “Bú shì wǒ! Wǒ zhǐ yǒu yǔmáo, méiyǒu màozi.”', en: 'Coo-coo says: "Not me! I only have feathers, I don\'t have a hat."', pic: 's11_3', bg: 'day', y: { zh: '咕咕说：“不是我！”', py: 'Gūgu shuō: “Bú shì wǒ!”', en: 'Gugu says: "Not me!"' } },
-            { zh: '第二个线索：一个小脚印，比豆豆的脚小多了，很像弟弟的。', py: 'Dì èr ge xiànsuǒ: yí ge xiǎo jiǎoyìn, bǐ Dòudou de jiǎo xiǎo duō le, hěn xiàng dìdi de.', en: "The second clue: a little footprint, much smaller than Doudou's foot. It looks a lot like his little brother's.", pic: 's11_4', bg: 'day', y: { zh: '线索：一个小脚印，很像弟弟的。', py: 'Xiànsuǒ: yí ge xiǎo jiǎoyìn, hěn xiàng dìdi de.', en: 'A clue: a small footprint, a lot like little brother\'s.' } },
-            { zh: '弟弟说：“不是我！我的帽子是蓝色的，跟你的不一样。”', py: 'Dìdi shuō: “Bú shì wǒ! Wǒ de màozi shì lánsè de, gēn nǐ de bù yíyàng.”', en: 'His little brother says: "Not me! My hat is blue. It\'s not the same as yours."', pic: 's11_5', bg: 'day', y: { zh: '弟弟说：“不是我！我的帽子是蓝色的。”', py: 'Dìdi shuō: “Bú shì wǒ! Wǒ de màozi shì lánsè de.”', en: 'Little brother says: "Not me! My hat is blue."' } },
-            { zh: '乐乐走过来，看了看豆豆，哈哈大笑。', py: 'Lèle zǒu guòlai, kàn le kàn Dòudou, hāhā dà xiào.', en: 'Lele comes over, takes a look at Doudou, and laughs out loud.', pic: 's11_6', bg: 'day', y: { zh: '乐乐看了看豆豆，哈哈大笑。', py: 'Lèle kàn le kàn Dòudou, hāhā dà xiào.', en: 'Lele looks at Doudou and bursts out laughing.' } },
-            { zh: '“豆豆，你的帽子不是在你头上吗？”', py: '“Dòudou, nǐ de màozi bú shì zài nǐ tóu shang ma?”', en: '"Doudou, isn\'t your hat on your head?"', pic: 's11_7', bg: 'day', y: { zh: '“豆豆，帽子在你头上！”', py: '“Dòudou, màozi zài nǐ tóu shang!”', en: '"Doudou, the hat is on your head!"' } },
-            { zh: '豆豆摸摸头。原来，帽子一直戴在他头上！大家都笑了。', py: 'Dòudou mōmo tóu. Yuánlái, màozi yìzhí dài zài tā tóu shang! Dàjiā dōu xiào le.', en: 'Doudou touches his head. So that\'s where it was: he was wearing the hat all along! Everyone laughs.', pic: 's11_8', bg: 'day', y: { zh: '原来，帽子一直戴在他头上！', py: 'Yuánlái, màozi yìzhí dài zài tā tóu shang!', en: 'So the hat was on his head all along!' } }
+            { zh: '第二个线索：一个小脚印，比乐乐的脚小多了，很像弟弟的。', py: 'Dì èr ge xiànsuǒ: yí ge xiǎo jiǎoyìn, bǐ Lèle de jiǎo xiǎo duō le, hěn xiàng dìdi de.', en: "The second clue: a little footprint, much smaller than Lele's foot. It looks a lot like her little brother's.", pic: 's11_4', bg: 'day', y: { zh: '线索：一个小脚印，很像弟弟的。', py: 'Xiànsuǒ: yí ge xiǎo jiǎoyìn, hěn xiàng dìdi de.', en: 'A clue: a small footprint, a lot like little brother\'s.' } },
+            { zh: '弟弟说：“不是我！我的帽子是蓝色的，跟你的不一样。”', py: 'Dìdi shuō: “Bú shì wǒ! Wǒ de màozi shì lánsè de, gēn nǐ de bù yíyàng.”', en: 'Her little brother says: "Not me! My hat is blue. It\'s not the same as yours."', pic: 's11_5', bg: 'day', y: { zh: '弟弟说：“不是我！我的帽子是蓝色的。”', py: 'Dìdi shuō: “Bú shì wǒ! Wǒ de màozi shì lánsè de.”', en: 'Little brother says: "Not me! My hat is blue."' } },
+            { zh: '妈妈走过来，看了看乐乐，哈哈大笑。', py: 'Māma zǒu guòlai, kàn le kàn Lèle, hāhā dà xiào.', en: 'Mum comes over, takes a look at Lele, and laughs out loud.', pic: 's11_6', bg: 'day', y: { zh: '妈妈看了看乐乐，哈哈大笑。', py: 'Māma kàn le kàn Lèle, hāhā dà xiào.', en: 'Mum looks at Lele and bursts out laughing.' } },
+            { zh: '“乐乐，你的帽子不是在你头上吗？”', py: '“Lèle, nǐ de màozi bú shì zài nǐ tóu shang ma?”', en: '"Lele, isn\'t your hat on your head?"', pic: 's11_7', bg: 'day', y: { zh: '“乐乐，帽子在你头上！”', py: '“Lèle, màozi zài nǐ tóu shang!”', en: '"Lele, the hat is on your head!"' } },
+            { zh: '乐乐摸摸头。原来，帽子一直戴在她头上！大家都笑了。', py: 'Lèle mōmo tóu. Yuánlái, màozi yìzhí dài zài tā tóu shang! Dàjiā dōu xiào le.', en: 'Lele touches her head. So that\'s where it was: she was wearing the hat all along! Everyone laughs.', pic: 's11_8', bg: 'day', y: { zh: '原来，帽子一直戴在她头上！', py: 'Yuánlái, màozi yìzhí dài zài tā tóu shang!', en: 'So the hat was on her head all along!' } }
           ],
           questions: [
-            { q: { zh: '豆豆的帽子怎么了？', py: 'Dòudou de màozi zěnme le?' }, options: ['diu', 'zhaodao', 'yiyang'], answer: 'diu', lv: 1 },
-            { q: { zh: '豆豆想当什么？', py: 'Dòudou xiǎng dāng shénme?' }, options: ['zhentan', 'miyu', 'xiansuo'], answer: 'zhentan', lv: 1 },
+            { q: { zh: '乐乐的帽子怎么了？', py: 'Lèle de màozi zěnme le?' }, options: ['diu', 'zhaodao', 'yiyang'], answer: 'diu', pics: {'diu': 'lele_lost'}, lv: 1 },
+            { q: { zh: '乐乐想当什么？', py: 'Lèle xiǎng dāng shénme?' }, options: ['zhentan', 'miyu', 'xiansuo'], answer: 'zhentan', pics: {'zhentan': 's11_1'}, lv: 1 },
             { q: { zh: '羽毛是谁的？', py: 'Yǔmáo shì shéi de?' }, options: ['gezi', 'didi', 'konglong'], answer: 'gezi', lv: 1 },
             { q: { zh: '小脚印像谁的？', py: 'Xiǎo jiǎoyìn xiàng shéi de?' }, options: ['didi', 'gezi', 'jiejie'], answer: 'didi', lv: 2 },
-            { q: { zh: '乐乐看了看豆豆，他怎么了？', py: 'Lèle kàn le kàn Dòudou, tā zěnme le?' }, options: ['xiao', 'ku', 'shengqi'], answer: 'xiao', lv: 2 },
+            { q: { zh: '妈妈看了看乐乐，她怎么了？', py: 'Māma kàn le kàn Lèle, tā zěnme le?' }, options: ['xiao', 'ku', 'shengqi'], answer: 'xiao', pics: {'xiao': 'mf_xiao', 'ku': 'mf_ku', 'shengqi': 'mf_shengqi'}, lv: 2 },
             { q: { zh: '最后，帽子在哪儿？', py: 'Zuìhòu, màozi zài nǎr?' }, options: ['dai', 'diu', 'yuan'], answer: 'dai', lv: 2 }
           ]
         },
@@ -1067,10 +1067,10 @@ window.ACADEMY_CONTENT = {
       newStory: {
         id: 'n7', title: { zh: '乐乐的早饭', py: 'Lèle de zǎofàn', en: "Lele's breakfast" },
         pages: [
-          { zh: '星期天早上，乐乐和爸爸一起做早饭。', py: 'Xīngqītiān zǎoshang, Lèle hé bàba yìqǐ zuò zǎofàn.', en: 'On Sunday morning, Lele and his dad make breakfast together.', pic: 'n7_1', bg: 'morning' },
+          { zh: '星期天早上，乐乐和爸爸一起做早饭。', py: 'Xīngqītiān zǎoshang, Lèle hé bàba yìqǐ zuò zǎofàn.', en: 'On Sunday morning, Lele and her dad make breakfast together.', pic: 'n7_1', bg: 'morning' },
           { zh: '爸爸先把苹果洗干净，再切成小块。', py: 'Bàba xiān bǎ píngguǒ xǐ gānjìng, zài qiē chéng xiǎo kuài.', en: 'First Dad washes the apples well, then cuts them into small pieces.', pic: 'n7_2', bg: 'morning' },
           { zh: '乐乐把苹果放在碗里，加了一勺酸奶。', py: 'Lèle bǎ píngguǒ fàng zài wǎn li, jiā le yì sháo suānnǎi.', en: 'Lele puts the apples in a bowl and adds a spoonful of yogurt.', pic: 'n7_3', bg: 'morning' },
-          { zh: '他尝了一口：“不甜。”爸爸说：“加一点儿蜂蜜吧。”', py: 'Tā cháng le yì kǒu: “Bù tián.” Bàba shuō: “Jiā yìdiǎnr fēngmì ba.”', en: 'He tastes it: "Not sweet." Dad says: "Add a little honey."', pic: 'n7_4', bg: 'morning' },
+          { zh: '她尝了一口：“不甜。”爸爸说：“加一点儿蜂蜜吧。”', py: 'Tā cháng le yì kǒu: “Bù tián.” Bàba shuō: “Jiā yìdiǎnr fēngmì ba.”', en: 'She tastes it: "Not sweet." Dad says: "Add a little honey."', pic: 'n7_4', bg: 'morning' },
           { zh: '乐乐又尝了尝：“现在很甜，真好吃！”', py: 'Lèle yòu cháng le cháng: “Xiànzài hěn tián, zhēn hǎochī!”', en: 'Lele tastes it again: "Now it\'s sweet. Delicious!"', pic: 'n7_5', bg: 'morning' }
         ],
         questions: [
@@ -1234,9 +1234,9 @@ window.ACADEMY_CONTENT = {
       newStory: {
         id: 'n8', title: { zh: '浮还是沉？', py: 'Fú háishi chén?', en: 'Float or sink?' },
         pages: [
-          { zh: '乐乐和爸爸来到湖边。湖水很清。', py: 'Lèle hé bàba lái dào húbiān. Húshuǐ hěn qīng.', en: 'Lele and his dad come to the lake. The water is very clear.', pic: 'n8_1', bg: 'day' },
+          { zh: '乐乐和爸爸来到湖边。湖水很清。', py: 'Lèle hé bàba lái dào húbiān. Húshuǐ hěn qīng.', en: 'Lele and her dad come to the lake. The water is very clear.', pic: 'n8_1', bg: 'day' },
           { zh: '乐乐把一片叶子放在水上。叶子浮在水上。', py: 'Lèle bǎ yí piàn yèzi fàng zài shuǐ shang. Yèzi fú zài shuǐ shang.', en: 'Lele puts a leaf on the water. The leaf floats.', pic: 'n8_2', bg: 'day' },
-          { zh: '他又把一块小石头放进水里。“咚！”石头沉下去了。', py: 'Tā yòu bǎ yí kuài xiǎo shítou fàng jìn shuǐ li. “Dōng!” Shítou chén xiàqu le.', en: 'Then he puts a small stone into the water. Plop! The stone sinks.', pic: 'n8_3', bg: 'day' },
+          { zh: '她又把一块小石头放进水里。“咚！”石头沉下去了。', py: 'Tā yòu bǎ yí kuài xiǎo shítou fàng jìn shuǐ li. “Dōng!” Shítou chén xiàqu le.', en: 'Then she puts a small stone into the water. Plop! The stone sinks.', pic: 'n8_3', bg: 'day' },
           { zh: '一只小青蛙从石头旁边跳出来：“呱！”乐乐吓了一跳。', py: 'Yì zhī xiǎo qīngwā cóng shítou pángbiān tiào chūlai: “Guā!” Lèle xià le yí tiào.', en: 'A little frog jumps out from beside the rock: "Ribbit!" Lele gets a fright.', pic: 'n8_4', bg: 'day' },
           { zh: '小青蛙跳进水里，游走了。乐乐笑着说：“再见，小青蛙！”', py: 'Xiǎo qīngwā tiào jìn shuǐ li, yóu zǒu le. Lèle xiào zhe shuō: “Zàijiàn, xiǎo qīngwā!”', en: 'The little frog jumps into the water and swims away. Lele laughs: "Bye, little frog!"', pic: 'n8_5', bg: 'day' }
         ],
@@ -1284,7 +1284,7 @@ window.ACADEMY_CONTENT = {
 (function () {
   const EN = {"d1": ["What time do you get up in the morning?", "I get up at seven in the morning."], "d2": ["Do you brush your teeth first or wash your face first?", "I brush my teeth first, then wash my face."], "d3": ["Who is in your family?", "Dad, Mum, my little brother and me.", "Dad, Mum, my big sister and me."], "d4": ["Where does your grandma (mum's mum) live?", "My grandma lives in Spain."], "d5": ["What do you do before bed at night?", "First I have a bath, then I brush my teeth, then I go to sleep."], "d6": ["How do you travel to Spain?", "I go to Spain by plane."], "d7": ["Who do you miss?", "I miss Grandpa and Grandma."], "d8": ["Is it cold in Spain?", "Spain is very cold."], "d9": ["What do you eat at New Year?", "I eat twelve grapes."], "d10": ["Happy New Year!", "Happy New Year!"], "d11": ["What do you like to play at break time?", "I like playing on the slide."], "d12": ["Can I play with you?", "Yes! Let's play together."], "d13": ["Why are you raising your hand?", "Because I want to answer the question."], "d14": ["What are the rules for the slide?", "Everyone lines up and takes turns."], "d15": ["You lost. What now?", "That's OK, next time!"], "d16": ["How are you feeling today?", "I'm very happy today!"], "d17": ["When do you get angry?", "When my little brother takes my things, I get angry.", "When my big sister takes my things, I get angry."], "d18": ["Why are you sad?", "Because my castle fell down, I'm sad."], "d19": ["Your friend is crying. What do you do?", "I go and comfort him and give him a hug."], "d20": ["What are you scared of?", "I'm a bit scared of thunder."], "d21": ["How do you get to school?", "I go to school by subway."], "d22": ["If you get lost, what do you do?", "If I get lost, I stand still and ask a police officer for help."], "d23": ["How do we get from our home to the park?", "Out of the door, turn right, go straight on, cross the street and we're there."], "d24": ["Excuse me, where is the museum?", "The museum is across from the park."], "d25": ["Apples are three dollars each. Is that expensive?", "Too expensive! Make it a bit cheaper!"], "d26": ["Who is the tallest in your family?", "Dad is the tallest. He's a little taller than Mum."], "d27": ["Who do you think took the hat? Why?", "I think it was the little brother, because the footprint is small."], "d28": ["What are you wearing on your head today? What clothes are you wearing?", "I'm wearing a hat and red clothes."], "d29": ["Guess who I am: I'm chubby and I like eating bamboo.", "You're a panda!"], "d30": ["Is your home far from school?", "Not far, it's close: a ten-minute walk."], "d31": ["Do you like sweet food or salty food?", "I like sweet food."], "d32": ["What can you make? How do you make it?", "I can make a yogurt cup: first yogurt, then fruit, and last a little honey."], "d33": ["If it's too salty, what do you do?", "If it's too salty, next time I put in less salt."], "d34": ["What do you do before cooking?", "Before cooking, first I wash my hands."], "d35": ["Why can't you touch the oven?", "Because the oven is very hot, so I have to be careful."], "d36": ["What animals have you seen by the lake?", "I've seen a big white goose, a turtle and a little deer."], "d37": ["How does a tadpole turn into a frog?", "First it grows legs, then its tail gets shorter, and last it turns into a frog."], "d38": ["Why do bears sleep in winter?", "Because winter is very cold and there is nothing to eat, so bears hibernate."], "d39": ["What is your favourite animal? Why?", "My favourite is the beaver, because it can build a house."], "d40": ["If you put a stone in the water, will it float or sink?", "A stone will sink."]};
   // English for the comprehension questions (Level 2: shown when the parent taps EN)
-  const ENQ = {"出了站，往哪儿拐？": "Out of the station, which way do you turn?", "公园在哪儿？": "Where is the park?", "一直走，然后做什么？": "Go straight, and then what?", "豆豆他们要去哪儿？": "Where are Doudou and his family going?", "是谁叼走了地铁卡？": "Who grabbed the subway card?", "到了下一站，妈妈发现了什么？": "At the next stop, what did Mum realise?", "阿姨说先一直走，然后呢？": "The lady says go straight first. Then what?", "博物馆在公园的哪儿？": "Where is the museum, compared with the park?", "最后，咕咕站在什么上面？": "At the end, what is Gugu standing on?", "水果摊在哪儿？": "Where is the fruit stall?", "阿姨在做什么？": "What is the lady doing?", "三块钱一个，姐姐觉得怎么样？": "Three yuan each: what does his sister think?", "五块钱两个，是贵了还是便宜了？": "Two for five yuan: is that more expensive or cheaper?", "谁把地铁卡送回来了？": "Who brought the subway card back?", "乐乐和爸爸怎么去公园？": "How do Lele and his dad get to the park?", "他们从哪儿出来？": "Where do they come out?", "鸽子飞到乐乐头上，乐乐怎么了？": "A pigeon lands on Lele's head. What does Lele do?", "儿歌里，高的和什么不一样？": "In the rhyme, tall is different from what?", "小侦探在找什么？": "What is the little detective looking for?", "听什么，猜一猜？": "What do you listen to, to guess?", "豆豆的帽子怎么了？": "What happened to Doudou's hat?", "豆豆想当什么？": "What does Doudou want to be?", "羽毛是谁的？": "Whose feather is it?", "小脚印像谁的？": "Whose footprint does the small one look like?", "乐乐看了看豆豆，他怎么了？": "Lele looks at Doudou. What does he do?", "最后，帽子在哪儿？": "In the end, where is the hat?", "长颈鹿的脖子怎么样？": "What is the giraffe's neck like?", "小兔子的尾巴怎么样？": "What is the rabbit's tail like?", "熊猫胖还是瘦？": "Is the panda chubby or thin?", "大公鸡高还是矮？": "Is the rooster tall or short?", "豆豆听到了什么？": "What did Doudou hear?", "门旁边有什么？": "What is next to the door?", "原来是谁？": "Who was it?", "咕咕怎么了？": "What happened to Gugu?", "做饭以前，先要做什么？": "Before cooking, what do you do first?", "放进哪儿等一等？": "Where do you put it and wait?", "熟了，闻起来怎么样？": "When it's cooked, how does it smell?", "豆豆和姐姐跟妈妈一起做什么？": "What do Doudou and his sister do with Mum?", "姐姐用刀做什么？": "What does his sister do with the knife?", "豆豆在西兰花上加了什么？": "What did Doudou add to the broccoli?", "妈妈把鱼放进了哪儿？": "Where did Mum put the fish?", "二十分钟以后，鱼怎么样了？": "After twenty minutes, what is the fish like?", "妈妈为什么说“别碰”？": "Why does Mum say \"don't touch\"?", "吃完晚饭，豆豆想吃什么样的？": "After dinner, what kind of food does Doudou want?", "先放一层什么？": "What goes in first, as the first layer?", "豆豆加的不是蜂蜜，是什么？": "What Doudou added wasn't honey. What was it?", "姐姐尝了一口，觉得怎么样？": "His sister tastes it. What does she think?", "乐乐和爸爸一起做什么？": "What do Lele and his dad do together?", "爸爸先把苹果怎么样？": "What does Dad do to the apples first?", "乐乐在苹果上加了什么？": "What does Lele add to the apples?", "加了蜂蜜以后，怎么样？": "After adding honey, how is it?", "小熊做什么？": "What does the little bear do?", "小蝌蚪长大变成什么？": "What does the little tadpole turn into when it grows up?", "小青蛙跳进了哪儿？": "Where did the little frog jump into?", "小蝌蚪的尾巴怎么样？": "What are the tadpoles' tails like?", "小蝌蚪在水里做什么？": "What do the tadpoles do in the water?", "大白鹅有白白的什么？": "The big goose has white what?", "谁跳进了水里？": "Who jumped into the water?", "后来，小蝌蚪的尾巴怎么样了？": "Later, what happened to the tadpoles' tails?", "小鱼在水里做什么？": "What are the little fish doing in the water?", "秋天，什么变红了？": "In autumn, what turns red?", "慢慢在哪儿晒太阳？": "Where does Manman sunbathe?", "我们走过去，慢慢做什么了？": "When we walk over, what does Manman do?", "冬天，小黑熊在做什么？": "In winter, what is the little black bear doing?", "叶子放在水上，怎么样？": "What happens when the leaf is put on the water?", "石头放进水里，怎么样了？": "What happened when the stone went into the water?", "谁从石头旁边跳出来？": "Who jumps out from beside the rock?", "最后，小青蛙做什么了？": "In the end, what did the little frog do?"};
+  const ENQ = {"出了站，往哪儿拐？": "Out of the station, which way do you turn?", "公园在哪儿？": "Where is the park?", "一直走，然后做什么？": "Go straight, and then what?", "豆豆他们要去哪儿？": "Where are Doudou and his family going?", "是谁叼走了地铁卡？": "Who grabbed the subway card?", "到了下一站，妈妈发现了什么？": "At the next stop, what did Mum realise?", "阿姨说先一直走，然后呢？": "The lady says go straight first. Then what?", "博物馆在公园的哪儿？": "Where is the museum, compared with the park?", "最后，咕咕站在什么上面？": "At the end, what is Gugu standing on?", "水果摊在哪儿？": "Where is the fruit stall?", "阿姨在做什么？": "What is the lady doing?", "三块钱一个，姐姐觉得怎么样？": "Three yuan each: what does his sister think?", "五块钱两个，是贵了还是便宜了？": "Two for five yuan: is that more expensive or cheaper?", "谁把地铁卡送回来了？": "Who brought the subway card back?", "乐乐和爸爸怎么去公园？": "How do Lele and her dad get to the park?", "他们从哪儿出来？": "Where do they come out?", "鸽子飞到乐乐头上，乐乐怎么了？": "A pigeon lands on Lele's head. What does Lele do?", "儿歌里，高的和什么不一样？": "In the rhyme, tall is different from what?", "小侦探在找什么？": "What is the little detective looking for?", "听什么，猜一猜？": "What do you listen to, to guess?", "乐乐的帽子怎么了？": "What happened to Lele's hat?", "乐乐想当什么？": "What does Lele want to be?", "羽毛是谁的？": "Whose feather is it?", "小脚印像谁的？": "Whose footprint does the small one look like?", "妈妈看了看乐乐，她怎么了？": "Mum looks at Lele. What does she do?", "最后，帽子在哪儿？": "In the end, where is the hat?", "长颈鹿的脖子怎么样？": "What is the giraffe's neck like?", "小兔子的尾巴怎么样？": "What is the rabbit's tail like?", "熊猫胖还是瘦？": "Is the panda chubby or thin?", "大公鸡高还是矮？": "Is the rooster tall or short?", "豆豆听到了什么？": "What did Doudou hear?", "门旁边有什么？": "What is next to the door?", "原来是谁？": "Who was it?", "咕咕怎么了？": "What happened to Gugu?", "做饭以前，先要做什么？": "Before cooking, what do you do first?", "放进哪儿等一等？": "Where do you put it and wait?", "熟了，闻起来怎么样？": "When it's cooked, how does it smell?", "豆豆和姐姐跟妈妈一起做什么？": "What do Doudou and his sister do with Mum?", "姐姐用刀做什么？": "What does his sister do with the knife?", "豆豆在西兰花上加了什么？": "What did Doudou add to the broccoli?", "妈妈把鱼放进了哪儿？": "Where did Mum put the fish?", "二十分钟以后，鱼怎么样了？": "After twenty minutes, what is the fish like?", "妈妈为什么说“别碰”？": "Why does Mum say \"don't touch\"?", "吃完晚饭，豆豆想吃什么样的？": "After dinner, what kind of food does Doudou want?", "先放一层什么？": "What goes in first, as the first layer?", "豆豆加的不是蜂蜜，是什么？": "What Doudou added wasn't honey. What was it?", "姐姐尝了一口，觉得怎么样？": "His sister tastes it. What does she think?", "乐乐和爸爸一起做什么？": "What do Lele and her dad do together?", "爸爸先把苹果怎么样？": "What does Dad do to the apples first?", "乐乐在苹果上加了什么？": "What does Lele add to the apples?", "加了蜂蜜以后，怎么样？": "After adding honey, how is it?", "小熊做什么？": "What does the little bear do?", "小蝌蚪长大变成什么？": "What does the little tadpole turn into when it grows up?", "小青蛙跳进了哪儿？": "Where did the little frog jump into?", "小蝌蚪的尾巴怎么样？": "What are the tadpoles' tails like?", "小蝌蚪在水里做什么？": "What do the tadpoles do in the water?", "大白鹅有白白的什么？": "The big goose has white what?", "谁跳进了水里？": "Who jumped into the water?", "后来，小蝌蚪的尾巴怎么样了？": "Later, what happened to the tadpoles' tails?", "小鱼在水里做什么？": "What are the little fish doing in the water?", "秋天，什么变红了？": "In autumn, what turns red?", "慢慢在哪儿晒太阳？": "Where does Manman sunbathe?", "我们走过去，慢慢做什么了？": "When we walk over, what does Manman do?", "冬天，小黑熊在做什么？": "In winter, what is the little black bear doing?", "叶子放在水上，怎么样？": "What happens when the leaf is put on the water?", "石头放进水里，怎么样了？": "What happened when the stone went into the water?", "谁从石头旁边跳出来？": "Who jumps out from beside the rock?", "最后，小青蛙做什么了？": "In the end, what did the little frog do?"};
   window.ACADEMY_CONTENT.modules.forEach(m => [m.rhyme, ...(m.stories || []), m.newStory].forEach(t => t && (t.questions || []).forEach(q => { if (ENQ[q.q.zh] && !q.q.en) q.q.en = ENQ[q.q.zh]; })));
   window.ACADEMY_CONTENT.modules.forEach(m => m.dialogues.forEach(d => { const e = EN[d.id]; if (!e) return; d.q.en = d.q.en || e[0]; d.a.en = d.a.en || e[1]; if (d.aYounger && e[2]) d.aYounger.en = d.aYounger.en || e[2]; }));
 })();
