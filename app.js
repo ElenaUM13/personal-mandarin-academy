@@ -59,7 +59,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.7.2-github';
+const APP_VERSION = '1.8.0-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -253,7 +253,64 @@ const Sync = {
 document.addEventListener('visibilitychange', () => { if (Sync.on) Sync.all(); });
 window.addEventListener('online', () => { if (Sync.on) Sync.all(); });
 
-/* ---------- Voice: the device's own Mandarin voice (works inside and outside Claude) ---------- */
+/* ---------- Recorded audio: every line the app speaks, made once with Azure's Xiaoxiao voice (tools/make_audio.py) ----------
+   audio/index.json maps each text (spaces removed) to its file. One reusable audio element, unlocked by the first
+   touch, so iPad Safari lets later lines play automatically. Speed follows the app's settings (files are made at 0.8). */
+const SILENT = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAwAAYGBgYGBgYGBgYGBgYGBgYICAgICAgICAgICAgICAgICAoKCgoKCgoKCgoKCgoKCgoMDAwMDAwMDAwMDAwMDAwMDA4ODg4ODg4ODg4ODg4ODg4OD/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQDwAAAAAAAAAMArPq/AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKwAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+const Rec = {
+  files: null, el: null, stopped: 0, cancel: null, missed: new Set(),
+  get on() { try { return localStorage.getItem('pma-recorded') !== 'off'; } catch { return true; } },
+  set on(v) { try { localStorage.setItem('pma-recorded', v ? 'on' : 'off'); } catch { /* ignore */ } },
+  async load() { try { const r = await fetch('audio/index.json'); if (r.ok) this.files = (await r.json()).files || null; } catch { /* offline and not saved yet: device voice */ } },
+  key: t => String(t).replace(/\s+/g, ''),
+  parts(t) {
+    const k = this.key(t), f = this.files; if (!f || !k) return null;
+    const one = x => f[x] || f[x.replace(/[，。！？：；、]+$/, '')] || f[x + '。'];
+    if (one(k)) return [one(k)];
+    const ps = k.split(/(?<=[，。！？：；])/).filter(x => /[\u4e00-\u9fff]/.test(x));   // a sentence the app joins from parts
+    if (ps.length < 2) return null;
+    const fs = ps.map(one); return fs.every(Boolean) ? fs : null;
+  },
+  miss(t) { const k = this.key(t); if (this.missed.has(k)) return; this.missed.add(k); Diag.add('no recording: ' + k.slice(0, 40)); },
+  unlock() {
+    if (this.el) return;
+    const el = this.el = new Audio(); el.preload = 'auto';
+    try { el.preservesPitch = true; el.webkitPreservesPitch = true; el.mozPreservesPitch = true; } catch { /* older browsers */ }
+    el.src = SILENT; el.play().catch(() => { /* not allowed yet: the next touch tries again */ this.el = null; });
+  },
+  // Files are fetched (the service worker keeps them) and played from a blob: iPad Safari does not play audio
+  // that a service worker answers without byte ranges, but always plays a blob.
+  blobs: new Map(),
+  async blob(file) {
+    if (this.blobs.has(file)) return this.blobs.get(file);
+    const r = await fetch('audio/' + file); if (!r.ok) throw new Error('audio ' + r.status);
+    const u = URL.createObjectURL(await r.blob());
+    this.blobs.set(file, u); if (this.blobs.size > 40) { const [k, v] = this.blobs.entries().next().value; URL.revokeObjectURL(v); this.blobs.delete(k); }
+    return u;
+  },
+  async play(file, rate) {
+    if (!this.el) this.unlock();
+    const el = this.el; if (!el) return false;
+    const my = this.stopped;
+    let src; try { src = await this.blob(file); } catch (e) { Diag.add('recording not loaded: ' + file); return false; }
+    if (my !== this.stopped) return true;   // stopped while loading
+    return new Promise(resolve => {
+      let done = false; const fin = ok => { if (done) return; done = true; this.cancel = null; resolve(ok); };
+      this.cancel = () => { try { el.pause(); } catch { /* ignore */ } fin(true); };
+      const sp = Math.min(1.25, Math.max(0.6, (rate || 0.8) / 0.8));
+      el.onended = () => fin(true); el.onerror = () => fin(false);
+      el.onloadedmetadata = () => { el.playbackRate = sp; };
+      el.src = src; el.defaultPlaybackRate = sp; el.playbackRate = sp;
+      el.play().catch(() => fin(false));
+      setTimeout(() => fin(true), 25000);
+    });
+  },
+  stop() { this.stopped++; if (this.cancel) this.cancel(); }
+};
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, () => Rec.unlock(), { capture: true, passive: true }));
+window.__pmaRec = Rec;   // read-only use by the automated checks (which lines had no recording)
+
+/* ---------- Voice: recorded audio first, the device's own Mandarin voice as the fallback ---------- */
 const Voice = {
   voice: null, all: [],
   init() {
@@ -283,7 +340,26 @@ const Voice = {
       } catch { resolve(); }
     });
   },
-  say(text, rate) {
+  // Recorded audio first (Azure neural voice, Dec 9); the device voice only for a line without a recording
+  async say(text, rate) {
+    let r = rate || (kid ? state.settings.rate : 0.8);
+    if (SLOW && kid && M && M.level >= 2) r = Math.max(0.5, r - 0.15);
+    if (Rec.on && Rec.files) {
+      const files = Rec.parts(text);
+      if (files) {
+        const my = Rec.stopped;
+        for (const f of files) {
+          const ok = await Rec.play(f, r);
+          if (Rec.stopped !== my) return;                  // stopped (new screen, another sound)
+          if (!ok) return this.deviceSay(text, rate);       // could not play: the device voice instead
+        }
+        return;
+      }
+      Rec.miss(text);
+    }
+    return this.deviceSay(text, rate);
+  },
+  deviceSay(text, rate) {
     return new Promise(resolve => {
       let done = false; const finish = () => { if (!done) { done = true; resolve(); } };
       try {
@@ -300,7 +376,7 @@ const Voice = {
       } catch { finish(); }
     });
   },
-  stop() { try { speechSynthesis.cancel(); } catch { /* ignore */ } }
+  stop() { Rec.stop(); try { speechSynthesis.cancel(); } catch { /* ignore */ } }
 };
 
 /* ---------- Sound effects, synthesised (no files) ---------- */
@@ -1648,7 +1724,10 @@ async function renderParent(childId, view = 'report') {
       <div>Spanish help 🇪🇸: ${seg('es', 0, [[true, 'On'], [false, 'Off']])} <span class="note">A 🇪🇸 button says the word in Spanish (Spain), only when tapped and only after the Mandarin.</span></div>
       <div>Chapters: ${seg('chapters', 0, [['locked', 'Open one by one'], ['open', 'All open']])} <span class="note">One by one: the next chapter opens at ${Math.round(UNLOCK_AT * 100)}% stickers in the one before.</span></div>
       <div>Sounds: ${seg('sound', 0, [[true, 'On'], [false, 'Off']])} &nbsp; Celebrations: ${seg('effects', 0, [[true, 'On'], [false, 'Off']])}</div>
-      <div>Mandarin voice: <select id="voiceSel" style="font-size:16px;padding:6px 10px;border-radius:10px">${Voice.all.map(v => `<option value="${esc(v.voiceURI)}" ${Voice.voice && v.voiceURI === Voice.voice.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') || '<option>device default</option>'}</select> <button class="btn ghost" id="voiceTry">🔊 Try</button>
+      <div><b>Recorded voice</b> (Xiaoxiao, made with Azure): <span class="seg" id="recSeg"><button data-r="on" class="${Rec.on ? 'on' : ''}">On</button><button data-r="off" class="${Rec.on ? '' : 'on'}">Off (device voice)</button></span>
+        <span class="note">${Rec.files ? Object.keys(Rec.files).length + ' recorded lines.' : 'Recordings not loaded yet (offline?): the device voice is used.'} Any line without a recording uses the device voice below.</span>
+        <div class="row" style="justify-content:flex-start;margin-top:6px"><button class="btn ghost" id="recSave">⬇ Save all recordings for offline use</button><span class="note" id="recMsg"></span></div></div>
+      <div>Device voice (fallback): <select id="voiceSel" style="font-size:16px;padding:6px 10px;border-radius:10px">${Voice.all.map(v => `<option value="${esc(v.voiceURI)}" ${Voice.voice && v.voiceURI === Voice.voice.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') || '<option>device default</option>'}</select> <button class="btn ghost" id="voiceTry">🔊 Try</button>
         <span class="note">Now playing: <b>${esc(Voice.voice ? Voice.voice.name : 'the device default')}</b>. On iPad, iPhone and Mac Safari, web apps can only use the built-in voices: Premium or Enhanced voices downloaded in Settings never appear in this list (an Apple limit).</span></div>
       <p class="note">Progress is saved ${Store.mode === 'claude' ? 'in your Claude account' : Sync.on ? '<b>on this device and in your private sync repository</b>' : '<b>on this device only</b>' + (Store.why && !OWN_SITE ? ' (' + esc(Store.why) + ')' : '')}.
       Voice recording: ${Recorder.available ? 'on (recordings stay in memory and are never saved or sent)' : 'off inside Claude; it switches on automatically when the app moves to its own site.'}</p>
@@ -1687,7 +1766,18 @@ ${view === 'settings' ? settingsHtml : reportHtml}</div>`;
     Store.save('academy-' + id, s); if (kid && kid.id === id) { state.settings[name] = v; state.settings.chaptersChosen = s.settings.chaptersChosen; } again(id);
   }));
   $('#voiceSel')?.addEventListener('change', e => { try { localStorage.setItem('pma-voice', e.target.value); } catch { /* ignore */ } Voice.voice = Voice.all.find(v => v.voiceURI === e.target.value) || Voice.voice; Voice.say('你好，我是豆豆。', 0.85); });
-  $('#voiceTry')?.addEventListener('click', () => Voice.say('你好，我是豆豆。床前明月光。', 0.85));
+  app.querySelectorAll('#recSeg button').forEach(b => b.addEventListener('click', () => { Rec.on = b.dataset.r === 'on'; again(id); }));
+  $('#recSave')?.addEventListener('click', async () => {   // fetch every recording once; the service worker keeps them for offline use
+    const msg = $('#recMsg'); if (!Rec.files) { await Rec.load(); } if (!Rec.files) { msg.textContent = 'Recordings could not be loaded (offline?).'; return; }
+    const list = [...new Set(Object.values(Rec.files))]; let n = 0, bad = 0; $('#recSave').disabled = true;
+    for (let i = 0; i < list.length; i += 6) {
+      await Promise.all(list.slice(i, i + 6).map(f => fetch('audio/' + f).then(r => { if (!r.ok) bad++; }).catch(() => bad++).finally(() => { n++; })));
+      if (msg) msg.textContent = `Saving… ${n} of ${list.length}`;
+    }
+    if (msg) msg.textContent = bad ? `${list.length - bad} of ${list.length} saved; ${bad} failed (check the connection and tap again).` : `All ${list.length} recordings saved on this device ✓`;
+    const sb = $('#recSave'); if (sb) sb.disabled = false;
+  });
+  $('#voiceTry')?.addEventListener('click', () => Voice.deviceSay('你好，我是豆豆。床前明月光。', 0.85));
   $('#copyDiag')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(diagText()); $('#copyDiag').textContent = 'Copied ✓'; } catch { const r = document.createRange(); r.selectNodeContents($('#diagTxt')); getSelection().removeAllRanges(); getSelection().addRange(r); } });
   $('#copyAll')?.addEventListener('click', async () => {
     const data = { app: 'panda-mandarin-academy', exported: new Date().toISOString(), content: C.version, kids: {} };
@@ -1797,7 +1887,7 @@ async function renderNative(modIdx = 0, rate = 0.9) {
 }
 holdToOpen(document.getElementById('nativeLink'), () => renderNative());
 
-Voice.init();
+Voice.init(); Rec.load();
 Names.apply();
 // A newer copy from another device: refresh names, and the open child's progress when no activity is running
 Sync.onRemote = (key, body) => { if (key === 'names') Names.apply(); if (kid && state && !TEST && key === 'academy-' + kid.id) { state = Object.assign(freshState(kid.id), body); state.settings = Object.assign(freshState(kid.id).settings, body.settings || {}); } };
