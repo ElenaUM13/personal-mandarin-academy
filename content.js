@@ -2,7 +2,7 @@
    Module data is plain JSON-like objects so it can move to any host unchanged.
    Every Chinese string needs a native-speaker check before release (see Parent > Review list). */
 window.ACADEMY_CONTENT = {
-  version: '0.9.0',
+  version: '0.9.1',
   praise: [
     { zh: '太棒了！', py: 'Tài bàng le!' },
     { zh: '真厉害！', py: 'Zhēn lìhai!' },
@@ -816,7 +816,7 @@ window.ACADEMY_CONTENT = {
         { id: 'zhaodao', zh: '找到', py: 'zhǎodào', en: 'to find', es: 'encontrar', pic: 'dt_found', lv: 1, s: { zh: '我找到了！', py: 'Wǒ zhǎo dào le!' } },
         { id: 'faxian', zh: '发现', py: 'fāxiàn', en: 'to discover, to notice', es: 'descubrir', pic: 'dt_discover', lv: 1, s: { zh: '豆豆发现了一根羽毛。', py: 'Dòudou fāxiàn le yì gēn yǔmáo.' } },
         { id: 'yuanlai', zh: '原来', py: 'yuánlái', en: 'so it was..., it turns out', es: 'resulta que', pic: 'dt_turnsout', lv: 1, s: { zh: '原来是你呀！', py: 'Yuánlái shì nǐ ya!' } },
-        { id: 'dai', zh: '戴', py: 'dài', en: 'to wear (a hat, glasses)', es: 'llevar puesto (gorro, gafas)', pic: 'dt_wear', lv: 1, s: { zh: '乐乐戴着红帽子。', py: 'Lèle dàizhe hóng màozi.' } },
+        { id: 'dai', zh: '戴', py: 'dài', en: 'to wear (a hat, glasses)', es: 'llevar puesto (gorro, gafas)', pic: 'dt_wear', lv: 1, s: { zh: '乐乐戴着黄帽子。', py: 'Lèle dàizhe huáng màozi.' } },
         { id: 'xiang_like', zh: '像', py: 'xiàng', en: 'to look like', es: 'parecerse a', pic: 'dt_alike', lv: 1, s: { zh: '这个脚印很像弟弟的。', py: 'Zhè ge jiǎoyìn hěn xiàng dìdi de.' } },
         { id: 'yiyang', zh: '一样', py: 'yíyàng', en: 'the same', es: 'igual', pic: 'dt_same', lv: 1, s: { zh: '我们的帽子一样。', py: 'Wǒmen de màozi yíyàng.' } },
         { id: 'chang', zh: '长', py: 'cháng', en: 'long', es: 'largo', pic: 'dt_long', lv: 1, s: { zh: '长颈鹿的脖子很长。', py: 'Chángjǐnglù de bózi hěn cháng.' } },
@@ -855,7 +855,7 @@ window.ACADEMY_CONTENT = {
         {
           id: 's11', title: { zh: '谁拿了我的帽子？', py: 'Shéi ná le wǒ de màozi?', en: 'Who took my hat?' },
           pages: [
-            { zh: '乐乐的红帽子丢了！她说：“我来当小侦探，一定要找到它！”', py: 'Lèle de hóng màozi diū le! Tā shuō: “Wǒ lái dāng xiǎo zhēntàn, yídìng yào zhǎo dào tā!”', en: 'Lele\'s red hat is lost! She says: "I\'ll be a little detective. I\'m going to find it!"', pic: 's11_1', bg: 'day', y: { zh: '乐乐的红帽子丢了！她来当小侦探。', py: 'Lèle de hóng màozi diū le! Tā lái dāng xiǎo zhēntàn.', en: 'Lele\'s red hat is lost! She will be a little detective.' } },
+            { zh: '乐乐的黄帽子丢了！她说：“我来当小侦探，一定要找到它！”', py: 'Lèle de huáng màozi diū le! Tā shuō: “Wǒ lái dāng xiǎo zhēntàn, yídìng yào zhǎo dào tā!”', en: 'Lele\'s yellow hat is lost! She says: "I\'ll be a little detective. I\'m going to find it!"', pic: 's11_1', bg: 'day', y: { zh: '乐乐的黄帽子丢了！她来当小侦探。', py: 'Lèle de huáng màozi diū le! Tā lái dāng xiǎo zhēntàn.', en: 'Lele\'s yellow hat is lost! She will be a little detective.' } },
             { zh: '乐乐发现了第一个线索：地上有一根灰色的羽毛。她猜：“是咕咕吗？”', py: 'Lèle fāxiàn le dì yī ge xiànsuǒ: dì shang yǒu yì gēn huīsè de yǔmáo. Tā cāi: “Shì Gūgū ma?”', en: 'Lele finds the first clue: a grey feather on the ground. She guesses: "Is it Coo-coo?"', pic: 's11_2', bg: 'day', y: { zh: '线索：一根灰色的羽毛。是咕咕吗？', py: 'Xiànsuǒ: yì gēn huīsè de yǔmáo. Shì Gūgu ma?', en: 'A clue: a grey feather. Is it Gugu?' } },
             { zh: '咕咕说：“不是我！我只有羽毛，没有帽子。”', py: 'Gūgū shuō: “Bú shì wǒ! Wǒ zhǐ yǒu yǔmáo, méiyǒu màozi.”', en: 'Coo-coo says: "Not me! I only have feathers, I don\'t have a hat."', pic: 's11_3', bg: 'day', y: { zh: '咕咕说：“不是我！”', py: 'Gūgu shuō: “Bú shì wǒ!”', en: 'Gugu says: "Not me!"' } },
             { zh: '第二个线索：一个小脚印，比乐乐的脚小多了，很像弟弟的。', py: 'Dì èr ge xiànsuǒ: yí ge xiǎo jiǎoyìn, bǐ Lèle de jiǎo xiǎo duō le, hěn xiàng dìdi de.', en: "The second clue: a little footprint, much smaller than Lele's foot. It looks a lot like her little brother's.", pic: 's11_4', bg: 'day', y: { zh: '线索：一个小脚印，很像弟弟的。', py: 'Xiànsuǒ: yí ge xiǎo jiǎoyìn, hěn xiàng dìdi de.', en: 'A clue: a small footprint, a lot like little brother\'s.' } },
