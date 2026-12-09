@@ -455,11 +455,11 @@
   // Profile avatars and activity tiles
   P.kid_1 = () => lele(100, 116, 1.2, { arms: 'up' });
   P.kid_2 = () => doudou(100, 116, 1.2, { arms: 'up' }) + `<path transform="translate(100 142) scale(1.9)" d="M0 5.4 C-6.2 1.2 -6.6 -3.4 -3.6 -5 C-1.8 -5.9 -0.4 -5 0 -3.3 C0.4 -5 1.8 -5.9 3.6 -5 C6.6 -3.4 6.2 1.2 0 5.4z" fill="#c26a6a" stroke="#a35252" stroke-width=".6"/>`; // child 2: dusty red heart
-  P.tile_listen = () => doudou(84, 118, 0.9) + `<path d="M132 70 q22 30 0 60 M146 56 q34 44 0 88" stroke="${C.orange}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  P.tile_listen = () => guide(84, 118, 0.9) + `<path d="M132 70 q22 30 0 60 M146 56 q34 44 0 88" stroke="${C.orange}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
   P.tile_tones = () => `<g stroke-width="10" stroke-linecap="round" fill="none"><path d="M30 50 H90" stroke="${C.red}"/><path d="M114 80 L170 36" stroke="${C.orange}"/><path d="M30 124 Q60 176 90 120" stroke="${C.green}"/><path d="M114 116 L170 168" stroke="${C.blue}"/></g>`;
-  P.tile_story = () => `<path d="M100 52 q-36 -16 -70 0 v100 q34 -16 70 0z" fill="${C.green}"/><path d="M100 52 q36 -16 70 0 v100 q-34 -16 -70 0z" fill="#7fcb7f"/><path d="M100 52 v100" stroke="#2f7d3a" stroke-width="3"/>` + doudou(136, 104, 0.42);
+  P.tile_story = () => `<path d="M100 52 q-36 -16 -70 0 v100 q34 -16 70 0z" fill="${C.green}"/><path d="M100 52 q36 -16 70 0 v100 q-34 -16 -70 0z" fill="#7fcb7f"/><path d="M100 52 v100" stroke="#2f7d3a" stroke-width="3"/>` + guide(136, 104, 0.42);
   P.tile_write = () => `<rect x="34" y="34" width="132" height="132" rx="16" fill="#fff" stroke="${C.red}" stroke-width="4"/><path d="M100 34 V166 M34 100 H166" stroke="#f6c9c0" stroke-width="2" stroke-dasharray="6 6"/><text x="100" y="138" text-anchor="middle" font-size="96" font-weight="700" fill="${C.ink}" font-family="'Noto Sans SC',sans-serif">山</text><g transform="translate(150 150) rotate(40)"><rect x="-7" y="-60" width="14" height="60" rx="3" fill="${C.yellow}"/><path d="M-7 0 L0 14 L7 0z" fill="${C.wood}"/></g>`;
-  P.tile_speak = () => doudou(70, 126, 0.8) + `<path d="M108 40 h66 a14 14 0 0 1 14 14 v36 a14 14 0 0 1 -14 14 h-40 l-18 18 v-18 h-8 a14 14 0 0 1 -14 -14 v-36 a14 14 0 0 1 14 -14z" fill="${C.blue}"/><circle cx="124" cy="72" r="6" fill="#fff"/><circle cx="144" cy="72" r="6" fill="#fff"/><circle cx="164" cy="72" r="6" fill="#fff"/>`;
+  P.tile_speak = () => guide(70, 126, 0.8) + `<path d="M108 40 h66 a14 14 0 0 1 14 14 v36 a14 14 0 0 1 -14 14 h-40 l-18 18 v-18 h-8 a14 14 0 0 1 -14 -14 v-36 a14 14 0 0 1 14 -14z" fill="${C.blue}"/><circle cx="124" cy="72" r="6" fill="#fff"/><circle cx="144" cy="72" r="6" fill="#fff"/><circle cx="164" cy="72" r="6" fill="#fff"/>`;
   P.tile_review_old = () => `<rect x="44" y="52" width="96" height="120" rx="14" fill="#f6c58e" transform="rotate(-10 92 112)"/><rect x="60" y="40" width="96" height="120" rx="14" fill="#fff" stroke="${C.orange}" stroke-width="4"/><path transform="translate(108 100) scale(4)" d="M0 -6 L1.8 -1.8 6 0 1.8 1.8 0 6 -1.8 1.8 -6 0 -1.8 -1.8z" fill="${C.yellow}" stroke="${C.orange}" stroke-width=".5"/>`;
 
   P.tile_rhyme = () => `<rect x="30" y="34" width="140" height="132" rx="16" fill="#fff" stroke="${C.green}" stroke-width="4"/>` + [56, 80, 104, 128].map((y, i) => `<rect x="48" y="${y}" width="${i % 2 ? 80 : 104}" height="9" rx="4.5" fill="${i === 1 ? C.yellow : '#dfe9d6'}"/>`).join('') + `<path d="M150 46 v34 a8 8 0 1 1 -5 -7 v-27z" fill="${C.orange}"/>`;
@@ -473,8 +473,8 @@
   P.tile_map = () => `<rect x="22" y="34" width="156" height="132" rx="14" fill="#fdf3dc" stroke="${C.brown}" stroke-width="4"/>` + [0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<rect x="${36 + c * 34}" y="${48 + r * 36}" width="26" height="26" rx="6" fill="${r === 0 && c < 2 ? [C.green, C.blue][c] : r === 0 ? C.yellow : '#e9dfcf'}"/>`).join('')).join('') + `<path d="M150 150 l10 -24 10 24 -10 -6z" fill="${C.red}"/>`;
   P.mascot = () => guide(100, 112, 1.25, { arms: 'wave' });   // the guide panda (Home Screen icon, top bar)
   P.doudou_hi = () => doudou(100, 112, 1.25, { arms: 'wave' });
-  P.buddy = () => doudou(100, 112, 1.25, { arms: 'down' });
-  P.buddy_yay = () => doudou(100, 112, 1.25, { arms: 'up' });
+  P.buddy = () => guide(100, 112, 1.25, { arms: 'down' });   // the guide panda helps in every activity (08 Story Bible)
+  P.buddy_yay = () => guide(100, 112, 1.25, { arms: 'up' });
 
   // ---- Chapter 5: Living in New York (Level 2) ----
   // Reusable scene pieces: subway platform, train, street with crossing and lights, skyline, museum, fruit stand,

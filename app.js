@@ -59,7 +59,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.7.0-github';
+const APP_VERSION = '1.7.1-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
