@@ -59,7 +59,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.6.2-github';
+const APP_VERSION = '1.6.3-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -233,9 +233,19 @@ const Sync = {
     if (this.busy) return this.busy;
     clearTimeout(this.timer);
     this.busy = (async () => {
-      try { for (const k of this.KEYS) await this.one(k); await this.diag().catch(() => {}); this.lastOk = Date.now(); this.status = 'synced'; }
+      // Each file is synced on its own, so one failing file never blocks the others (e.g. the native-speaker flags)
+      const failed = [];
+      try {
+        for (const k of this.KEYS) {
+          try { await this.one(k); this.meta[k] = Object.assign(this.meta[k] || {}, { okAt: Date.now() }); this.saveMeta(); }
+          catch (e) { failed.push(k); Diag.add('sync ' + k + ': ' + (e.message || e)); if (e.status === 401) throw e; }
+        }
+        await this.diag().catch(() => {});
+        if (failed.length) this.status = 'partly synced (not sent: ' + failed.join(', ') + '); will try again';
+        else { this.lastOk = Date.now(); this.status = 'synced'; }
+      }
       catch (e) { this.status = 'not synced yet (' + (e.message || e) + ')'; Diag.add('sync: ' + (e.message || e)); if (e.status === 401) this.status = 'the token has expired or was removed: connect again in Settings'; }
-      finally { this.busy = null; }
+      finally { this.busy = null; try { const l = document.getElementById('nvSync'); if (l) l.innerHTML = nativeSyncLine(); } catch { /* not on the check screen */ } }
     })();
     return this.busy;
   }
@@ -1638,7 +1648,8 @@ async function renderParent(childId, view = 'report') {
       <div>Spanish help 🇪🇸: ${seg('es', 0, [[true, 'On'], [false, 'Off']])} <span class="note">A 🇪🇸 button says the word in Spanish (Spain), only when tapped and only after the Mandarin.</span></div>
       <div>Chapters: ${seg('chapters', 0, [['locked', 'Open one by one'], ['open', 'All open']])} <span class="note">One by one: the next chapter opens at ${Math.round(UNLOCK_AT * 100)}% stickers in the one before.</span></div>
       <div>Sounds: ${seg('sound', 0, [[true, 'On'], [false, 'Off']])} &nbsp; Celebrations: ${seg('effects', 0, [[true, 'On'], [false, 'Off']])}</div>
-      <div>Mandarin voice: <select id="voiceSel" style="font-size:16px;padding:6px 10px;border-radius:10px">${Voice.all.map(v => `<option value="${esc(v.voiceURI)}" ${Voice.voice && v.voiceURI === Voice.voice.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') || '<option>device default</option>'}</select> <button class="btn ghost" id="voiceTry">🔊 Try</button></div>
+      <div>Mandarin voice: <select id="voiceSel" style="font-size:16px;padding:6px 10px;border-radius:10px">${Voice.all.map(v => `<option value="${esc(v.voiceURI)}" ${Voice.voice && v.voiceURI === Voice.voice.voiceURI ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') || '<option>device default</option>'}</select> <button class="btn ghost" id="voiceTry">🔊 Try</button>
+        <span class="note">Now playing: <b>${esc(Voice.voice ? Voice.voice.name : 'the device default')}</b>. On iPad, iPhone and Mac Safari, web apps can only use the built-in voices: Premium or Enhanced voices downloaded in Settings never appear in this list (an Apple limit).</span></div>
       <p class="note">Progress is saved ${Store.mode === 'claude' ? 'in your Claude account' : Sync.on ? '<b>on this device and in your private sync repository</b>' : '<b>on this device only</b>' + (Store.why && !OWN_SITE ? ' (' + esc(Store.why) + ')' : '')}.
       Voice recording: ${Recorder.available ? 'on (recordings stay in memory and are never saved or sent)' : 'off inside Claude; it switches on automatically when the app moves to its own site.'}</p>
       <div class="row" style="justify-content:flex-start"><button class="btn ghost" id="resetBtn">↺ Reset ${esc(KIDS[id].name)}'s progress</button>
@@ -1709,6 +1720,19 @@ holdToOpen(document.getElementById('parentLink'), () => renderParent());
 holdToOpen(document.getElementById('setLink'), () => renderParent(null, 'settings'));
 holdToOpen(document.getElementById('testLink'), () => renderTestPicker());
 /* ---------- Native speaker check: every Chinese line of every chapter, with sound, stroke order and a flag ---------- */
+// Tells the reviewer whether the flags have reached the family's private repository (Dec 9: flags stayed on an iPad unseen)
+document.addEventListener('click', async e => {   // one listener for the "Send now" button, whichever render it is in
+  if (!e.target || e.target.id !== 'nvSend') return;
+  const l = document.getElementById('nvSync'); if (l) l.textContent = 'Sending…';
+  await Sync.all(); const l2 = document.getElementById('nvSync'); if (l2) l2.innerHTML = nativeSyncLine();
+});
+function nativeSyncLine() {
+  const sep = ' <br><small>On iPad and iPhone, Safari and the Home Screen app keep separate copies: flags made in one are not in the other.</small>';
+  if (!Sync.on) return '⚠️ <b>Flags are not being sent:</b> sync is not connected on this device, so they stay here only. Tap "Copy flags" for each chapter and send them, or connect sync in ⚙️ Settings.' + sep;
+  if (Sync.dirty('native-review')) return '⏳ <b>Flags not sent yet.</b> ' + esc(Sync.status || '') + ' <button class="btn ghost" id="nvSend" style="min-height:40px">Send now</button>' + sep;
+  const t = (Sync.meta['native-review'] || {}).okAt;
+  return '✅ <b>Flags sent</b>' + (t ? ' (' + new Date(t).toLocaleString() + ')' : '') + '.' + sep;
+}
 async function renderNative(modIdx = 0, rate = 0.9) {
   adultBtns(false); NAV++; Voice.stop();
   const rv = (await Store.load('native-review')) || { items: {} };
@@ -1736,7 +1760,8 @@ async function renderNative(modIdx = 0, rate = 0.9) {
     <div class="panel"><p><b>For the reviewer.</b> Tap ▶ to hear how the app says each line. If it sounds wrong, unnatural, has the wrong tone, wrong Pinyin, a wrong translation or a wrong stroke order, tap 🚩 and write what's wrong. Tap ✓ when it's fine.</p>
       <p class="note">${nOk} checked ✓ · ${nFl} flagged 🚩 · ${all.length - nOk - nFl} still to check — in this chapter.</p>
       <div class="row" style="justify-content:flex-start"><span>Voice speed:</span>${[[0.7, 'Slow'], [0.9, 'Normal'], [1, 'Natural']].map(([v, l]) => `<button class="btn ghost speed ${v === rate ? 'on' : ''}" data-r="${v}" style="min-height:44px">${l}</button>`).join('')}
-        <button class="btn" id="copyFlags">Copy flags · ${esc(mod.chapterEn || 'this chapter')}</button></div><p class="note" id="copyMsg"></p></div>
+        <button class="btn" id="copyFlags">Copy flags · ${esc(mod.chapterEn || 'this chapter')}</button></div><p class="note" id="copyMsg"></p>
+      <p class="note" id="nvSync">${nativeSyncLine()}</p></div>
 
     ${draft ? '<p class="note"><b>Draft:</b> this chapter is written but not in the children’s app yet. Checking it now means it goes in already corrected.</p>' : ''}
     ${sec.map(x => `<h3>${esc(x.title)}</h3>${x.rows.map(r => { const st = rv.items[r.id] || {}; return `<div class="nrow ${st.s || ''}" data-id="${esc(r.id)}">
@@ -1747,7 +1772,7 @@ async function renderNative(modIdx = 0, rate = 0.9) {
   $('#backBtn').addEventListener('click', () => { Voice.stop(); renderProfiles(); });
   app.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => renderNative(+b.dataset.m, rate)));
   app.querySelectorAll('.speed').forEach(b => b.addEventListener('click', () => renderNative(modIdx, +b.dataset.r)));
-  const persist = () => Store.save('native-review', rv);
+  const persist = () => { Store.save('native-review', rv); const l = $('#nvSync'); if (l) l.innerHTML = nativeSyncLine(); };
   const writers = {};
   app.querySelectorAll('.nrow').forEach(row => {
     const r = all.find(x => x.id === row.dataset.id);
