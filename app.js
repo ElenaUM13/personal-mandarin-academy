@@ -59,7 +59,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.8.0-github';
+const APP_VERSION = '1.8.1-github';
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -267,7 +267,7 @@ const Rec = {
     const k = this.key(t), f = this.files; if (!f || !k) return null;
     const one = x => f[x] || f[x.replace(/[，。！？：；、]+$/, '')] || f[x + '。'];
     if (one(k)) return [one(k)];
-    const ps = k.split(/(?<=[，。！？：；])/).filter(x => /[\u4e00-\u9fff]/.test(x));   // a sentence the app joins from parts
+    const ps = k.split(/(?<=[，。！？：；])|(?=（)/).filter(x => /[\u4e00-\u9fff]/.test(x)).map(x => x.replace(/^（(.*)）$/, '$1'));   // a sentence the app joins from parts
     if (ps.length < 2) return null;
     const fs = ps.map(one); return fs.every(Boolean) ? fs : null;
   },

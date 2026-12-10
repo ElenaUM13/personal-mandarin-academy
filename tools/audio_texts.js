@@ -25,6 +25,7 @@ walk(C);
 C.modules.forEach(m => {
   const lines = [];
   if (m.poem) lines.push(m.poem.title, ...m.poem.lines);
+  if (m.poem && m.poem.author) add(m.poem.title.zh + '（' + m.poem.author.zh + '）');   // as the native speaker check reads it
   if (m.rhyme) lines.push(...m.rhyme.lines);
   [...(m.stories || []), ...(m.newStory ? [m.newStory] : [])].forEach(st => st.pages.forEach(p => { lines.push(p); if (p.y) lines.push(p.y); }));
   lines.forEach(l => l && l.zh && phrasesOf(l.zh).forEach(add));

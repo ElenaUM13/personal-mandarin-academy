@@ -25,6 +25,7 @@ URL = 'https://eastus.tts.speech.microsoft.com/cognitiveservices/v1'
 #  2. READINGS below: fixes reported by a native speaker. (context, character, reading in 'sapi' = pinyin + tone)
 READINGS = [
     ('草长', '长', 'zhang 3'),       # 村居: the grass grows (dictionary agrees; kept as a safeguard)
+    ('偷偷地', '地', 'de 5'),        # Na, Dec 8: the device voice said dì; adverbial particle de (neutral tone)
 ]
 
 def ssml_for(text, forced):
