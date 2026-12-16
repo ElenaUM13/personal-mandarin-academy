@@ -418,6 +418,23 @@ textarea{width:100%;min-height:110px;font:14px/1.4 ui-monospace,Menlo,monospace;
   .memory{width:min(100%,640px,calc((100vh - 200px) * 4 / 3))}
   .slots{grid-template-columns:repeat(auto-fit,minmax(80px,min(150px,20vh)))}
 }
+/* Phones held upright (Dec 16, Elena's iPhone): quiz cards sized to the screen height so the Next button stays on screen,
+   and the button row stays visible at the bottom on every phone screen as a safety net */
+@media (max-width:600px) and (orientation:portrait){
+  #app{padding:max(8px,env(safe-area-inset-top)) 12px 12px}
+  .top{min-height:48px;margin-bottom:4px}
+  .stage{gap:8px}
+  .speak{width:60px;height:60px;box-shadow:0 4px 0 #d9a92a}.speak svg{width:32px;height:32px}
+  .buddy{width:56px}
+  .opts{gap:10px}
+  .opt{padding:6px;border-radius:22px;border-width:3px}
+  .opt .pic{width:min(100%,calc((100svh - 450px) / 2))}
+  .opt .zh.reveal{font-size:19px!important;line-height:1.15}
+  .opt .big-zh{font-size:min(16vw,9svh,72px)}
+  .btn{min-height:46px}.nextbtn{font-size:20px;padding:10px 22px}
+  .stage > .row:last-child,.stage > .row:has(.nextbtn),.stage > .panel:last-child > .row:last-child{position:sticky;bottom:0;z-index:5;width:100%;padding:14px 0 max(6px,env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 14px)}
+  .reader .rpic{width:min(100%,30svh);margin:0 auto}
+}
 </style>
 
 <div id="app" aria-live="polite">

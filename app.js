@@ -59,7 +59,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.9.1-github';
+const APP_VERSION = '1.9.2-github';
 let UPDATE_READY = false;  // set when a newer version has taken over in the background
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
@@ -658,13 +658,13 @@ function renderTestPicker() {
 function renderProfiles() {
   if (UPDATE_READY) { location.reload(); return; }
   adultBtns(true); NAV++; kid = null; state = null; Voice.stop(); TEST = false; document.body.classList.remove('testing');
-  app.innerHTML = `<div class="hello">${pic('mascot')}<div><h1 class="zh">熊猫中文学校</h1><p>Panda Mandarin Academy · 谁来学习？</p></div></div>
+  app.innerHTML = `<div class="hello">${pic('mascot')}<div><h1 class="zh">熊猫中文学校</h1><p>Panda Mandarin Academy · 谁来学习？</p><p class="note" style="margin:2px 0 0;opacity:.6">version ${APP_VERSION.replace('-github', '')}</p></div></div>
     <div class="kids">${Object.values(KIDS).map(k => `<button class="kid" data-id="${k.id}">${pic(k.avatar, k.id === 'kid1' ? '#dcecfb' : '#e1f1e2')}<b>${esc(k.name)}</b></button>`).join('')}</div>
     ${Names.apply() ? '' : `<div class="panel" id="namesForm" style="max-width:560px;margin:10px auto;text-align:left"><p class="note"><b>Parent, first time on this device:</b> type the children's first names. They stay on this device (and in your private sync, if you set it up), never in the public code.</p>
       <label>Child 1 · reads &amp; writes all characters, Pinyin on tap <input id="n1" maxlength="24" autocomplete="off" style="font-size:18px;width:100%;padding:6px 10px;border-radius:10px"></label>
       <label>Child 2 · picture-characters, no Pinyin, Spanish help on <input id="n2" maxlength="24" autocomplete="off" style="font-size:18px;width:100%;padding:6px 10px;border-radius:10px"></label>
       <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="nSave">Save names</button></div></div>`}
-    <div class="adultrow"></div><p class="note" style="text-align:center;opacity:.55;margin:4px 0 0">version ${APP_VERSION.replace('-github', '')}</p>`;
+    <div class="adultrow"></div>`;
   $('#nSave')?.addEventListener('click', () => { const a = $('#n1').value.trim(), b = $('#n2').value.trim(); if (!a || !b) return; Store.save('names', { kid1: a, kid2: b }); Names.apply(); renderProfiles(); });
   app.querySelector('.adultrow').append(nativeBtn, setBtn, testBtn, parentBtn);  // in the page flow, so they're visible on every screen size
   app.querySelectorAll('.kid').forEach(b => b.addEventListener('click', () => openKid(b.dataset.id)));
