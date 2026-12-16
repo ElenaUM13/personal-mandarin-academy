@@ -2,7 +2,7 @@
    Module data is plain JSON-like objects so it can move to any host unchanged.
    Every Chinese string needs a native-speaker check before release (see Parent > Review list). */
 window.ACADEMY_CONTENT = {
-  version: '0.9.1',
+  version: '0.9.2',
   praise: [
     { zh: '太棒了！', py: 'Tài bàng le!' },
     { zh: '真厉害！', py: 'Zhēn lìhai!' },
@@ -770,7 +770,7 @@ window.ACADEMY_CONTENT = {
       writeWords: [{ zh: '白天', py: 'báitiān', en: 'daytime' }, { zh: '左手', py: 'zuǒshǒu', en: 'left hand' }, { zh: '右手', py: 'yòushǒu', en: 'right hand' }, { zh: '上车', py: 'shàng chē', en: 'to get on (a bus, train)' }, { zh: '下车', py: 'xià chē', en: 'to get off' }, { zh: '出门', py: 'chū mén', en: 'to go out' }],
       orderPool: ['yizhizou', 'wangzuoguai', 'wangyouguai', 'guomalu'],
       // Pictures that look alike never appear together in one set of bubbles or memory cards
-      lookalike: [['chukou', 'rukou'], ['wangzuoguai', 'wangyouguai', 'yizhizou'], ['duimian', 'pangbian'], ['pianyi', 'gui', 'mai'], ['bowuguan', 'konglong'], ['ditiezhan', 'xiayizhan', 'zuocuo']]
+      lookalike: [['chukou', 'rukou'], ['wangzuoguai', 'wangyouguai', 'yizhizou'], ['duimian', 'pangbian', 'pianyi', 'gui', 'mai', 'bowuguan', 'konglong'], ['ditiezhan', 'xiayizhan', 'zuocuo', 'milu', 'zhaobudao']]
     }
     ,
     {
@@ -940,7 +940,7 @@ window.ACADEMY_CONTENT = {
       // two-character words for 词语默写 (child 1 writes them from memory; both characters already taught)
       writeWords: [{ zh: '出来', py: 'chūlai', en: 'to come out' }, { zh: '上去', py: 'shàngqu', en: 'to go up' }, { zh: '大衣', py: 'dàyī', en: 'coat' }, { zh: '上衣', py: 'shàngyī', en: 'top (clothes)' }, { zh: '有人', py: 'yǒu rén', en: 'someone is there' }],
       orderPool: ['diu', 'faxian', 'cai', 'zhaodao', 'dai'],
-      lookalike: [['chang', 'duan'], ['ai', 'yuan', 'jin'], ['pang', 'shou'], ['diu', 'zhaodao', 'faxian', 'xiansuo', 'zhentan'], ['yiyang', 'xiang_like'], ['cai', 'miyu']]
+      lookalike: [['chang', 'duan'], ['ai', 'yuan', 'jin'], ['pang', 'shou'], ['diu', 'zhaodao', 'cai', 'miyu', 'yuanlai'], ['xiansuo', 'faxian', 'zhentan', 'dai'], ['yiyang', 'xiang_like']]
     }
     ,
     {
@@ -1108,7 +1108,7 @@ window.ACADEMY_CONTENT = {
       // two-character words for 词语默写 (child 1 writes them from memory; both characters already taught)
       writeWords: [{ zh: '大米', py: 'dàmǐ', en: 'rice (grains)' }, { zh: '二月', py: 'èryuè', en: 'February' }, { zh: '再来', py: 'zài lái', en: 'again! (one more)' }, { zh: '先走', py: 'xiān zǒu', en: 'to go first' }],
       orderPool: ['xiganjing', 'qie', 'fang', 'jia', 'jiaoban', 'chang_taste'],
-      lookalike: [['sheng', 'shu_cooked'], ['tang', 'kaoxiang', 'xiaoxin'], ['jiaoban', 'yishao'], ['yan', 'xian'], ['tian', 'fengmi'], ['xiang_smell', 'chang_taste']]
+      lookalike: [['sheng', 'shu_cooked', 'xiang_smell'], ['chang_taste', 'yishao', 'jiaoban', 'fang', 'jia'], ['tang', 'kaoxiang', 'xiaoxin', 'qie'], ['yan', 'xian'], ['tian', 'fengmi'], ['xiganjing', 'shucai']]
     }
     ,
     {
@@ -1276,7 +1276,7 @@ window.ACADEMY_CONTENT = {
       // two-character words for 词语默写 (child 1 writes them from memory; both characters already taught)
       writeWords: [{ zh: '小鱼', py: 'xiǎo yú', en: 'little fish' }, { zh: '青草', py: 'qīngcǎo', en: 'green grass' }, { zh: '小草', py: 'xiǎocǎo', en: 'little blades of grass' }, { zh: '花草', py: 'huācǎo', en: 'flowers and plants' }],
       orderPool: ['you', 'pa', 'tiaojin', 'feizou', 'duo'],
-      lookalike: [['fu', 'chen', 'yezi', 'shitou'], ['qingwa', 'kedou', 'biancheng', 'tiaojin'], ['you', 'yiqun'], ['pa', 'dongmian'], ['yumao', 'chibang', 'feizou']]
+      lookalike: [['fu', 'chen', 'yezi', 'shitou', 'yumao'], ['chibang', 'feizou'], ['qingwa', 'kedou', 'biancheng', 'tiaojin', 'you'], ['yiqun', 'hu'], ['weiba', 'heli', 'zhengzai'], ['pa', 'dongmian']]
     }
   ]
 };

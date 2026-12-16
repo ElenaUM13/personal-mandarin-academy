@@ -59,7 +59,8 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.8.1-github';
+const APP_VERSION = '1.9.0-github';
+let UPDATE_READY = false;  // set when a newer version has taken over in the background
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -655,6 +656,7 @@ function renderTestPicker() {
   $('#tBack').addEventListener('click', renderProfiles);
 }
 function renderProfiles() {
+  if (UPDATE_READY) { location.reload(); return; }
   adultBtns(true); NAV++; kid = null; state = null; Voice.stop(); TEST = false; document.body.classList.remove('testing');
   app.innerHTML = `<div class="hello">${pic('mascot')}<div><h1 class="zh">熊猫中文学校</h1><p>Panda Mandarin Academy · 谁来学习？</p></div></div>
     <div class="kids">${Object.values(KIDS).map(k => `<button class="kid" data-id="${k.id}">${pic(k.avatar, k.id === 'kid1' ? '#dcecfb' : '#e1f1e2')}<b>${esc(k.name)}</b></button>`).join('')}</div>
@@ -662,7 +664,7 @@ function renderProfiles() {
       <label>Child 1 · reads &amp; writes all characters, Pinyin on tap <input id="n1" maxlength="24" autocomplete="off" style="font-size:18px;width:100%;padding:6px 10px;border-radius:10px"></label>
       <label>Child 2 · picture-characters, no Pinyin, Spanish help on <input id="n2" maxlength="24" autocomplete="off" style="font-size:18px;width:100%;padding:6px 10px;border-radius:10px"></label>
       <div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" id="nSave">Save names</button></div></div>`}
-    <div class="adultrow"></div>`;
+    <div class="adultrow"></div><p class="note" style="text-align:center;opacity:.55;margin:4px 0 0">version ${APP_VERSION.replace('-github', '')}</p>`;
   $('#nSave')?.addEventListener('click', () => { const a = $('#n1').value.trim(), b = $('#n2').value.trim(); if (!a || !b) return; Store.save('names', { kid1: a, kid2: b }); Names.apply(); renderProfiles(); });
   app.querySelector('.adultrow').append(nativeBtn, setBtn, testBtn, parentBtn);  // in the page flow, so they're visible on every screen size
   app.querySelectorAll('.kid').forEach(b => b.addEventListener('click', () => openKid(b.dataset.id)));
@@ -706,6 +708,8 @@ const EXTRAS = [
 const doneKey = id => M === LIVE[0] ? id : M.id + ':' + id;
 const doneToday = id => { const t = state.done[doneKey(id)]; return t && new Date(t).toDateString() === new Date().toDateString(); };
 function renderHome(greet) {
+  // A new version arrived while the app was open: switch to it now, between activities, and come back to this child
+  if (UPDATE_READY && !TEST && kid) { try { sessionStorage.setItem('pma-resume', kid.id); } catch { /* ignore */ } location.reload(); return; }
   NAV++; adultBtns(false);
   const due = dueKeys().length;
   const ids = pathActs().map(a => a.id);
@@ -902,10 +906,19 @@ function wordCards() {
 }
 
 /* ---------- Games ---------- */
-// Pictures that look alike (grandparents; siblings) never appear twice in one set of bubbles or cards.
-const LOOKALIKE = [['yeye', 'nainai', 'waigong', 'waipo'], ['gege', 'jiejie', 'didi', 'meimei'], ['shuaya', 'shuaya_xilian'],
-  ['feiji', 'zuofeiji', 'jichang'], ['xinnian', 'yanhua'], ['xingxing', 'yueliang'],
-  ['tongxue', 'jushou', 'huida', 'wenti', 'anjing', 'guize', 'jie'], ['huati', 'lunliu', 'paidui', 'caochang', 'qiuqian'], ['yiqiwan', 'fenxiang', 'bangmang']];
+// Pictures that look alike never appear twice in one set of bubbles or cards (08 Story Bible, look-alike rule).
+// Family cards are one group: grandparent cards and sibling cards are all "two pandas side by side" (Dec 16).
+// The level-3 "who is dad's dad?" round is the one deliberate exception: it shows the four grandparents on purpose.
+const LOOKALIKE = [
+  // Ch. 1 (groups widened after the Dec 16 blind review)
+  ['yeye', 'nainai', 'waigong', 'waipo', 'gege', 'jiejie', 'didi', 'meimei'], ['qichuang', 'zaoshang', 'chizaofan'], ['shuijiao', 'wanshang'], ['shuaya', 'xilian', 'ranhou', 'xizao'],
+  // Ch. 2
+  ['feiji', 'zuofeiji', 'jichang', 'mingtian'], ['xinnian', 'yanhua', 'putao', 'xingxing', 'yueliang'], ['xiang', 'yongbao', 'kaixin'], ['leng', 'xue'], ['liwu', 'shengdanshu'],
+  // Ch. 3
+  ['tongxue', 'jushou', 'huida', 'wenti', 'anjing', 'guize'], ['huati', 'lunliu', 'paidui', 'caochang', 'qiuqian'], ['yiqiwan', 'fenxiang', 'bangmang', 'jie', 'zhuomicang'],
+  // Ch. 4 (feelings that look alike on a face)
+  ['anwei', 'daoqian', 'yuanliang'], ['nanguo', 'shiwang', 'ku'], ['danxin', 'zhaoji', 'jinzhang', 'haipa', 'chijing', 'haixiu'], ['shenhuxi', 'lengjing', 'xiao'], ['lei', 'wuliao']];
+// Ch. 5–8 groups are in each chapter's lookalike list (content.js). A word may be in one group only (checked by tools/cast_check.js).
 // Pick n items that don't look alike (same family photo, two planes...). If a target is given, avoid its look-alikes too.
 LIVE.forEach(m => (m.lookalike || []).forEach(g => LOOKALIKE.push(g)));
 function distinctPick(pool, n, target) {
@@ -1074,7 +1087,13 @@ function gameOrder() {
 function gameMemory() {
   const tok = ++NAV; NAV;
   // v1.2 fix: the game ends when every pair on the table is found (Chapter 3 can only deal 5 distinct-looking pairs, not 6)
-  const ws = distinctPick(M.words.filter(w => w.lv === 1), kid.level >= 2 ? 6 : 4);
+  const want = kid.level >= 2 ? 6 : 4;
+  let ws = distinctPick(M.words.filter(w => w.lv === 1), want);
+  // Dec 16: wider look-alike groups leave some chapters with fewer distinct first-level words; top up from the chapter's other words
+  if (ws.length < want) {
+    const clash = w => ws.some(x => x.id === w.id || (LOOKALIKE.find(G => G.includes(x.id)) || []).includes(w.id));
+    ws = ws.concat(distinctPick(M.words.filter(w => !clash(w)), want - ws.length));
+  }
   const pairs = ws.length;
   const cards = shuffle(ws.flatMap(w => [{ id: w.id, face: 'pic' }, { id: w.id, face: kid.lit >= 2 ? 'word' : 'pic' }]));
   let open = [], matched = 0, busy = false, flips = 0;
@@ -1892,6 +1911,14 @@ Names.apply();
 // A newer copy from another device: refresh names, and the open child's progress when no activity is running
 Sync.onRemote = (key, body) => { if (key === 'names') Names.apply(); if (kid && state && !TEST && key === 'academy-' + kid.id) { state = Object.assign(freshState(kid.id), body); state.settings = Object.assign(freshState(kid.id).settings, body.settings || {}); } };
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch { /* ignore */ }
-if ('serviceWorker' in navigator && OWN_SITE && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(e => Diag.add('offline setup: ' + e));
-Store.init().then(() => withTimeout(Sync.all(), 6000)).then(renderProfiles, renderProfiles);
+if ('serviceWorker' in navigator && OWN_SITE && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  // Updates (Dec 16: an iPhone was found running a 10-day-old version): look for a new version every time the app comes
+  // back to the screen, and switch to it at the next safe moment (child or chapter screen), never in the middle of an activity.
+  const hadSW = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW) { UPDATE_READY = true; Diag.add('new version ready'); } });
+  navigator.serviceWorker.register('sw.js').catch(e => Diag.add('offline setup: ' + e));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => { /* offline */ }); });
+}
+const startApp = () => { renderProfiles(); let r = null; try { r = sessionStorage.getItem('pma-resume'); sessionStorage.removeItem('pma-resume'); } catch { /* ignore */ } if (r && KIDS[r]) openKid(r); };
+Store.init().then(() => withTimeout(Sync.all(), 6000)).then(startApp, startApp);
 }
