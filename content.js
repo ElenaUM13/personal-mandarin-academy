@@ -2,7 +2,7 @@
    Module data is plain JSON-like objects so it can move to any host unchanged.
    Every Chinese string needs a native-speaker check before release (see Parent > Review list). */
 window.ACADEMY_CONTENT = {
-  version: '0.9.2',
+  version: '0.9.3',
   praise: [
     { zh: '太棒了！', py: 'Tài bàng le!' },
     { zh: '真厉害！', py: 'Zhēn lìhai!' },
@@ -367,7 +367,7 @@ window.ACADEMY_CONTENT = {
         { id: 'fenxiang', zh: '分享', py: 'fēnxiǎng', en: 'to share', es: 'compartir', pic: 'fenxiang', lv: 2, s: { zh: '我和同学分享饼干。', py: 'Wǒ hé tóngxué fēnxiǎng bǐnggān.' } },
         { id: 'ying', zh: '赢', py: 'yíng', en: 'to win', es: 'ganar', pic: 'ying', lv: 2, s: { zh: '我们赢了！', py: 'Wǒmen yíng le!' } },
         { id: 'shu', zh: '输', py: 'shū', en: 'to lose (a game)', es: 'perder', pic: 'shu', lv: 2, s: { zh: '输了也没关系。', py: 'Shū le yě méi guānxi.' } },
-        { id: 'guize', zh: '规则', py: 'guīzé', en: 'rules', es: 'reglas', pic: 'guize', lv: 2, s: { zh: '玩游戏要遵守规则。', py: 'Wán yóuxì yào zūnshǒu guīzé.' } },
+        { id: 'guize', sayS: true, zh: '规则', py: 'guīzé', en: 'rules', es: 'reglas', pic: 'guize', lv: 2, s: { zh: '玩游戏要遵守规则。', py: 'Wán yóuxì yào zūnshǒu guīzé.' } },
         { id: 'wenti', zh: '问题', py: 'wèntí', en: 'question', es: 'pregunta', pic: 'wenti', lv: 2, s: { zh: '老师问了一个问题。', py: 'Lǎoshī wèn le yí ge wèntí.' } },
         { id: 'anjing', zh: '安静', py: 'ānjìng', en: 'quiet', es: 'en silencio', pic: 'anjing', lv: 2, s: { zh: '上课的时候要安静。', py: 'Shàng kè de shíhou yào ānjìng.' } },
         { id: 'zhuomicang', zh: '捉迷藏', py: 'zhuōmícáng', en: 'hide-and-seek', es: 'escondite', pic: 'zhuomicang', lv: 2, s: { zh: '我们一起玩捉迷藏吧！', py: 'Wǒmen yìqǐ wán zhuōmícáng ba!' } }
@@ -811,11 +811,11 @@ window.ACADEMY_CONTENT = {
         { id: 'zhentan', zh: '侦探', py: 'zhēntàn', en: 'detective', es: 'detective', pic: 'dt_detective', lv: 1, s: { zh: '我是小侦探！', py: 'Wǒ shì xiǎo zhēntàn!' } },
         { id: 'xiansuo', zh: '线索', py: 'xiànsuǒ', en: 'clue', es: 'pista', pic: 'dt_clue', lv: 1, s: { zh: '地上有一个线索。', py: 'Dì shang yǒu yí ge xiànsuǒ.' } },
         { id: 'cai', zh: '猜', py: 'cāi', en: 'to guess', es: 'adivinar', pic: 'dt_guess', lv: 1, s: { zh: '你猜，我是谁？', py: 'Nǐ cāi, wǒ shì shéi?' } },
-        { id: 'miyu', zh: '谜语', py: 'míyǔ', en: 'riddle', es: 'adivinanza', pic: 'dt_riddle', lv: 1, s: { zh: '我们来猜谜语吧！', py: 'Wǒmen lái cāi míyǔ ba!' } },
+        { id: 'miyu', sayS: true, zh: '谜语', py: 'míyǔ', en: 'riddle', es: 'adivinanza', pic: 'dt_riddle', lv: 1, s: { zh: '我们来猜谜语吧！', py: 'Wǒmen lái cāi míyǔ ba!' } },
         { id: 'diu', zh: '丢', py: 'diū', en: 'to lose', es: 'perder', pic: 'dt_lost', lv: 1, s: { zh: '我的帽子丢了！', py: 'Wǒ de màozi diū le!' } },
         { id: 'zhaodao', zh: '找到', py: 'zhǎodào', en: 'to find', es: 'encontrar', pic: 'dt_found', lv: 1, s: { zh: '我找到了！', py: 'Wǒ zhǎo dào le!' } },
         { id: 'faxian', zh: '发现', py: 'fāxiàn', en: 'to discover, to notice', es: 'descubrir', pic: 'dt_discover', lv: 1, s: { zh: '豆豆发现了一根羽毛。', py: 'Dòudou fāxiàn le yì gēn yǔmáo.' } },
-        { id: 'yuanlai', zh: '原来', py: 'yuánlái', en: 'so it was..., it turns out', es: 'resulta que', pic: 'dt_turnsout', lv: 1, s: { zh: '原来是你呀！', py: 'Yuánlái shì nǐ ya!' } },
+        { id: 'yuanlai', sayS: true, zh: '原来', py: 'yuánlái', en: 'so it was..., it turns out', es: 'resulta que', pic: 'dt_turnsout', lv: 1, s: { zh: '原来是你呀！', py: 'Yuánlái shì nǐ ya!' } },
         { id: 'dai', zh: '戴', py: 'dài', en: 'to wear (a hat, glasses)', es: 'llevar puesto (gorro, gafas)', pic: 'dt_wear', lv: 1, s: { zh: '乐乐戴着黄帽子。', py: 'Lèle dàizhe huáng màozi.' } },
         { id: 'xiang_like', zh: '像', py: 'xiàng', en: 'to look like', es: 'parecerse a', pic: 'dt_alike', lv: 1, s: { zh: '这个脚印很像弟弟的。', py: 'Zhè ge jiǎoyìn hěn xiàng dìdi de.' } },
         { id: 'yiyang', zh: '一样', py: 'yíyàng', en: 'the same', es: 'igual', pic: 'dt_same', lv: 1, s: { zh: '我们的帽子一样。', py: 'Wǒmen de màozi yíyàng.' } },
@@ -1157,7 +1157,7 @@ window.ACADEMY_CONTENT = {
         { id: 'biancheng', zh: '变成', py: 'biàn chéng', en: 'to turn into', es: 'convertirse en', pic: 'lk_become', lv: 1, s: { zh: '小蝌蚪变成了小青蛙。', py: 'Xiǎo kēdǒu biàn chéng le xiǎo qīngwā.' } },
         { id: 'qingwa', zh: '青蛙', py: 'qīngwā', en: 'frog', es: 'rana', pic: 'lk_frog', lv: 1, s: { zh: '青蛙呱呱叫。', py: 'Qīngwā guāguā jiào.' } },
         { id: 'kedou', zh: '蝌蚪', py: 'kēdǒu', en: 'tadpole', es: 'renacuajo', pic: 'lk_tadpole', lv: 1, s: { zh: '湖里有一群小蝌蚪。', py: 'Hú li yǒu yì qún xiǎo kēdǒu.' } },
-        { id: 'zhengzai', zh: '正在', py: 'zhèngzài', en: 'right now (in the middle of doing)', es: 'estar (haciendo)', pic: 'lk_busy', lv: 1, s: { zh: '河狸正在搭房子。', py: 'Hélí zhèngzài dā fángzi.' } },
+        { id: 'zhengzai', sayS: true, zh: '正在', py: 'zhèngzài', en: 'right now (in the middle of doing)', es: 'estar (haciendo)', pic: 'lk_busy', lv: 1, s: { zh: '河狸正在搭房子。', py: 'Hélí zhèngzài dā fángzi.' } },
         { id: 'dongmian', zh: '冬眠', py: 'dōngmián', en: 'to sleep all winter', es: 'hibernar', pic: 'lk_hibernate', lv: 2, s: { zh: '冬天，熊在冬眠。', py: 'Dōngtiān, xióng zài dōngmián.' } },
         { id: 'heli', zh: '河狸', py: 'hélí', en: 'beaver', es: 'castor', pic: 'lk_beaver', lv: 2, s: { zh: '河狸会用树枝搭房子。', py: 'Hélí huì yòng shùzhī dā fángzi.' } },
         { id: 'yiqun', zh: '一群', py: 'yì qún', en: 'a group, a flock', es: 'un grupo', pic: 'lk_flock', lv: 2, s: { zh: '一群鸭子在湖里游泳。', py: 'Yì qún yāzi zài hú li yóuyǒng.' } },

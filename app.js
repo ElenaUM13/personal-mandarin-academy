@@ -59,7 +59,7 @@ const Names = {
   // Children's first names live only on the device (and in the family's private sync repo), never in the public code
   apply() { try { const n = JSON.parse(localStorage.getItem('pma-names') || 'null'); if (n) Object.keys(KIDS).forEach(k => { if (n[k]) KIDS[k].name = String(n[k]).slice(0, 24); }); return !!(n && n.kid1 && n.kid2); } catch { return false; } }
 };
-const APP_VERSION = '1.9.0-github';
+const APP_VERSION = '1.9.1-github';
 let UPDATE_READY = false;  // set when a newer version has taken over in the background
 const OWN_SITE = (() => { try { return window.top === window; } catch { return false; } })();
 const app = document.getElementById('app'), overlay = document.getElementById('overlay');
@@ -783,6 +783,7 @@ function actListen() {
   const rounds = targets.map(w => {
     let text = w.zh;
     if (lvl >= 2 && w.s && Math.random() < 0.5) text = w.s.zh;
+    if (w.sayS && w.s) text = w.s.zh;  // abstract words (right now, it turns out, rules, riddle): always heard in their sentence (Dec 16)
     if (lvl >= 3 && w.q && !w.from) text = w.q.zh;
     const family = ['yeye', 'nainai', 'waigong', 'waipo'];
     const distractPool = (w.q && lvl >= 3 && family.includes(w.id) ? family : (w.from || pool).map(x => x.id)).filter(id => id !== w.id);
